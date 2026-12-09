@@ -175,7 +175,7 @@ const alunos = [{ id: 1, nome: "Marina" }];
 app.get("/alunos", (req, res) =&gt; res.json(alunos));
 
 app.post("/alunos", (req, res) =&gt; {
-  const novo = { id: Date.now(), ...req.body };
+  const novo = { ...req.body, id: Date.now() }; // id gerado pelo servidor
   alunos.push(novo);
   res.status(201).json(novo);
 });
@@ -315,7 +315,7 @@ using ( (select auth.uid()) = user_id );</pre>
     <p class="status" id="rlsHead"></p>
     <pre id="rlsOut"></pre>
   </div>
-  <p>O <code class="i">(select auth.uid())</code> entre parênteses faz o Postgres calcular a função <b>uma vez por consulta</b> e usar índices. Sem o <code class="i">select</code>, ela roda para cada linha da tabela e a performance despenca.</p>
+  <p>O formato <code class="i">(select auth.uid())</code> permite ao PostgreSQL tratar o resultado como um <b>initPlan</b> e reutilizá-lo durante a instrução, o que pode melhorar o desempenho em políticas avaliadas para muitas linhas. Isso não cria índices nem garante, por si só, que um índice será usado.</p>
   <h3>MFA e papéis no token</h3>
   <p><b>MFA:</b> o login com senha dá nível <code class="i">aal1</code>. Depois do desafio TOTP (código do celular) vira <code class="i">aal2</code>. Uma política pode exigir <code class="i">((select auth.jwt()) ->> 'aal') = 'aal2'</code> para operações de risco, como transações financeiras.</p>
   <p><b>Papéis (roles):</b> <code class="i">raw_user_meta_data</code> o usuário edita pelo front-end, então é inseguro para autorização. <code class="i">raw_app_meta_data</code> só o servidor altera, então é o lugar certo para papéis e IDs de organização. Um <i>Custom Access Token Hook</i> (função SQL) injeta essas informações no JWT antes de ele ser emitido.</p>
