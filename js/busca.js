@@ -1,4 +1,4 @@
-/* Pesquisa local em todo o texto já renderizado no portal. Sem API, banco ou armazenamento. */
+/* Pesquisa local e abrangente em todo o conteúdo do portal. Sem API, banco ou armazenamento. */
 (() => {
   "use strict";
 
@@ -9,6 +9,7 @@
 
   const BLOCK_SELECTOR = "p,h1,h2,h3,h4,h5,li,td,th,pre,summary,label,button,figcaption,blockquote,.glossary-item,.card";
   const EXCLUDED_SELECTOR = ".site-search,script,style,noscript,template";
+  const MAX_RESULTS = 100;
   let activeTarget = null;
 
   function normalize(value) {
@@ -20,22 +21,33 @@
       .trim();
   }
 
+  function searchableText(element) {
+    return [
+      element.textContent,
+      element.getAttribute("data-search"),
+      element.getAttribute("aria-label"),
+      element.getAttribute("title"),
+      element.getAttribute("placeholder"),
+      element.getAttribute("alt"),
+      element.value
+    ].filter(Boolean).join(" ");
+  }
+
   function collectMatches(query) {
     const normalizedQuery = normalize(query);
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const blocks = new Set();
-    let node;
+    if (!normalizedQuery) return [];
 
-    while ((node = walker.nextNode())) {
-      if (!node.nodeValue.trim()) continue;
-      const parent = node.parentElement;
-      if (!parent || parent.closest(EXCLUDED_SELECTOR)) continue;
-      const block = parent.closest(BLOCK_SELECTOR) || parent;
-      if (block.closest(EXCLUDED_SELECTOR)) continue;
-      if (normalize(block.textContent).includes(normalizedQuery)) blocks.add(block);
-    }
+    const candidates = [...document.querySelectorAll(BLOCK_SELECTOR)]
+      .filter(element => !element.closest(EXCLUDED_SELECTOR))
+      .filter(element => normalize(searchableText(element)).includes(normalizedQuery));
 
-    return [...blocks].map(element => {
+    // Prefere o menor bloco que contém a ocorrência. Assim, um cartão inteiro
+    // não aparece como resultado quando o termo está em um parágrafo ou código.
+    const matches = candidates.filter(element =>
+      !candidates.some(other => other !== element && element.contains(other))
+    );
+
+    return matches.map(element => {
       const section = element.closest("main > section");
       const heading = section?.querySelector("h2");
       const title = heading?.textContent.trim()
@@ -44,8 +56,14 @@
         : element.closest("footer") ? "Rodapé"
         : element.closest("header") ? "Cabeçalho"
         : "Início do portal");
-      const text = element.textContent.replace(/\s+/g, " ").trim();
-      return { element, section, title, text };
+      const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+      const normalizedText = normalize(text);
+      const position = normalizedText.indexOf(normalizedQuery);
+      const excerpt = text.length <= 240 ? text
+        : position >= 0
+          ? text.slice(Math.max(0, position - 75), Math.min(text.length, position + normalizedQuery.length + 125))
+          : text.slice(0, 220) + "…";
+      return { element, section, title, text: excerpt || "Correspondência encontrada no conteúdo deste bloco." };
     });
   }
 
@@ -104,14 +122,16 @@
     const summary = document.createElement("p");
     summary.className = "site-search-summary";
     summary.textContent = matches.length
-      ? matches.length + (matches.length === 1 ? " trecho encontrado" : " trechos encontrados") + " em todo o portal"
+      ? matches.length > MAX_RESULTS
+        ? "Exibindo " + MAX_RESULTS + " de " + matches.length + " trechos encontrados em todo o portal"
+        : matches.length + (matches.length === 1 ? " trecho encontrado" : " trechos encontrados") + " em todo o portal"
       : "Nenhum resultado encontrado para “" + query + "”.";
     results.appendChild(summary);
 
     if (!matches.length) {
       const empty = document.createElement("div");
       empty.className = "site-search-empty";
-      empty.textContent = "Tente outra palavra-chave ou confira a escrita. A pesquisa também ignora diferenças entre letras maiúsculas e acentos.";
+      empty.textContent = "Tente outra palavra ou letra. A pesquisa procura em todas as matérias, textos, códigos, exemplos, simuladores e revisões, ignorando maiúsculas e acentos.";
       results.appendChild(empty);
       return;
     }
@@ -119,7 +139,7 @@
     const list = document.createElement("div");
     list.className = "site-search-list";
     list.setAttribute("role", "list");
-    matches.forEach(match => {
+    matches.slice(0, MAX_RESULTS).forEach(match => {
       const item = document.createElement("div");
       item.setAttribute("role", "listitem");
       item.appendChild(makeResult(match));
