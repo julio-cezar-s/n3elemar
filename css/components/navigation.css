@@ -1,0 +1,17 @@
+/* Navegação em cartões grandes */
+nav{position:relative;top:auto;max-height:none;overflow:visible;border-bottom:0;background:transparent;margin:18px auto 0;padding:0 14px}
+nav>#tabs{max-width:900px;margin:auto;display:grid;grid-template-columns:1fr;gap:12px;padding:0}
+.nav-group{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:1fr;gap:9px;box-shadow:0 5px 18px rgba(0,0,0,.07)}
+.nav-group-heading{padding:2px 3px 5px}
+.nav-group-heading h2{font-size:1.05rem;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 3px}
+.nav-group-heading p{font-size:.82rem;color:var(--mut);margin:0}
+nav button.nav-card-button{width:100%;min-width:0;display:grid;grid-template-columns:38px minmax(0,1fr) 18px;align-items:center;gap:10px;text-align:left;white-space:normal;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 12px;border-radius:12px;font:inherit;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+nav button.nav-card-button:hover{border-color:var(--pri);transform:translateY(-1px)}
+nav button.nav-card-button[aria-selected="true"]{background:color-mix(in srgb,var(--pri) 13%,var(--card));border:2px solid var(--pri);color:var(--ink);padding:10px 11px}
+.nav-card-number{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--line);color:var(--pri);font-size:.8rem;font-weight:800}
+.nav-card-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+.nav-card-copy strong{font-size:.94rem;line-height:1.25}
+.nav-card-copy small{font-size:.76rem;line-height:1.35;color:var(--mut)}
+.nav-card-arrow{font-size:1.5rem;line-height:1;color:var(--mut);text-align:center}
+@media(min-width:650px){nav>#tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-group{padding:16px}}
+@media(min-width:980px){nav>#tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
