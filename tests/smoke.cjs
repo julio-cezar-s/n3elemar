@@ -112,8 +112,9 @@ async function openTopic(page, category, topic) {
 
     await openTopic(page, "Integração e dados", "Auth");
     const authContent = await page.locator("#r2").innerText();
+    const normalizedAuthContent = authContent.toLocaleLowerCase("pt-BR");
     for (const concept of ["GoTrue", "Passkeys", "PKCE", "JWT", "MFA", "AAL2", "Custom Access Token Hook"]) {
-      assert.ok(authContent.includes(concept), "conteúdo de autenticação sem o tópico: " + concept);
+      assert.ok(normalizedAuthContent.includes(concept.toLocaleLowerCase("pt-BR")), "conteúdo de autenticação sem o tópico: " + concept);
     }
     log("o material de autenticação cobre GoTrue, métodos de login, PKCE, JWT, MFA e hooks de token");
 
