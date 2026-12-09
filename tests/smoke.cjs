@@ -88,12 +88,19 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator(".projects-section").evaluate(el => el.previousElementSibling.tagName), "MAIN");
     assert.equal(await page.locator(".projects-section").evaluate(el => el.nextElementSibling.matches("footer.site-footer")), true);
     assert.equal(await page.locator("footer.site-footer .project-link").count(), 0);
-    const miniBlocosLink = page.locator(".project-link");
-    assert.equal(await miniBlocosLink.isVisible(), true);
-    assert.equal(await miniBlocosLink.getAttribute("href"), "https://julio-cezar-s.github.io/Mini-Blocos/");
-    assert.equal(await miniBlocosLink.getAttribute("target"), "_blank");
-    assert.equal(await miniBlocosLink.getAttribute("rel"), "noopener noreferrer");
-    assert.equal(await miniBlocosLink.innerText().then(text => text.includes("Mini-Blocos")), true);
+    const miniBlocosLink = page.locator(".project-link").filter({ hasText: "Mini-Blocos" });
+    const racerLink = page.locator(".project-link").filter({ hasText: "Retro Turbo Racer" });
+    assert.equal(await page.locator(".project-link").count(), 2);
+    for (const [link, href, label] of [
+      [miniBlocosLink, "https://julio-cezar-s.github.io/Mini-Blocos/", "Mini-Blocos"],
+      [racerLink, "https://julio-cezar-s.github.io/RETRO-TURBO-RACER/", "Retro Turbo Racer"],
+    ]) {
+      assert.equal(await link.isVisible(), true);
+      assert.equal(await link.getAttribute("href"), href);
+      assert.equal(await link.getAttribute("target"), "_blank");
+      assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+      assert.equal(await link.innerText().then(text => text.includes(label)), true);
+    }
     assert.equal(await page.locator(".category-card").count(), 4);
     await page.keyboard.press("Tab");
     assert.equal(await page.locator("details.access-info summary").evaluate(el => el === document.activeElement), true);
