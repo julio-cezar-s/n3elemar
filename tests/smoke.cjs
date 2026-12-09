@@ -58,24 +58,6 @@ async function openTopic(page, category, topic) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     page.on("pageerror", error => errors.push(error.message));
 
-    await page.route("**/version.json*", route => route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ version: "versao-de-teste-publicada", publishedAt: "2026-12-09T00:00:00.000Z" })
-    }));
-    await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
-    const updateButton = page.locator("#site-update-button");
-    assert.equal(await updateButton.count(), 1, "botão de atualização deve existir");
-    assert.equal(await updateButton.isDisabled(), true, "botão deve iniciar inativo");
-    assert.match(await page.locator("#site-update-label").innerText(), /Site atualizado/i);
-    await page.waitForFunction(() => document.querySelector("#site-update-button")?.disabled === false, null, { timeout: 6000 });
-    assert.equal(await page.locator("#site-update-label").innerText(), "ATUALIZAR", "nova versão publicada deve ativar o botão");
-    assert.equal(await updateButton.isEnabled(), true, "botão deve ficar clicável após detectar nova versão");
-    await updateButton.click();
-    await page.waitForURL(url => url.searchParams.has("atualizacao"), { timeout: 6000 });
-    assert.match(page.url(), /[?&]atualizacao=/, "clique deve recarregar o portal com cache-buster");
-    log("botão de atualização detecta nova publicação, ativa e recarrega a versão atualizada");
-
     const siteSearch = page.locator("#site-search-input");
     assert.equal(await siteSearch.count(), 1, "barra de pesquisa global deve existir");
     assert.equal(await page.locator(".site-search").evaluate(el => el.parentElement.tagName), "BODY", "pesquisa deve ficar fora das seções e do conteúdo principal");
@@ -447,7 +429,10 @@ async function openTopic(page, category, topic) {
     });
     assert.equal(await updatePage.locator("#site-update-label").innerText(), "ATUALIZAR");
     assert.match(await detectedUpdateButton.getAttribute("aria-label"), /Nova versão disponível/i);
-    log("botão de atualização só é ativado quando uma versão publicada diferente é detectada");
+    await detectedUpdateButton.click();
+    await updatePage.waitForURL(url => url.searchParams.has("atualizacao"), { timeout: 6000 });
+    assert.ok(new URL(updatePage.url()).searchParams.has("atualizacao"), "clicar em atualizar deve recarregar a página com cache-buster");
+    log("botão de atualização detecta nova versão, ativa e recarrega o portal");
     await updatePage.close();
 
     assert.deepEqual(errors, [], "erros JavaScript no navegador: " + errors.join("; "));
