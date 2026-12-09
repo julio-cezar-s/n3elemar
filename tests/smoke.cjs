@@ -75,6 +75,13 @@ async function openTopic(page, category, topic) {
     await page.locator("#back-categories").click();
     await siteSearch.fill("autenticacao");
     assert.ok(await page.locator(".site-search-result").count() >= 2, "pesquisa deve ignorar acentos");
+    await siteSearch.fill("user");
+    const userResults = page.locator(".site-search-result");
+    assert.ok(await userResults.count() > 0, "pesquisa deve localizar palavras em qualquer matéria, não apenas API");
+    assert.ok(await page.locator('.site-search-result[data-search-section="r2"]').count() > 0, "pesquisa por user deve localizar exemplos de user_id na matéria de autenticação");
+    assert.ok((await userResults.allInnerTexts()).some(text => /user/i.test(text)), "o trecho exibido deve mostrar a ocorrência pesquisada");
+    await siteSearch.fill("z");
+    assert.ok(await page.locator(".site-search-result").count() > 0, "pesquisa deve aceitar uma única letra");
     await siteSearch.fill("palavra-que-nao-existe-987");
     assert.match(await page.locator(".site-search-summary").innerText(), /Nenhum resultado encontrado/i);
     assert.equal(await page.locator(".site-search-empty").isVisible(), true, "pesquisa sem resultados deve orientar o usuário");
