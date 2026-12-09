@@ -62,6 +62,7 @@ async function openTopic(page, category, topic) {
     const siteSearch = page.locator("#site-search-input");
     assert.equal(await siteSearch.count(), 1, "barra de pesquisa global deve existir");
     assert.equal(await page.locator(".site-search").evaluate(el => el.parentElement.tagName), "BODY", "pesquisa deve ficar fora das seções e do conteúdo principal");
+    assert.equal(await page.locator(".site-search").evaluate(el => el.tagName), "DIV", "pesquisa deve usar contêiner independente das regras globais de seção");
     assert.equal(await page.locator('link[href*="components/search.css"]').count(), 1, "estilos da pesquisa devem estar carregados");
     assert.equal(await page.locator("#site-search-clear").isVisible(), false, "botão limpar deve iniciar oculto");
     await siteSearch.fill("API");
