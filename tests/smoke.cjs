@@ -63,7 +63,7 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator("main#main-content").count(), 1);
     await page.locator(".skip-link").focus();
     assert.equal(await page.locator(".skip-link").evaluate(el => el === document.activeElement), true);
-    assert.equal(await page.locator(".skip-link").evaluate(el => getComputedStyle(el).transform === "matrix(1, 0, 0, 1, 0, 0)"), true, "atalho precisa ficar visível ao receber foco");
+    assert.equal(await page.locator(".skip-link").evaluate(el => { const rect = el.getBoundingClientRect(); return rect.top >= 0 && rect.bottom <= innerHeight; }), true, "atalho precisa ficar visível ao receber foco");
     log("atalho de teclado permite pular diretamente ao conteúdo principal");
     assert.equal(await page.locator(".category-card").count(), 4);
     await page.keyboard.press("Tab");
