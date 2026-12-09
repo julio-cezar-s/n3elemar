@@ -110,6 +110,13 @@ async function openTopic(page, category, topic) {
     assert.match(await page.locator("#rlsOut").innerText(), /0 linhas/);
     log("o simulador de RLS separa dados por usuário e estado anônimo");
 
+    await openTopic(page, "Integração e dados", "Auth");
+    const authContent = await page.locator("#r2").innerText();
+    for (const concept of ["GoTrue", "Passkeys", "PKCE", "JWT", "MFA", "AAL2", "Custom Access Token Hook"]) {
+      assert.ok(authContent.includes(concept), "conteúdo de autenticação sem o tópico: " + concept);
+    }
+    log("o material de autenticação cobre GoTrue, métodos de login, PKCE, JWT, MFA e hooks de token");
+
     await openTopic(page, "Integração e dados", "Formulários");
     await page.locator("#fsend").click();
     assert.match(await page.locator("#fres").innerText(), /Corrija os campos/);
@@ -129,12 +136,21 @@ async function openTopic(page, category, topic) {
     log("a revisão apresenta seis objetivas e seis discursivas com feedback");
 
     await openTopic(page, "Avaliação", "Quiz");
-    assert.match(await page.locator("#quiz").innerText(), /Pergunta 1 de 26/);
+    assert.match(await page.locator("#quiz").innerText(), /Pergunta 1 de 33/);
     await page.locator("#quiz").getByRole("button", { name: "POST" }).click();
     assert.match(await page.locator("#quiz").innerText(), /Correto/);
     await page.locator("#quiz").getByRole("button", { name: "Próxima" }).click();
-    assert.match(await page.locator("#quiz").innerText(), /Pergunta 2 de 26/);
-    log("o quiz corrige respostas e avança entre perguntas");
+    assert.match(await page.locator("#quiz").innerText(), /Pergunta 2 de 33/);
+    for (let i = 0; i < 31; i++) {
+      await page.locator("#quiz .o").first().click();
+      await page.locator("#quiz .btn").click();
+    }
+    assert.match(await page.locator("#quiz").innerText(), /Pergunta 33 de 33/);
+    assert.match(await page.locator("#quiz").innerText(), /Custom Access Token Hook/);
+    await page.locator("#quiz .o").first().click();
+    await page.locator("#quiz .btn").click();
+    assert.match(await page.locator("#quiz").innerText(), /Você acertou .* de 33/);
+    log("o quiz percorre e corrige as 33 perguntas, incluindo os tópicos avançados de autenticação");
 
     for (const viewport of [
       { width: 360, height: 800, label: "celular pequeno" },
