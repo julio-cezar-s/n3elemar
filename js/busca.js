@@ -1,4 +1,4 @@
-/* Pesquisa local e abrangente em todo o conteúdo do portal. Sem API, banco ou armazenamento. */
+/* Pesquisa local em todo o conteúdo textual do portal, inclusive blocos não padronizados. Sem API, banco ou armazenamento. */
 (() => {
   "use strict";
 
@@ -7,7 +7,7 @@
   const results = document.getElementById("site-search-results");
   if (!input || !clearButton || !results) return;
 
-  const BLOCK_SELECTOR = "p,h1,h2,h3,h4,h5,li,td,th,pre,summary,label,button,figcaption,blockquote,.glossary-item,.card";
+  const BLOCK_SELECTOR = "p,h1,h2,h3,h4,h5,h6,li,td,th,pre,code,summary,label,button,figcaption,blockquote,article,aside,.glossary-item,.card";
   const EXCLUDED_SELECTOR = ".site-search,script,style,noscript,template";
   const MAX_RESULTS = 100;
   let activeTarget = null;
@@ -37,14 +37,32 @@
     const normalizedQuery = normalize(query);
     if (!normalizedQuery) return [];
 
-    const candidates = [...document.querySelectorAll(BLOCK_SELECTOR)]
-      .filter(element => !element.closest(EXCLUDED_SELECTOR))
-      .filter(element => normalize(searchableText(element)).includes(normalizedQuery));
+    const candidates = new Set();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
 
-    // Prefere o menor bloco que contém a ocorrência. Assim, um cartão inteiro
-    // não aparece como resultado quando o termo está em um parágrafo ou código.
-    const matches = candidates.filter(element =>
-      !candidates.some(other => other !== element && element.contains(other))
+    // Percorre todos os nós de texto, não apenas tags predefinidas.
+    // Assim, textos dentro de divs, spans, exemplos e blocos novos também entram.
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim()) continue;
+      const parent = node.parentElement;
+      if (!parent || parent.closest(EXCLUDED_SELECTOR)) continue;
+      const block = parent.closest(BLOCK_SELECTOR) || parent;
+      if (normalize(searchableText(block)).includes(normalizedQuery)) candidates.add(block);
+    }
+
+    // Inclui metadados e textos acessíveis que não aparecem como nós de texto.
+    document.querySelectorAll("[data-search],[aria-label],[title],[placeholder],[alt]").forEach(element => {
+      if (!element.closest(EXCLUDED_SELECTOR) && normalize(searchableText(element)).includes(normalizedQuery)) {
+        candidates.add(element);
+      }
+    });
+
+    // Mantém o menor bloco correspondente para evitar duplicar um cartão inteiro
+    // quando o termo já aparece em um parágrafo, código ou item interno.
+    const all = [...candidates];
+    const matches = all.filter(element =>
+      !all.some(other => other !== element && element.contains(other))
     );
 
     return matches.map(element => {
@@ -56,7 +74,7 @@
         : element.closest("footer") ? "Rodapé"
         : element.closest("header") ? "Cabeçalho"
         : "Início do portal");
-      const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+      const text = (element.innerText || element.textContent || searchableText(element)).replace(/\s+/g, " ").trim();
       const normalizedText = normalize(text);
       const position = normalizedText.indexOf(normalizedQuery);
       const excerpt = text.length <= 240 ? text
@@ -131,7 +149,7 @@
     if (!matches.length) {
       const empty = document.createElement("div");
       empty.className = "site-search-empty";
-      empty.textContent = "Tente outra palavra ou letra. A pesquisa procura em todas as matérias, textos, códigos, exemplos, simuladores e revisões, ignorando maiúsculas e acentos.";
+      empty.textContent = "Tente outra palavra ou letra. A pesquisa percorre todo o texto do portal, incluindo matérias, códigos, exemplos, simuladores, revisões e glossário, ignorando maiúsculas e acentos.";
       results.appendChild(empty);
       return;
     }
