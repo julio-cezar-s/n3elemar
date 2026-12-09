@@ -65,6 +65,17 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator(".skip-link").evaluate(el => el === document.activeElement), true);
     log("atalho de teclado permite pular diretamente ao conteúdo principal");
     assert.equal(await page.locator(".category-card").count(), 4);
+    await page.keyboard.press("Tab");
+    assert.equal(await page.locator(".category-card").first().evaluate(el => el === document.activeElement), true);
+    await page.keyboard.press("Enter");
+    assert.equal(await page.locator("#home-screen h2").evaluate(el => el === document.activeElement), true);
+    await page.keyboard.press("Tab");
+    assert.equal(await page.locator(".topic-card").first().evaluate(el => el === document.activeElement), true);
+    await page.keyboard.press("Enter");
+    assert.equal(await page.locator("main > section.on h2").evaluate(el => el === document.activeElement), true);
+    await page.locator("#back-categories").click();
+    assert.equal(await page.locator("#home-screen h2").evaluate(el => el === document.activeElement), true);
+    log("categorias e assuntos podem ser percorridos por teclado com foco anunciado nos títulos");
     const tableSemantics = await page.locator("table").evaluateAll(tables => tables.map(table => ({ rows: [...table.rows].slice(table.tHead ? 1 : 0).map(row => row.cells[0]?.tagName), headers: [...table.querySelectorAll("tr:first-child th[scope=col]")].map(header => header.getAttribute("scope")) })));
     assert.ok(tableSemantics.length >= 20, "tabelas de estudo ausentes");
     for (const table of tableSemantics) {
