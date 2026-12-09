@@ -180,6 +180,92 @@ const alunos = await resp.json();</pre>
 }</pre>
   <p>O <code class="i">e.preventDefault()</code> impede a página de recarregar. O <code class="i">headers</code> avisa à API que o corpo é JSON, e o <code class="i">JSON.stringify</code> transforma o objeto em texto.</p>
   <div class="card"><b>Erro de CORS?</b> Se o navegador bloquear a chamada, é uma regra de segurança: a API precisa autorizar o seu site. No Vite, dá para usar um <code class="i">proxy</code> no desenvolvimento. Esse erro cai muito em prova e em trabalho.</div>
+  <h3>Hooks do React que você precisa diferenciar</h3>
+  <p>Hooks são funções que permitem usar recursos do React em componentes funcionais. Devem ser chamados no nível superior do componente ou de um hook customizado, nunca dentro de condições, loops ou funções comuns.</p>
+  <div class="card">
+    <b>useRef — guardar uma referência sem provocar nova renderização</b>
+    <p>Use quando precisar acessar um elemento do DOM (como focar um input) ou manter um valor mutável entre renderizações. Alterar <code class="i">ref.current</code> não atualiza a tela.</p>
+<pre>function Pesquisa() {
+  const campoRef = useRef(null);
+
+  return (
+    &lt;&gt;
+      &lt;input ref={campoRef} /&gt;
+      &lt;button onClick={() =&gt; campoRef.current.focus()}&gt;
+        Focar pesquisa
+      &lt;/button&gt;
+    &lt;/&gt;
+  );
+}</pre>
+    <p><b>Para memorizar:</b> useRef guarda uma referência; useState guarda um estado que, quando atualizado, provoca nova renderização.</p>
+  </div>
+  <div class="card">
+    <b>useEffect — sincronizar o componente com algo externo</b>
+    <p>O efeito roda depois da renderização. A lista de dependências determina quando ele precisa ser executado novamente. A função de limpeza desfaz inscrição, timer ou conexão anterior.</p>
+<pre>// Sem dependências: após cada renderização
+useEffect(() =&gt; {
+  console.log("Renderizou");
+});
+
+// Array vazio: montagem; limpeza ao desmontar
+useEffect(() =&gt; {
+  const id = setInterval(() =&gt; console.log("tic"), 1000);
+  return () =&gt; clearInterval(id);
+}, []);
+
+// Com dependência: quando termo mudar
+useEffect(() =&gt; {
+  buscar(termo);
+}, [termo]);</pre>
+    <p><b>Atenção:</b> em desenvolvimento, o StrictMode pode executar um ciclo extra de setup e cleanup. Por isso, efeitos precisam ter limpeza correta e não devem depender da ideia de “executar exatamente uma vez”.</p>
+  </div>
+  <div class="card">
+    <b>useMemo — memorizar o resultado de um cálculo</b>
+    <p>Evita repetir um cálculo durante renderizações quando as dependências não mudaram. É uma otimização, não deve ser usado para corrigir lógica incorreta.</p>
+<pre>const produtosFiltrados = useMemo(() =&gt; {
+  return produtos.filter(p =&gt;
+    p.nome.toLowerCase().includes(busca.toLowerCase())
+  );
+}, [produtos, busca]);</pre>
+  </div>
+  <div class="card">
+    <b>useCallback — memorizar a referência de uma função</b>
+    <p>É útil quando a identidade da função importa, por exemplo ao passá-la para um componente memoizado ou usá-la como dependência de outro hook.</p>
+<pre>const adicionar = useCallback((produto) =&gt; {
+  setProdutos(atuais =&gt; [...atuais, produto]);
+}, []);</pre>
+    <p><b>Diferença de prova:</b> useMemo memoriza um valor calculado; useCallback memoriza uma função. Nenhum dos dois é necessário em toda função ou variável.</p>
+  </div>
+  <div class="card">
+    <b>useReducer — organizar estados com várias ações</b>
+    <p>O reducer recebe o estado atual e uma ação, e devolve o novo estado. O dispatch envia a ação. É útil quando várias transições relacionadas deixam o useState difícil de organizar.</p>
+<pre>function reducer(estado, acao) {
+  switch (acao.type) {
+    case "adicionar":
+      return [...estado, acao.item];
+    case "limpar":
+      return [];
+    default:
+      return estado;
+  }
+}
+
+function Lista() {
+  const [itens, dispatch] = useReducer(reducer, []);
+  // dispatch({ type: "adicionar", item: novoItem })
+}</pre>
+  </div>
+  <div class="card">
+    <b>Resumo rápido para a prova</b>
+    <table>
+      <tr><td class="m">useState</td><td>Estado que atualiza a interface.</td></tr>
+      <tr><td class="m">useRef</td><td>Referência mutável que não provoca renderização.</td></tr>
+      <tr><td class="m">useEffect</td><td>Efeito colateral e sincronização com sistemas externos; pode ter cleanup.</td></tr>
+      <tr><td class="m">useMemo</td><td>Memoriza o resultado de um cálculo.</td></tr>
+      <tr><td class="m">useCallback</td><td>Memoriza a referência de uma função.</td></tr>
+      <tr><td class="m">useReducer</td><td>Centraliza transições de estado por ações.</td></tr>
+    </table>
+  </div>
   <h3>Express (Node): criar a sua própria API</h3>
 <pre>const express = require("express");
 const app = express();
