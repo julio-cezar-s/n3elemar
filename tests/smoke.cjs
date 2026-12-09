@@ -81,6 +81,11 @@ async function openTopic(page, category, topic) {
     await page.locator("#url").fill("/alunos/3");
     await page.locator("#send").click();
     assert.match(await page.locator("#res").innerText(), /Beatriz/);
+    await page.locator("#met").selectOption("PUT");
+    await page.locator("#body").fill('{"nome":"Beatriz Souza","curso":"ADS"}');
+    await page.locator("#send").click();
+    assert.match(await page.locator("#res").innerText(), /Beatriz Souza/);
+    assert.doesNotMatch(await page.locator("#res").innerText(), /Beatriz Silva/);
     await page.locator("#met").selectOption("PATCH");
     await page.locator("#body").fill('{"nome":"Beatriz Silva"}');
     await page.locator("#send").click();
