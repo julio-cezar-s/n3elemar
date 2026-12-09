@@ -7,10 +7,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",sys
 header{padding:28px 20px 8px;max-width:760px;margin:auto}
 h1{font-size:clamp(2rem,7vw,3rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
 header p{color:var(--mut);margin:0;max-width:60ch}
-nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line);margin-top:16px}
-nav div{max-width:760px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
-nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:.92rem;cursor:pointer}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line);margin-top:16px;max-height:46vh;overflow-y:auto}
+nav>#tabs{max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 14px}
+.nav-group{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px}
+.nav-group h2{flex:0 0 100%;font-size:.78rem;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 2px}
+nav button{flex:1 1 auto;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 8px;border-radius:8px;font:inherit;font-size:.82rem;line-height:1.25;cursor:pointer}
 nav button[aria-selected="true"]{background:var(--pri);color:var(--pri-t);border-color:var(--pri)}
+@media(min-width:760px){nav>#tabs{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 20px}.nav-group{padding:11px}nav button{font-size:.86rem}}
 main{max-width:760px;margin:auto;padding:20px}
 section{display:none}section.on{display:block}
 h2{font-size:1.6rem;margin:6px 0 10px;line-height:1.2}
