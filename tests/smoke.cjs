@@ -133,6 +133,8 @@ async function openTopic(page, category, topic) {
     }
     assert.equal(await page.locator(".category-card").count(), 4);
     await page.keyboard.press("Tab");
+    assert.equal(await page.locator("#theme-toggle").evaluate(el => el === document.activeElement), true, "o controle de tema deve seguir o atalho de acessibilidade na ordem de foco");
+    await page.keyboard.press("Tab");
     assert.equal(await page.locator("details.access-info summary").evaluate(el => el === document.activeElement), true);
     await page.keyboard.press("Tab");
     assert.equal(await page.locator(".category-card").first().evaluate(el => el === document.activeElement), true);
