@@ -3,7 +3,7 @@
 
   const VERSION_URL = "version.json";
   const CHECK_INTERVAL = 180000;
-  const INITIAL_DELAY = 8000;
+  const INITIAL_DELAY = 1200;
 
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.getElementById("site-update-button");
@@ -22,6 +22,7 @@
       button.classList.add("is-available");
       button.setAttribute("aria-label", "Nova versão disponível. Atualizar o portal");
       button.title = "Uma nova versão foi publicada. Clique para atualizar.";
+      button.setAttribute("aria-live", "polite");
       label.textContent = "ATUALIZAR";
     }
 
