@@ -65,7 +65,7 @@ async function openTopic(page, category, topic) {
     const togglePosition = await themeToggle.boundingBox();
     const headerPosition = await page.locator("header.site-header").boundingBox();
     assert.ok(togglePosition.x > headerPosition.x + headerPosition.width / 2, "controle deve ficar no lado direito do cabeçalho");
-    assert.equal(await themeToggle.innerText(), "Modo escuro", "no tema claro deve oferecer ativação do modo escuro");
+    assert.equal(await themeToggle.locator(".theme-toggle-label").innerText(), "Modo escuro", "no tema claro deve oferecer ativação do modo escuro");
     const lightColors = await page.locator("body").evaluate(el => ({
       background: getComputedStyle(el).backgroundColor,
       text: getComputedStyle(el).color,
@@ -73,7 +73,7 @@ async function openTopic(page, category, topic) {
     }));
     await themeToggle.click();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
-    assert.equal(await themeToggle.innerText(), "Modo claro");
+    assert.equal(await themeToggle.locator(".theme-toggle-label").innerText(), "Modo claro");
     const darkColors = await page.locator("body").evaluate(el => ({
       background: getComputedStyle(el).backgroundColor,
       text: getComputedStyle(el).color,
@@ -85,7 +85,7 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark", "preferência escura deve persistir após recarregar");
     await page.locator("#theme-toggle").click();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
-    assert.equal(await page.locator("#theme-toggle").innerText(), "Modo escuro");
+    assert.equal(await page.locator("#theme-toggle .theme-toggle-label").innerText(), "Modo escuro");
     assert.equal(await page.locator("#theme-toggle").getAttribute("aria-pressed"), "false");
     log("alternância clara/escura muda a aparência global, é acessível e persiste após recarregar");
     const accessInfo = page.locator("details.access-info");
