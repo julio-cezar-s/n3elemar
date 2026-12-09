@@ -267,6 +267,66 @@ async function openTopic(page, category, topic) {
     assert.match(await page.locator("#quiz").innerText(), /Você acertou .* de 33/);
     log("o quiz percorre e corrige as 33 perguntas, incluindo os tópicos avançados de autenticação");
 
+    const progressPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    progressPage.on("pageerror", error => errors.push(error.message));
+    await progressPage.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+    assert.equal(await progressPage.locator("#performance-panel").count(), 1);
+    assert.equal(await progressPage.locator("[data-progress-percent]").innerText(), "0%");
+    const studyTopics = [
+      ["Fundamentos", "O que é"], ["Fundamentos", "Requisição"],
+      ["Fundamentos", "JSON"], ["Fundamentos", "Laboratório"],
+      ["React", "React"], ["React", "Rotas"],
+      ["Integração e dados", "Auth"], ["Integração e dados", "Formulários"],
+      ["Avaliação", "Prova"], ["Avaliação", "Quiz"],
+    ];
+    for (let i = 0; i < studyTopics.length; i++) {
+      await openTopic(progressPage, studyTopics[i][0], studyTopics[i][1]);
+      await progressPage.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await progressPage.waitForFunction(index => {
+        const state = JSON.parse(localStorage.getItem("n3elemar-study-progress-v1") || "{}");
+        return Array.isArray(state.reading) && state.reading.includes(index);
+      }, i);
+    }
+    await openTopic(progressPage, "Fundamentos", "JSON");
+    await progressPage.locator("#jsonIn").fill('{"nome":"Teste"}');
+    await openTopic(progressPage, "Fundamentos", "Laboratório");
+    await progressPage.locator("#send").click();
+    await openTopic(progressPage, "React", "Rotas");
+    await progressPage.locator("#rpath").fill("/produto/123");
+    await openTopic(progressPage, "Integração e dados", "Auth");
+    await progressPage.locator("#rlsWho").selectOption("Ana");
+    await openTopic(progressPage, "Integração e dados", "Formulários");
+    await progressPage.locator("#fnome").fill("Julio");
+    await progressPage.locator("#femail").fill("julio@example.com");
+    await progressPage.locator("#fsenha").fill("estudo123");
+    await progressPage.locator("#fconf").fill("estudo123");
+    await progressPage.locator("#fsend").click();
+    await openTopic(progressPage, "Avaliação", "Prova");
+    for (const question of await progressPage.locator("#pobj .q").all()) {
+      await question.locator(".o").first().click();
+    }
+    for (const detail of await progressPage.locator("#r4 details").all()) {
+      await detail.locator("summary").click();
+    }
+    await openTopic(progressPage, "Avaliação", "Quiz");
+    for (let i = 0; i < 33; i++) {
+      await progressPage.locator("#quiz .o").first().click();
+      if (i < 32) await progressPage.locator("#quiz .btn").click();
+    }
+    assert.equal(await progressPage.locator("[data-reading-count]").innerText(), "10 de 10");
+    assert.equal(await progressPage.locator("[data-activities-count]").innerText(), "5 de 5");
+    assert.equal(await progressPage.locator("[data-quiz-count]").innerText(), "33 de 33");
+    assert.equal(await progressPage.locator("[data-objective-count]").innerText(), "6 de 6");
+    assert.equal(await progressPage.locator("[data-discursive-count]").innerText(), "12 de 12");
+    assert.equal(await progressPage.locator("[data-progress-percent]").innerText(), "100%", "progresso deve chegar a 100% independentemente dos acertos");
+    await progressPage.reload({ waitUntil: "networkidle" });
+    assert.equal(await progressPage.locator("[data-progress-percent]").innerText(), "100%", "progresso deve persistir após recarregar");
+    progressPage.once("dialog", dialog => dialog.accept());
+    await progressPage.locator("[data-progress-reset]").click();
+    assert.equal(await progressPage.locator("[data-progress-percent]").innerText(), "0%", "reiniciar deve limpar o progresso");
+    await progressPage.close();
+    log("painel de desempenho registra leitura, atividades e questões, persiste localmente e permite reiniciar");
+
     for (const viewport of [
       { width: 360, height: 800, label: "celular pequeno" },
       { width: 390, height: 844, label: "celular" },
