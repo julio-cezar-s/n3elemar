@@ -400,8 +400,15 @@ useForm&lt;LoginForm&gt;({ resolver: zodResolver(loginSchema), mode: "onTouched"
   <p>O Zod pode consultar o banco com <code class="i">.refine(async ...)</code> para ver se um username já existe (use <i>debounce</i> para não consultar a cada tecla). Mas isso é só UX. A garantia vem do banco:</p>
 <pre>alter table profiles add constraint username_unique unique (username);
 
+-- INSERT: só pode criar o próprio perfil
 create policy "insere o proprio perfil" on profiles
 for insert to authenticated
+with check ( (select auth.uid()) = id );
+
+-- UPDATE: só pode alterar o próprio perfil e continuar sendo seu dono
+create policy "atualiza o proprio perfil" on profiles
+for update to authenticated
+using ( (select auth.uid()) = id )
 with check ( (select auth.uid()) = id );
 
 // no front, trate o erro 23505 (violação de unique)
@@ -538,7 +545,7 @@ function PainelLayout() {
       <p>O erro clássico: tratar “ainda carregando a sessão” como “sem sessão”. A solução é um estado <code class="i">loading</code> no contexto. Também quer que você saiba <b>restaurar</b> a sessão (<code class="i">getSession</code>), <b>observar</b> mudanças (<code class="i">onAuthStateChange</code>) e <b>cancelar</b> a inscrição ao desmontar.</p></details>
     <details><summary>Resposta modelo</summary>
 <pre>// supabaseClient.js
-export const supabase = createClient(url, anonKey);
+export const supabase = createClient(url, publishableKey); // chave publishable do projeto
 
 // AuthContext.jsx
 const AuthContext = createContext(null);
@@ -620,7 +627,7 @@ const { register, handleSubmit, setError,
 <pre>create policy "insere o proprio perfil" on profiles
 for insert to authenticated
 with check ( (select auth.uid()) = id );</pre>
-      <p>Assim o banco recusa qualquer linha cujo dono não seja o usuário autenticado, não importa o que o front-end envie. O <code class="i">(select auth.uid())</code> entre parênteses é a forma otimizada.</p></details>
+      <p>Na criação, <code class="i">WITH CHECK</code> impede inserir um perfil com id de outra pessoa. Se a tabela também permitir atualização, a política de <code class="i">UPDATE</code> usa <code class="i">USING</code> para limitar qual linha o usuário pode alterar e <code class="i">WITH CHECK</code> para garantir que, depois da alteração, o id continue sendo o dele. Assim o banco protege tanto a linha antiga quanto os novos valores. O <code class="i">(select auth.uid())</code> entre parênteses é a forma otimizada.</p></details>
   </div>
 </section>
 
