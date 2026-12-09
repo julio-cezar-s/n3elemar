@@ -59,6 +59,14 @@ async function openTopic(page, category, topic) {
     page.on("pageerror", error => errors.push(error.message));
 
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+    const accessInfo = page.locator("details.access-info");
+    assert.equal(await accessInfo.evaluate(el => el.open), false, "aviso deve iniciar recolhido");
+    await accessInfo.locator("summary").click();
+    assert.equal(await accessInfo.evaluate(el => el.open), true, "aviso deve abrir ao clicar na caixa");
+    assert.match(await accessInfo.innerText(), /sem criar conta, informar e-mail ou fazer login/);
+    await accessInfo.locator("summary").click();
+    assert.equal(await accessInfo.evaluate(el => el.open), false, "aviso deve poder ser recolhido novamente");
+    log("aviso de acesso livre fica em uma caixa expansível e só mostra o texto ao abrir");
     assert.equal(await page.locator(".skip-link").getAttribute("href"), "#main-content");
     assert.equal(await page.locator("main#main-content").count(), 1);
     await page.locator(".skip-link").focus();
