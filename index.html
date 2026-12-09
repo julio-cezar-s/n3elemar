@@ -47,9 +47,10 @@ HTTP 200 OK                               ← resposta
   <h3>Códigos de status</h3>
   <table>
     <tr><td class="m g">200</td><td>Deu certo</td></tr>
-    <tr><td class="m g">201</td><td>Criado com sucesso (resposta do POST)</td></tr>
+    <tr><td class="m g">201</td><td>Recurso criado com sucesso (comum em POST de criação)</td></tr>
     <tr><td class="m w">400</td><td>Você mandou algo errado</td></tr>
-    <tr><td class="m w">401 / 403</td><td>Sem login ou sem permissão</td></tr>
+    <tr><td class="m w">401</td><td>Não autenticado ou credenciais inválidas/ausentes.</td></tr>
+    <tr><td class="m w">403</td><td>Autenticado, mas sem permissão para a operação.</td></tr>
     <tr><td class="m w">404</td><td>Não encontrado</td></tr>
     <tr><td class="m r">500</td><td>Erro dentro do servidor (a culpa não é sua)</td></tr>
   </table>
@@ -118,7 +119,7 @@ const alunos = await resp.json();</pre>
   if (erro) return &lt;p&gt;{erro}&lt;/p&gt;;
   return &lt;ul&gt;{alunos.map(a =&gt; &lt;li key={a.id}&gt;{a.nome}&lt;/li&gt;)}&lt;/ul&gt;;
 }</pre>
-  <p>O <code class="i">useEffect</code> com <code class="i">[]</code> roda uma vez, quando o componente aparece. Guarde a resposta em estado para a tela atualizar.</p>
+  <p>O <code class="i">useEffect</code> com <code class="i">[]</code> roda após a montagem e não depende de mudanças em props ou estado. Em desenvolvimento, o <code class="i">StrictMode</code> pode executar um ciclo extra de configuração e limpeza para detectar efeitos inseguros. Guarde a resposta em estado para a tela atualizar.</p>
   <h3>As três telas: carregando, erro e sucesso</h3>
   <p>Uma API demora e pode falhar. Por isso o componente de verdade tem um estado para cada situação:</p>
 <pre>function Alunos() {
@@ -263,24 +264,24 @@ const { id } = useParams();   // id = "402" (sempre texto)</pre>
   <p>O Supabase Auth usa o motor <b>GoTrue</b>, isolado no schema privado <code class="i">auth</code> do PostgreSQL. As credenciais e os hashes ficam lá e a API pública (PostgREST) não tem permissão de mexer neles.</p>
   <h3>Formas de entrar</h3>
   <table>
-    <tr><td class="m">E-mail e senha</td><td>Hash com Bcrypt/Argon2. Portais tradicionais.</td></tr>
+    <tr><td class="m">E-mail e senha</td><td>Novas senhas são armazenadas com bcrypt. Hashes bcrypt e Argon2 também podem ser aceitos na importação de usuários.</td></tr>
     <tr><td class="m">Link mágico</td><td>Token de uso único por e-mail, trocado por sessão. Sem senha.</td></tr>
-    <tr><td class="m">Passkeys</td><td>Chave pública (WebAuthn) com biometria. Resistente a phishing.</td></tr>
+    <tr><td class="m">Passkeys</td><td>Credencial WebAuthn vinculada ao dispositivo ou gerenciador; pode ser liberada por biometria, PIN ou chave física. É resistente a phishing. No Supabase Auth, o recurso é experimental e precisa ser habilitado.</td></tr>
     <tr><td class="m">OAuth 2.0</td><td>Google, GitHub etc., com fluxo PKCE.</td></tr>
     <tr><td class="m">Anônima</td><td>Usuário temporário sem credencial, para testar produto.</td></tr>
   </table>
   <h3>Conectando o Vite ao Supabase</h3>
 <pre># .env.local
 VITE_SUPABASE_URL="https://SEU-PROJETO.supabase.co"
-VITE_SUPABASE_ANON_KEY="chave-anonima-aqui"
+VITE_SUPABASE_PUBLISHABLE_KEY="sb_publishable_sua-chave"
 
 // supabaseClient.ts
 import { createClient } from "@supabase/supabase-js";
 const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 if (!url || !key) throw new Error("Variáveis do Supabase ausentes");
 export const supabase = createClient(url, key);</pre>
-  <p>A chave anônima pode ficar no navegador porque ela <b>não ignora as regras RLS</b>. A proteção de verdade está no banco. O cliente também cuida do ciclo de vida dos tokens e guarda a sessão.</p>
+  <p>A chave publishable pode ficar no front-end; a antiga chave anon é legada e também foi projetada para uso público. Isso <b>não substitui RLS nem permissões SQL</b>: configure as políticas no banco. Nunca coloque uma chave secret ou service_role no navegador. O cliente também cuida do ciclo de vida dos tokens e guarda a sessão.</p>
   <h3>Login</h3>
 <pre>const onSubmit = async (data) =&gt; {
   const { error } = await supabase.auth.signInWithPassword({

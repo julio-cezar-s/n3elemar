@@ -36,12 +36,14 @@ function api(method,url,bodyTxt){
   if(method==="POST"){
     if(id!=null)return[405,{erro:"POST vai em /alunos, sem id"}];
     let b;try{b=JSON.parse(bodyTxt)}catch(e){return[400,{erro:"Corpo não é um JSON válido"}]}
-    if(!b.nome)return[400,{erro:"O campo nome é obrigatório"}];
-    const n={id:nextId++,...b};db.push(n);return[201,n]}
+    if(!b||typeof b!=="object"||Array.isArray(b))return[400,{erro:"O corpo deve ser um objeto JSON"}];
+    if(typeof b.nome!=="string"||!b.nome.trim())return[400,{erro:"O campo nome é obrigatório e deve ser um texto"}];
+    const n={...b,nome:b.nome.trim(),id:nextId++};db.push(n);return[201,n]}
   if(method==="PUT"){
     if(id==null)return[405,{erro:"PUT precisa de id: /alunos/1"}];
     if(!item)return[404,{erro:"Aluno "+id+" não encontrado"}];
     let b;try{b=JSON.parse(bodyTxt)}catch(e){return[400,{erro:"Corpo não é um JSON válido"}]}
+    if(!b||typeof b!=="object"||Array.isArray(b))return[400,{erro:"O corpo deve ser um objeto JSON"}];
     Object.assign(item,b,{id});return[200,item]}
   if(method==="DELETE"){
     if(id==null)return[405,{erro:"DELETE precisa de id: /alunos/1"}];
@@ -83,7 +85,7 @@ const Q=[
 let qi=0,pts=0;
 function showQ(){
   const box=$("#quiz");
-  if(qi>=Q.length){box.innerHTML="<div class='card'><h3>Você acertou "+pts+" de "+Q.length+"</h3><p>"+(pts>=4?"Muito bem. Agora teste uma API de verdade no seu computador.":"Releia as abas e use o laboratório, depois tente de novo.")+"</p><button class='btn' id='again'>Refazer quiz</button></div>";$("#again").onclick=()=>{qi=0;pts=0;showQ()};return}
+  if(qi>=Q.length){box.innerHTML="<div class='card'><h3>Você acertou "+pts+" de "+Q.length+" ("+Math.round(pts/Q.length*100)+"%)</h3><p>"+(pts>=Math.ceil(Q.length*0.7)?"Muito bem: você atingiu pelo menos 70% neste treino. Agora teste uma API de verdade no seu computador.":"Releia as abas e use o laboratório, depois tente de novo. Meta de estudo sugerida: 70% ou mais.")+"</p><button class='btn' id='again'>Refazer quiz</button></div>";$("#again").onclick=()=>{qi=0;pts=0;showQ()};return}
   const q=Q[qi];
   box.innerHTML="<p class='exp'>Pergunta "+(qi+1)+" de "+Q.length+"</p><div class='q'><b>"+q[0]+"</b></div>";
   const wrap=box.querySelector(".q");
