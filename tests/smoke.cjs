@@ -271,6 +271,9 @@ async function openTopic(page, category, topic) {
     progressPage.on("pageerror", error => errors.push(error.message));
     await progressPage.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
     assert.equal(await progressPage.locator("#performance-panel").count(), 1);
+    assert.equal(await progressPage.locator("#performance-panel").evaluate(el => el.tagName), "DIV");
+    assert.equal(await progressPage.locator("#performance-panel").isVisible(), true, "painel deve estar visível apesar das regras globais de seção");
+    assert.equal(await progressPage.locator("#performance-panel").evaluate(el => el.nextElementSibling.matches(".projects-section")), true, "painel deve ficar antes de Outros projetos");
     assert.equal(await progressPage.locator("[data-progress-percent]").innerText(), "0%");
     const studyTopics = [
       ["Fundamentos", "O que é"], ["Fundamentos", "Requisição"],
