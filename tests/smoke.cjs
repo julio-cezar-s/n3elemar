@@ -59,6 +59,11 @@ async function openTopic(page, category, topic) {
     page.on("pageerror", error => errors.push(error.message));
 
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+    assert.equal(await page.locator(".skip-link").getAttribute("href"), "#main-content");
+    assert.equal(await page.locator("main#main-content").count(), 1);
+    await page.keyboard.press("Tab");
+    assert.equal(await page.locator(".skip-link").evaluate(el => el === document.activeElement), true);
+    log("atalho de teclado permite pular diretamente ao conteúdo principal");
     assert.equal(await page.locator(".category-card").count(), 4);
     log("a tela inicial apresenta as quatro categorias");
 
