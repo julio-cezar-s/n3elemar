@@ -345,6 +345,54 @@ const { id } = useParams();   // id = "402" (sempre texto)</pre>
     <tr><td class="m">useNavigate</td><td>Redireciona depois de uma ação: <code class="i">navigate("/painel")</code>. Voltar uma página: <code class="i">navigate(-1)</code>.</td></tr>
     <tr><td class="m">useLocation</td><td>Devolve dados da URL atual: <code class="i">pathname</code>, <code class="i">search</code>, <code class="i">hash</code>.</td></tr>
   </table>
+  <h3>Exemplo completo: parâmetros, links e navegação</h3>
+<pre>import {
+  Routes, Route, Link, useParams, useNavigate
+} from "react-router-dom";
+
+function Produto() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  return (
+    &lt;main&gt;
+      &lt;p&gt;Produto solicitado: {id}&lt;/p&gt;
+      &lt;button onClick={() =&gt; navigate("/produtos")}&gt;
+        Voltar aos produtos
+      &lt;/button&gt;
+    &lt;/main&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;nav&gt;
+        &lt;Link to="/"&gt;Início&lt;/Link&gt;
+        &lt;Link to="/produtos"&gt;Produtos&lt;/Link&gt;
+      &lt;/nav&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+        &lt;Route path="/produtos" element={&lt;Produtos /&gt;} /&gt;
+        &lt;Route path="/produtos/:id" element={&lt;Produto /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/&gt;
+  );
+}</pre>
+  <p><b>Leia a URL:</b> em <code class="i">/produtos/25</code>, o valor de <code class="i">id</code> é a string <code class="i">"25"</code>. Se precisar de número, converta e valide com <code class="i">Number(id)</code>. <code class="i">Link</code> é navegação declarativa; <code class="i">useNavigate</code> é navegação programática, por exemplo depois de salvar um formulário.</p>
+  <h3>Como não confundir os componentes e hooks</h3>
+  <table>
+    <tr><td class="m">BrowserRouter</td><td>Fornece o contexto de roteamento usando a URL do navegador.</td></tr>
+    <tr><td class="m">Routes / Route</td><td>Escolhem qual elemento renderizar para a rota correspondente.</td></tr>
+    <tr><td class="m">Link</td><td>Navegação por clique sem recarregar a página inteira.</td></tr>
+    <tr><td class="m">Outlet</td><td>Local em que a rota filha é renderizada dentro do layout pai.</td></tr>
+    <tr><td class="m">index</td><td>Rota filha padrão quando o caminho corresponde ao pai.</td></tr>
+    <tr><td class="m">useParams</td><td>Lê parâmetros dinâmicos da URL, como <code class="i">:id</code>.</td></tr>
+    <tr><td class="m">useNavigate</td><td>Faz navegação por código.</td></tr>
+    <tr><td class="m">useLocation</td><td>Lê a localização atual: caminho, busca e hash.</td></tr>
+    <tr><td class="m">Navigate</td><td>Componente que redireciona durante a renderização.</td></tr>
+  </table>
+  <p><b>Pegadinha:</b> <code class="i">useParams</code> não navega; ele lê os parâmetros. <code class="i">useNavigate</code> não lê o ID da rota; ele muda a navegação.</p>
   <h3>Rotas protegidas</h3>
   <p>Um componente “porteiro” verifica se há sessão. Se sim, mostra o <code class="i">Outlet</code>. Se não, manda para o login.</p>
 <pre>function ProtectedRoute() {
@@ -392,6 +440,67 @@ export const supabase = createClient(url, key);</pre>
   if (error) { setErrorMessage("Falha ao autenticar."); return; }
   navigate("/dashboard");
 };</pre>
+  <h3>Persistência de sessão: AuthContext e AuthProvider</h3>
+  <p>Ao atualizar a página, o React monta os componentes novamente. Por isso, não basta guardar a sessão somente em um <code class="i">useState</code> local: o app precisa recuperar a sessão existente e acompanhar mudanças de login e logout.</p>
+<pre>function AuthProvider({ children }) {
+  const [session, setSession] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() =&gt; {
+    let ativo = true;
+
+    supabase.auth.getSession().then(({ data, error }) =&gt; {
+      if (!ativo) return;
+      if (error) console.error(error);
+      setSession(data?.session ?? null);
+      setLoading(false);
+    });
+
+    const { data: listener } =
+      supabase.auth.onAuthStateChange((_event, sessionAtual) =&gt; {
+        setSession(sessionAtual);
+        setLoading(false);
+      });
+
+    return () =&gt; {
+      ativo = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  return (
+    &lt;AuthContext.Provider value={{ session, loading }}&gt;
+      {children}
+    &lt;/AuthContext.Provider&gt;
+  );
+}</pre>
+  <p><b>O que cada parte faz:</b></p>
+  <ul>
+    <li><code class="i">getSession()</code>: recupera a sessão que o cliente Supabase já armazenou.</li>
+    <li><code class="i">onAuthStateChange()</code>: acompanha eventos como login, logout e atualização de token.</li>
+    <li><code class="i">unsubscribe()</code>: remove a inscrição quando o provider é desmontado, evitando listener sobrando.</li>
+    <li><code class="i">loading</code>: impede decidir que o usuário está deslogado antes de terminar a restauração inicial.</li>
+    <li><code class="i">AuthContext</code>: permite que componentes descendentes consultem a sessão sem passar props por muitos níveis.</li>
+  </ul>
+  <p>Em um projeto real, trate erros de recuperação e evite operações demoradas ou novas chamadas Supabase dentro do callback de <code class="i">onAuthStateChange</code>. O callback deve atualizar o estado local de forma simples.</p>
+  <h3>Proteção de rota com estado de carregamento</h3>
+<pre>function ProtectedRoute() {
+  const { session, loading } = useAuth();
+
+  if (loading) return &lt;p&gt;Verificando sessão...&lt;/p&gt;;
+  if (!session) return &lt;Navigate to="/login" replace /&gt;;
+
+  return &lt;Outlet /&gt;;
+}</pre>
+  <p><b>Atenção:</b> proteger uma rota no React melhora a experiência, mas não protege os dados sozinho. A segurança real precisa ser aplicada no banco com RLS e permissões corretas.</p>
+  <h3>Eventos de autenticação que você deve reconhecer</h3>
+  <table>
+    <tr><td class="m">INITIAL_SESSION</td><td>Estado inicial da sessão carregado.</td></tr>
+    <tr><td class="m">SIGNED_IN</td><td>Usuário entrou.</td></tr>
+    <tr><td class="m">SIGNED_OUT</td><td>Usuário saiu.</td></tr>
+    <tr><td class="m">TOKEN_REFRESHED</td><td>Token foi renovado.</td></tr>
+    <tr><td class="m">USER_UPDATED</td><td>Dados do usuário foram atualizados.</td></tr>
+  </table>
   <h3>O JWT: a credencial portátil</h3>
   <p>Depois do login o GoTrue entrega um <b>JWT</b>, texto em três partes separadas por ponto:</p>
   <table>
