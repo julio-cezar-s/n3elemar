@@ -1,10 +1,22 @@
 const $=s=>document.querySelector(s);
 const TABS=["O que é","Requisição","JSON","Laboratório","React","Rotas","Auth","Formulários","Prova","Quiz"];
+const TAB_DESCRIPTIONS=[
+  "Entenda o que é uma API e para que ela serve.",
+  "Métodos HTTP, requisições, respostas e status.",
+  "Aprenda a ler, montar e validar dados JSON.",
+  "Pratique enviando requisições em um laboratório.",
+  "Componentes, JSX, hooks e consumo de APIs.",
+  "Navegação, parâmetros e rotas protegidas.",
+  "Login, sessão e segurança com Supabase.",
+  "Validação de formulários com React Hook Form e Zod.",
+  "Revise as questões da avaliação.",
+  "Teste seus conhecimentos com perguntas interativas."
+];
 const TAB_GROUPS=[
-  {title:"Fundamentos",items:[0,1,2,3]},
-  {title:"React",items:[4,5]},
-  {title:"Integração e dados",items:[6,7]},
-  {title:"Avaliação",items:[8,9]}
+  {title:"Fundamentos",subtitle:"Comece pelos conceitos essenciais",items:[0,1,2,3]},
+  {title:"React",subtitle:"Componentes e navegação",items:[4,5]},
+  {title:"Integração e dados",subtitle:"Autenticação e formulários",items:[6,7]},
+  {title:"Avaliação",subtitle:"Prepare-se para a prova",items:[8,9]}
 ];
 const tabs=$("#tabs");
 function go(i){
@@ -13,18 +25,37 @@ function go(i){
   window.scrollTo(0,0);
   try{location.hash="t"+i}catch(e){}
 }
-TAB_GROUPS.forEach(group=>{
+TAB_GROUPS.forEach((group,index)=>{
   const card=document.createElement("div");
   card.className="nav-group";
+  const header=document.createElement("div");
+  header.className="nav-group-heading";
   const heading=document.createElement("h2");
   heading.textContent=group.title;
-  card.appendChild(heading);
+  const subtitle=document.createElement("p");
+  subtitle.textContent=group.subtitle;
+  header.append(heading,subtitle);
+  card.appendChild(header);
   group.items.forEach(i=>{
     const b=document.createElement("button");
-    b.textContent=TABS[i];
+    b.className="nav-card-button";
     b.dataset.tab=String(i);
     b.setAttribute("role","tab");
     b.setAttribute("aria-selected","false");
+    const number=document.createElement("span");
+    number.className="nav-card-number";
+    number.textContent=String(i+1).padStart(2,"0");
+    const copy=document.createElement("span");
+    copy.className="nav-card-copy";
+    const title=document.createElement("strong");
+    title.textContent=TABS[i];
+    const description=document.createElement("small");
+    description.textContent=TAB_DESCRIPTIONS[i];
+    copy.append(title,description);
+    const arrow=document.createElement("span");
+    arrow.className="nav-card-arrow";
+    arrow.textContent="›";
+    b.append(number,copy,arrow);
     b.onclick=()=>go(i);
     card.appendChild(b);
   });
