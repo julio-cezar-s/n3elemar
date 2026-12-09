@@ -124,6 +124,23 @@ async function openTopic(page, category, topic) {
     assert.ok(await page.locator("table th[scope=\"row\"]").count() >= 30, "cabeçalhos de linha semânticos ausentes");
     log("tabelas usam cabeçalhos de linha e coluna acessíveis");
     log("a tela inicial apresenta as quatro categorias");
+    const polishStylesheet = await page.locator('link[rel="stylesheet"][href*="components/polish.css"]').count();
+    assert.equal(polishStylesheet, 1, "folha de refinamento visual deve estar carregada");
+    const visualTokens = await page.locator("html").evaluate(el => {
+      const styles = getComputedStyle(el);
+      return { background: styles.getPropertyValue("--bg").trim(), primary: styles.getPropertyValue("--pri").trim(), text: styles.getPropertyValue("--ink").trim() };
+    });
+    assert.equal(visualTokens.background, "#eef2f7", "cor de fundo original não deve mudar");
+    assert.equal(visualTokens.primary, "#1d4ed8", "cor primária original não deve mudar");
+    assert.equal(visualTokens.text, "#14213d", "cor de texto original não deve mudar");
+    const categoryVisual = await page.locator(".category-card").first().evaluate(el => {
+      const styles = getComputedStyle(el);
+      return { radius: parseFloat(styles.borderRadius), shadow: styles.boxShadow, padding: parseFloat(styles.paddingTop) };
+    });
+    assert.ok(categoryVisual.radius >= 16, "cartões devem ter acabamento arredondado");
+    assert.notEqual(categoryVisual.shadow, "none", "cartões devem ter profundidade visual");
+    assert.ok(categoryVisual.padding >= 16, "cartões devem ter espaçamento interno confortável");
+    log("refinamento visual carregado, com paleta original preservada e cartões aprimorados");
 
     await openTopic(page, "Fundamentos", "JSON");
     await page.locator("#jsonIn").fill("{invalido}");
