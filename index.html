@@ -614,7 +614,11 @@ const { register, handleSubmit, setError,
   &lt;input {...register("username")} /&gt;
   {errors.username &amp;&amp; &lt;p&gt;{errors.username.message}&lt;/p&gt;}
   {/* demais campos com register(...) */}
+  &lt;button type="submit" disabled={isSubmitting}&gt;
+    {isSubmitting ? "Cadastrando..." : "Cadastrar"}
+  &lt;/button&gt;
 &lt;/form&gt;</pre>
+      <p><b>isSubmitting:</b> fica <code class="i">true</code> enquanto o envio assíncrono está em andamento. Desabilitar o botão evita cliques repetidos e permite mostrar “Cadastrando...”.</p>
       <p><b>refine e path:</b> a regra “senha igual à confirmação” envolve dois campos, então não cabe num campo só. O <code class="i">refine</code> valida o objeto inteiro, e o <code class="i">path: ["confirmPassword"]</code> diz em qual campo o erro vai aparecer.</p>
       <p><b>Erros do servidor:</b> mesmo com o Zod aprovando, o servidor pode recusar. Capture o <code class="i">error</code> e mostre no campo certo com <code class="i">setError</code>.</p>
 <pre>if (error?.code === "23505")
