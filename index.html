@@ -585,6 +585,55 @@ useForm&lt;LoginForm&gt;({ resolver: zodResolver(loginSchema), mode: "onTouched"
     <tr><td class="m">onTouched</td><td>Ao sair do campo e, depois, a cada tecla. Recomendado no cadastro.</td></tr>
   </table>
   <p>Outros itens do <code class="i">formState</code>: <code class="i">isValid</code> (todos os campos passam), <code class="i">isDirty</code> (usuário mudou algo) e <code class="i">touchedFields</code> (campos que já perderam o foco).</p>
+  <h3>Ligando React Hook Form ao Zod</h3>
+<pre>import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+const schema = z.object({
+  email: z.string().email("Digite um e-mail válido"),
+  password: z.string().min(8, "Use ao menos 8 caracteres"),
+});
+
+type FormValues = z.infer&lt;typeof schema&gt;;
+
+const { register, handleSubmit, setError,
+        formState: { errors, isSubmitting } } =
+  useForm&lt;FormValues&gt;({
+    resolver: zodResolver(schema),
+    mode: "onTouched",
+  });</pre>
+  <p><code class="i">register</code> conecta cada input ao formulário; <code class="i">handleSubmit</code> executa a validação antes do envio; <code class="i">errors</code> contém os erros por campo; <code class="i">isSubmitting</code> indica que o envio assíncrono está em andamento; <code class="i">setError</code> permite registrar um erro vindo do servidor.</p>
+  <h3>Exibindo erros e evitando envio duplicado</h3>
+<pre>&lt;input
+  type="email"
+  {...register("email")}
+  aria-invalid={!!errors.email}
+  aria-describedby="email-error"
+/&gt;
+{errors.email &amp;&amp; (
+  &lt;p id="email-error" role="alert"&gt;
+    {errors.email.message}
+  &lt;/p&gt;
+)}
+
+&lt;button type="submit" disabled={isSubmitting}&gt;
+  {isSubmitting ? "Enviando..." : "Cadastrar"}
+&lt;/button&gt;</pre>
+  <p>O <code class="i">aria-invalid</code> informa que o campo tem erro; <code class="i">aria-describedby</code> associa a mensagem ao input. Desabilitar o botão durante o envio reduz cliques duplicados, mas a integridade ainda deve ser garantida no servidor/banco.</p>
+  <h3>Erro do servidor: campo ou formulário inteiro?</h3>
+<pre>// Erro associado a um campo específico:
+setError("email", {
+  type: "server",
+  message: "Este e-mail não pode ser utilizado",
+});
+
+// Erro geral, sem campo específico:
+setError("root.server", {
+  type: "server",
+  message: "Não foi possível concluir o cadastro",
+});</pre>
+  <p>Use um erro de campo quando o servidor identificar exatamente qual valor falhou. Use <code class="i">root.server</code> para falhas gerais, como indisponibilidade ou erro inesperado. Não mostre detalhes internos do banco ao usuário.</p>
   <h3>Enviando ao Supabase</h3>
 <pre>const onSubmit = async (v) =&gt; {
   const { error } = await supabase.auth.signUp({
@@ -606,6 +655,22 @@ useForm&lt;LoginForm&gt;({ resolver: zodResolver(loginSchema), mode: "onTouched"
   </table>
 <pre>if (error?.code === "invalid_credentials")
   setError("root", { message: "E-mail ou senha incorretos" });</pre>
+  <h3>Como interpretar erros do PostgreSQL</h3>
+  <table>
+    <tr><th>Código</th><th>Significado</th><th>Tratamento possível</th></tr>
+    <tr><td class="m">23505</td><td>Violação de UNIQUE</td><td>Informar que o valor já está em uso.</td></tr>
+    <tr><td class="m">23503</td><td>Violação de chave estrangeira</td><td>Verificar se o registro relacionado existe.</td></tr>
+    <tr><td class="m">23502</td><td>Coluna NOT NULL recebeu valor nulo</td><td>Verificar campo obrigatório e regra do banco.</td></tr>
+    <tr><td class="m">42501</td><td>Permissão insuficiente</td><td>Revisar privilégios SQL e políticas RLS.</td></tr>
+  </table>
+  <p>Esses códigos são códigos SQLSTATE do PostgreSQL. A aplicação pode receber também códigos próprios do Supabase Auth; não presuma que todo erro de autenticação terá um código SQLSTATE.</p>
+  <h3>RLS: USING e WITH CHECK não são a mesma coisa</h3>
+  <table>
+    <tr><th>Cláusula</th><th>O que verifica</th></tr>
+    <tr><td class="m">USING</td><td>Quais linhas existentes o usuário pode selecionar, alterar ou excluir.</td></tr>
+    <tr><td class="m">WITH CHECK</td><td>Se os valores da nova linha (INSERT ou resultado de UPDATE) são permitidos.</td></tr>
+  </table>
+  <p><b>Exemplo:</b> em UPDATE, <code class="i">USING</code> impede alterar uma linha de outra pessoa; <code class="i">WITH CHECK</code> impede que o usuário altere o <code class="i">user_id</code> para transferir a linha para outra conta.</p>
   <h3>Validação assíncrona e segunda linha de defesa</h3>
   <p>O Zod pode consultar o banco com <code class="i">.refine(async ...)</code> para ver se um username já existe (use <i>debounce</i> para não consultar a cada tecla). Mas isso é só UX. A garantia vem do banco:</p>
 <pre>alter table profiles add constraint username_unique unique (username);
