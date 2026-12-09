@@ -264,3 +264,42 @@ main>section.on .q .o:focus-visible{
   main>section.on{animation:none}
   .category-card,.topic-card,.step,nav button.nav-card-button,main>section.on .btn{transition:none}
 }
+
+
+/* Controle global de aparência no canto superior direito do cabeçalho */
+.site-header-inner{position:relative}
+.theme-toggle{
+  position:absolute;
+  top:22px;
+  right:0;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:42px;
+  padding:9px 13px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--bg);
+  color:var(--ink);
+  font:inherit;
+  font-size:.82rem;
+  font-weight:750;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 4px 13px rgba(0,0,0,.07);
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.theme-toggle:hover{border-color:var(--pri);transform:translateY(-1px)}
+.theme-toggle:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+.theme-toggle-icon{color:var(--pri);font-size:1.15rem;line-height:1}
+@media(max-width:560px){
+  .theme-toggle{top:18px;min-height:39px;padding:8px 10px;gap:6px;font-size:.75rem}
+  .brand-lockup{padding-right:116px}
+}
+@media(max-width:360px){
+  .theme-toggle-label{font-size:.7rem}
+  .theme-toggle{padding:7px 8px}
+  .brand-lockup{padding-right:108px}
+}
