@@ -59,6 +59,14 @@ async function openTopic(page, category, topic) {
     page.on("pageerror", error => errors.push(error.message));
 
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+    const githubMenuLink = page.locator(".github-rating-menu-link");
+    assert.equal(await githubMenuLink.count(), 1, "menu principal deve oferecer avaliação do repositório");
+    assert.equal(await githubMenuLink.getAttribute("href"), "https://github.com/julio-cezar-s/n3elemar");
+    assert.equal(await githubMenuLink.getAttribute("target"), "_blank", "repositório deve abrir em nova aba");
+    assert.equal(await page.locator(".footer-github-rating").getAttribute("href"), "https://github.com/julio-cezar-s/n3elemar", "rodapé deve apontar para o repositório correto");
+    await page.getByRole("button", { name: /Fundamentos/i }).click();
+    assert.equal(await page.locator(".github-rating-menu-link").isVisible(), true, "atalho de avaliação deve permanecer disponível ao navegar pelas etapas");
+    await page.locator("#back-home").click();
     const siteSearch = page.locator("#site-search-input");
     assert.equal(await siteSearch.count(), 1, "barra de pesquisa global deve existir");
     assert.equal(await page.locator(".site-search").evaluate(el => el.parentElement.tagName), "BODY", "pesquisa deve ficar fora das seções e do conteúdo principal");
