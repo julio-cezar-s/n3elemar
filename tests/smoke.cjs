@@ -58,6 +58,7 @@ async function openTopic(page, category, topic) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     page.on("pageerror", error => errors.push(error.message));
 
+    await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
     const siteSearch = page.locator("#site-search-input");
     assert.equal(await siteSearch.count(), 1, "barra de pesquisa global deve existir");
     assert.equal(await page.locator(".site-search").evaluate(el => el.parentElement.tagName), "BODY", "pesquisa deve ficar fora das seções e do conteúdo principal");
