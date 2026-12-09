@@ -20,6 +20,12 @@ const TAB_GROUPS=[
 ];
 const home=$("#home-screen");
 const studyNav=$("#study-nav");
+function focusHeading(container){
+  const heading=container.querySelector("h2");
+  if(!heading)return;
+  heading.setAttribute("tabindex","-1");
+  heading.focus({preventScroll:true});
+}
 function showHome(){
   document.querySelectorAll("main > section").forEach(s=>s.classList.remove("on"));
   studyNav.hidden=true;
@@ -41,6 +47,7 @@ function showHome(){
     grid.appendChild(card);
   });
   home.appendChild(grid);
+  focusHeading(home);
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
   window.scrollTo(0,0);
 }
@@ -62,6 +69,7 @@ function showGroup(index){
     grid.appendChild(card);
   });
   home.appendChild(grid);
+  focusHeading(home);
   try{history.replaceState(null,"",location.pathname+location.search+"#grupo"+index)}catch(e){}
   window.scrollTo(0,0);
 }
@@ -69,6 +77,7 @@ function go(i){
   home.hidden=true;
   studyNav.hidden=false;
   document.querySelectorAll("main > section").forEach((s,k)=>s.classList.toggle("on",k===i));
+  focusHeading(document.querySelectorAll("main > section")[i]);
   try{location.hash="t"+i}catch(e){}
   window.scrollTo(0,0);
 }
