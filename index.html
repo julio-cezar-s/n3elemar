@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/components/polish.css?v=20261209-polish2">
 <link rel="stylesheet" href="css/components/performance.css?v=20261209-performance1">
 <link rel="stylesheet" href="css/components/glossary.css?v=20261209-glossary1">
+<link rel="stylesheet" href="css/components/search.css?v=20261209-search1">
 <title>Frameworks Front-end | Guia de estudos e revisão</title>
 <meta name="description" content="Guia de estudos de Frameworks Front-end: Vite, React, JSX, hooks, HTTP, React Router, Supabase Auth, React Hook Form, Zod, RLS e revisão das 12 questões da prova.">
 
@@ -33,6 +34,20 @@
     </div>
   </div>
 </header>
+
+<section class="site-search" aria-label="Pesquisa em todo o conteúdo">
+  <div class="site-search-inner">
+    <label class="site-search-label" for="site-search-input">Pesquisar em todo o portal</label>
+    <div class="site-search-control">
+      <span class="site-search-icon" aria-hidden="true">⌕</span>
+      <input id="site-search-input" type="search" placeholder="Digite uma palavra-chave, como API..." autocomplete="off" enterkeyhint="search">
+      <button class="site-search-clear" id="site-search-clear" type="button" hidden>Limpar</button>
+    </div>
+    <p class="site-search-hint">Encontre palavras e conceitos em todas as matérias, exemplos, simuladores e revisões.</p>
+    <div class="site-search-results" id="site-search-results" aria-live="polite" hidden></div>
+  </div>
+</section>
+
 <main id="main-content">
   <details class="card access-info">
     <summary>Acesso livre e gratuito</summary>
@@ -1218,5 +1233,6 @@ with check ( (select auth.uid()) = id );</pre>
   <script src="js/inicializacao.js?v=20261209-1" defer></script>
   <script src="js/progresso.js?v=20261209-1" defer></script>
   <script src="js/glossario.js?v=20261209-glossary1" defer></script>
+  <script src="js/busca.js?v=20261209-search1" defer></script>
 </body>
 </html>
