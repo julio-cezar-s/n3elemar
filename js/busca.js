@@ -54,6 +54,7 @@
     button.type = "button";
     button.className = "site-search-result";
     button.setAttribute("aria-label", "Abrir resultado em " + match.title + ": " + match.text.slice(0, 140));
+    if (match.section) button.dataset.searchSection = match.section.id;
 
     const title = document.createElement("span");
     title.className = "site-search-result-title";
