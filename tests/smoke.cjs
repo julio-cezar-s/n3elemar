@@ -65,7 +65,7 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator(".skip-link").evaluate(el => el === document.activeElement), true);
     log("atalho de teclado permite pular diretamente ao conteúdo principal");
     assert.equal(await page.locator(".category-card").count(), 4);
-    const tableSemantics = await page.locator("table").evaluateAll(tables => tables.map(table => ({ rows: [...table.rows].slice(table.tHead ? 1 : 0), headers: [...table.querySelectorAll("tr:first-child th")] })));
+    const tableSemantics = await page.locator("table").evaluateAll(tables => tables.map(table => ({ rows: [...table.rows].slice(table.tHead ? 1 : 0), headers: [...table.querySelectorAll("tr:first-child th[scope=col]")] })));
     assert.ok(tableSemantics.length >= 20, "tabelas de estudo ausentes");
     for (const table of tableSemantics) {
       for (const row of table.rows) assert.equal(row.cells[0]?.tagName, "TH", "cada linha de dados precisa de cabeçalho de linha");
