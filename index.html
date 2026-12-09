@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/pages/home.css?v=20261209-css1">
 <link rel="stylesheet" href="css/responsive.css?v=20261209-css2">
 <link rel="stylesheet" href="css/components/polish.css?v=20261209-polish2">
+<link rel="stylesheet" href="css/components/performance.css?v=20261209-performance1">
 <title>Frameworks Front-end | Guia de estudos e revisão</title>
 <meta name="description" content="Guia de estudos de Frameworks Front-end: Vite, React, JSX, hooks, HTTP, React Router, Supabase Auth, React Hook Form, Zod, RLS e revisão das 12 questões da prova.">
 
@@ -1062,6 +1063,28 @@ with check ( (select auth.uid()) = id );</pre>
 
 </main>
 
+<section class="performance-section" id="performance-panel" aria-labelledby="performance-title">
+  <div class="performance-card">
+    <div class="performance-copy">
+      <p class="performance-kicker">Acompanhe sua evolução</p>
+      <h2 id="performance-title">Meu desempenho</h2>
+      <p data-progress-summary>Seu progresso é salvo automaticamente neste navegador.</p>
+    </div>
+    <div class="performance-ring" role="progressbar" aria-label="Progresso geral dos estudos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="performance-ring-content"><strong data-progress-percent>0%</strong><span>concluído</span></div>
+    </div>
+    <div class="performance-breakdown" aria-label="Resumo do progresso">
+      <div class="performance-metric"><span>Conteúdos lidos</span><strong data-reading-count>0 de 10</strong></div>
+      <div class="performance-metric"><span>Atividades práticas</span><strong data-activities-count>0 de 5</strong></div>
+      <div class="performance-metric"><span>Questões e revisões</span><strong data-assessments-count>0 de 51</strong></div>
+    </div>
+    <div class="performance-details">
+      <p>Questionário: <strong data-quiz-count>0 de 33</strong> · Objetivas: <strong data-objective-count>0 de 6</strong> · Revisões abertas: <strong data-discursive-count>0 de 12</strong></p>
+      <button class="performance-reset" type="button" data-progress-reset>Reiniciar progresso</button>
+    </div>
+  </div>
+</section>
+
 <div class="projects-section" aria-labelledby="footer-projects-title">
   <div class="projects-section-inner">
     <h2 id="footer-projects-title">Outros projetos</h2>
@@ -1105,5 +1128,6 @@ with check ( (select auth.uid()) = id );</pre>
   <script src="js/formularios.js?v=20261209-1" defer></script>
   <script src="js/prova.js?v=20261209-1" defer></script>
   <script src="js/inicializacao.js?v=20261209-1" defer></script>
+  <script src="js/progresso.js?v=20261209-1" defer></script>
 </body>
 </html>
