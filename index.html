@@ -152,7 +152,7 @@ const alunos = await resp.json();</pre>
       body: JSON.stringify({ nome })
     });
     const novo = await resp.json();
-    setAlunos([...alunos, novo]);
+    setAlunos(prev =&gt; [...prev, novo]);
     setNome("");
   }
 
@@ -187,11 +187,11 @@ app.listen(3000);</pre>
 
 <section id="r1">
   <h2>React Router: navegação sem recarregar</h2>
-  <p>Numa <b>SPA</b> (Single-Page Application) o navegador carrega a página uma vez e o JavaScript troca as telas. O roteador sincroniza a URL com os componentes. Depois do primeiro carregamento só trafegam dados (JSON), não páginas HTML inteiras.</p>
+  <p>Numa <b>SPA</b> (Single-Page Application), o navegador carrega a estrutura inicial e o JavaScript atualiza os componentes conforme a URL muda, sem solicitar uma nova página HTML a cada navegação interna. A aplicação ainda pode buscar dados de APIs (por exemplo, em JSON), mas isso não é uma exigência de toda navegação.</p>
   <table>
     <tr><th></th><th>Tradicional (MPA)</th><th>SPA (React)</th></tr>
     <tr><td>Roteamento</td><td>No servidor</td><td>No cliente (navegador)</td></tr>
-    <tr><td>A cada clique</td><td>Novo HTML e tela em branco</td><td>Só dados JSON e transição fluida</td></tr>
+    <tr><td>Ao navegar</td><td>Em geral, o navegador solicita uma nova página HTML ao servidor.</td><td>O roteador altera a URL e renderiza os componentes no cliente, sem recarregar a página inteira. Dados podem ser buscados de APIs quando necessário.</td></tr>
   </table>
   <h3>Instalação</h3>
 <pre>npm install react-router-dom
