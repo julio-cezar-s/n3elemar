@@ -1,0 +1,16 @@
+/* Glossário técnico — acompanha os temas claro e escuro do portal. */
+.glossary-tools{padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0}
+.glossary-tools label{display:block;font-weight:700;margin-bottom:7px}
+.glossary-tools input{display:block;width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:16px}
+.glossary-count{margin:8px 0 0;color:var(--mut);font-size:.85rem}
+.glossary-letter-group{margin:22px 0}
+.glossary-letter-group h3{display:flex;align-items:center;gap:10px;color:var(--pri);font-size:1.1rem}
+.glossary-letter-group h3::after{content:"";height:1px;flex:1;background:var(--line)}
+.glossary-item{margin:8px 0;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
+.glossary-item summary{padding:13px 0;font-weight:750}
+.glossary-item[open]{border-color:var(--pri)}
+.glossary-item p{margin:0 0 12px;color:var(--mut);font-size:.94rem}
+.glossary-item .glossary-example{padding:10px 12px;border-radius:8px;background:var(--bg);color:var(--ink)}
+.glossary-empty{padding:18px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--mut)}
+.glossary-clear{margin:4px 0 18px}
+@media(max-width:480px){.glossary-tools{padding:13px}.glossary-item{padding:0 11px}}
