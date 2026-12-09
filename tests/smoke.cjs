@@ -176,7 +176,7 @@ async function openTopic(page, category, topic) {
 
     await openTopic(page, "Ferramentas de aprendizagem", "Glossário");
     assert.equal(await page.locator("#s10").isVisible(), true, "glossário deve abrir pela categoria Ferramentas de aprendizagem");
-    assert.equal(await page.locator("#glossary-list .glossary-item").count(), 40, "glossário deve apresentar os 40 termos previstos");
+    assert.equal(await page.locator("#glossary-list .glossary-item").count(), 41, "glossário deve apresentar os 40 termos previstos");
     await page.locator("#glossary-search").fill("jwt");
     assert.equal(await page.locator("#glossary-list .glossary-item:visible").count(), 1, "pesquisa deve filtrar pelo nome do termo");
     assert.match(await page.locator("#glossary-list").innerText(), /JSON Web Token/i);
@@ -185,8 +185,8 @@ async function openTopic(page, category, topic) {
     await page.locator("#glossary-search").fill("termo inexistente");
     assert.equal(await page.locator("#glossary-empty").isVisible(), true, "pesquisa sem resultados deve exibir orientação");
     await page.locator("#glossary-clear").click();
-    assert.equal(await page.locator("#glossary-list .glossary-item:visible").count(), 40, "limpar pesquisa deve restaurar todos os termos");
-    log("glossário reúne 40 termos, exemplos e pesquisa por nome ou significado sem diferenciar acentos");
+    assert.equal(await page.locator("#glossary-list .glossary-item:visible").count(), 41, "limpar pesquisa deve restaurar todos os termos");
+    log("glossário reúne 41 termos, exemplos e pesquisa por nome ou significado sem diferenciar acentos");
 
     await openTopic(page, "Fundamentos", "JSON");
     await page.locator("#jsonIn").fill("{invalido}");
