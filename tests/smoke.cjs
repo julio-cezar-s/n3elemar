@@ -131,7 +131,7 @@ async function openTopic(page, category, topic) {
       assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
       assert.equal(await link.innerText().then(text => text.includes(label)), true);
     }
-    assert.equal(await page.locator(".category-card").count(), 4);
+    assert.equal(await page.locator(".category-card").count(), 5);
     await page.keyboard.press("Tab");
     assert.equal(await page.locator("#theme-toggle").evaluate(el => el === document.activeElement), true, "o controle de tema deve seguir o atalho de acessibilidade na ordem de foco");
     await page.keyboard.press("Tab");
@@ -155,7 +155,7 @@ async function openTopic(page, category, topic) {
     }
     assert.ok(await page.locator("table th[scope=\"row\"]").count() >= 30, "cabeçalhos de linha semânticos ausentes");
     log("tabelas usam cabeçalhos de linha e coluna acessíveis");
-    log("a tela inicial apresenta as quatro categorias");
+    log("a tela inicial apresenta as cinco categorias");
     const polishStylesheet = await page.locator('link[rel="stylesheet"][href*="components/polish.css"]').count();
     assert.equal(polishStylesheet, 1, "folha de refinamento visual deve estar carregada");
     const visualTokens = await page.locator("html").evaluate(el => {
@@ -173,6 +173,20 @@ async function openTopic(page, category, topic) {
     assert.notEqual(categoryVisual.shadow, "none", "cartões devem ter profundidade visual");
     assert.ok(categoryVisual.padding >= 16, "cartões devem ter espaçamento interno confortável");
     log("refinamento visual carregado, com paleta original preservada e cartões aprimorados");
+
+    await openTopic(page, "Ferramentas de aprendizagem", "Glossário");
+    assert.equal(await page.locator("#s10").isVisible(), true, "glossário deve abrir pela categoria Ferramentas de aprendizagem");
+    assert.equal(await page.locator("#glossary-list .glossary-item").count(), 40, "glossário deve apresentar os 40 termos previstos");
+    await page.locator("#glossary-search").fill("jwt");
+    assert.equal(await page.locator("#glossary-list .glossary-item:visible").count(), 1, "pesquisa deve filtrar pelo nome do termo");
+    assert.match(await page.locator("#glossary-list").innerText(), /JSON Web Token/i);
+    await page.locator("#glossary-search").fill("autenticacao");
+    assert.ok(await page.locator("#glossary-list .glossary-item:visible").count() >= 2, "pesquisa deve ignorar acentos e localizar significados");
+    await page.locator("#glossary-search").fill("termo inexistente");
+    assert.equal(await page.locator("#glossary-empty").isVisible(), true, "pesquisa sem resultados deve exibir orientação");
+    await page.locator("#glossary-clear").click();
+    assert.equal(await page.locator("#glossary-list .glossary-item:visible").count(), 40, "limpar pesquisa deve restaurar todos os termos");
+    log("glossário reúne 40 termos, exemplos e pesquisa por nome ou significado sem diferenciar acentos");
 
     await openTopic(page, "Fundamentos", "JSON");
     await page.locator("#jsonIn").fill("{invalido}");
@@ -284,6 +298,7 @@ async function openTopic(page, category, topic) {
       ["React", "React"], ["React", "Rotas"],
       ["Integração e dados", "Auth"], ["Integração e dados", "Formulários"],
       ["Avaliação", "Prova"], ["Avaliação", "Quiz"],
+      ["Ferramentas de aprendizagem", "Glossário"],
     ];
     for (let i = 0; i < studyTopics.length; i++) {
       await openTopic(progressPage, studyTopics[i][0], studyTopics[i][1]);
@@ -319,7 +334,7 @@ async function openTopic(page, category, topic) {
       await progressPage.locator("#quiz .o").first().click();
       if (i < 32) await progressPage.locator("#quiz .btn").click();
     }
-    assert.equal(await progressPage.locator("[data-reading-count]").innerText(), "10 de 10");
+    assert.equal(await progressPage.locator("[data-reading-count]").innerText(), "11 de 11");
     assert.equal(await progressPage.locator("[data-activities-count]").innerText(), "5 de 5");
     assert.equal(await progressPage.locator("[data-quiz-count]").innerText(), "33 de 33");
     assert.equal(await progressPage.locator("[data-objective-count]").innerText(), "6 de 6");
