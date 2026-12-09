@@ -63,7 +63,10 @@ async function openTopic(page, category, topic) {
     assert.equal(await accessInfo.evaluate(el => el.open), false, "aviso deve iniciar recolhido");
     await accessInfo.locator("summary").click();
     assert.equal(await accessInfo.evaluate(el => el.open), true, "aviso deve abrir ao clicar na caixa");
-    assert.match(await accessInfo.innerText(), /sem criar conta, informar e-mail ou fazer login/);
+    const accessText = await accessInfo.innerText();
+    assert.match(accessText, /portal público de estudos, desenvolvido para oferecer acesso livre ao conhecimento/i);
+    assert.match(accessText, /sem cobranças, mensalidades, planos pagos ou limites de créditos e utilização/i);
+    assert.match(accessText, /pratique com os questionários à vontade, sem restrições de acesso/i);
     await accessInfo.locator("summary").click();
     assert.equal(await accessInfo.evaluate(el => el.open), false, "aviso deve poder ser recolhido novamente");
     log("aviso de acesso livre fica em uma caixa expansível e só mostra o texto ao abrir");
