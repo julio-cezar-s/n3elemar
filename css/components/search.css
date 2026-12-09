@@ -145,3 +145,6 @@
 @media(prefers-reduced-motion:reduce){
   .site-search-control,.site-search-result{transition:none}
 }
+
+/* Mantém o atalho de acessibilidade visível no viewport mesmo após a nova barra aumentar a página. */
+.skip-link{position:fixed}
