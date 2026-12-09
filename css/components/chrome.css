@@ -185,13 +185,13 @@
   font-size:.76rem;
 }
 @media(max-width:560px){
-  .site-header-inner{width:calc(100% - 32px);padding:18px 0 27px}
+  .site-header-inner{width:calc(100% - 40px);padding:18px 0 27px}
   .brand-mark{width:38px;height:38px;flex-basis:38px}
   .header-label{margin-top:18px}
   .header-content{margin-top:15px}
-  .projects-section{width:calc(100% - 32px);margin-top:28px;padding:19px 16px}
+  .projects-section{width:calc(100% - 40px);margin-top:28px;padding:19px 16px}
   .site-footer{margin-top:30px}
-  .site-footer-inner{width:calc(100% - 32px);grid-template-columns:1fr;gap:16px;padding:23px 0 16px}
+  .site-footer-inner{width:calc(100% - 40px);grid-template-columns:1fr;gap:16px;padding:23px 0 16px}
   .footer-nav{justify-content:flex-start}
   .footer-bottom{grid-column:auto;flex-direction:column;gap:5px}
 }
