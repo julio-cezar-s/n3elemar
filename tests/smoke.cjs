@@ -429,6 +429,27 @@ async function openTopic(page, category, topic) {
     await hashPage.close();
     log("o acesso direto por hash abre a seção correta em uma nova sessão");
 
+    const updatePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    updatePage.on("pageerror", error => errors.push(error.message));
+    await updatePage.route("**/version.json*", route => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ version: "nova-versao-de-teste", build: 999 })
+    }));
+    await updatePage.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+    const updateButton = updatePage.locator("#site-update-button");
+    assert.equal(await updateButton.isDisabled(), true, "botão de atualização deve iniciar inativo");
+    assert.equal(await updatePage.locator("#site-update-label").innerText(), "Site atualizado");
+    await updatePage.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    await updatePage.waitForFunction(() => {
+      const button = document.getElementById("site-update-button");
+      return button && !button.disabled && button.classList.contains("is-available");
+    });
+    assert.equal(await updatePage.locator("#site-update-label").innerText(), "ATUALIZAR");
+    assert.match(await updateButton.getAttribute("aria-label"), /Nova versão disponível/i);
+    log("botão de atualização só é ativado quando uma versão publicada diferente é detectada");
+    await updatePage.close();
+
     assert.deepEqual(errors, [], "erros JavaScript no navegador: " + errors.join("; "));
     log("nenhum erro JavaScript não tratado durante os testes");
 
