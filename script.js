@@ -13,55 +13,66 @@ const TAB_DESCRIPTIONS=[
   "Teste seus conhecimentos com perguntas interativas."
 ];
 const TAB_GROUPS=[
-  {title:"Fundamentos",subtitle:"Comece pelos conceitos essenciais",items:[0,1,2,3]},
-  {title:"React",subtitle:"Componentes e navegação",items:[4,5]},
-  {title:"Integração e dados",subtitle:"Autenticação e formulários",items:[6,7]},
-  {title:"Avaliação",subtitle:"Prepare-se para a prova",items:[8,9]}
+  {title:"Fundamentos",subtitle:"Comece pelos conceitos essenciais",description:"Aprenda a base das APIs, HTTP, JSON e pratique requisições.",items:[0,1,2,3]},
+  {title:"React",subtitle:"Componentes e navegação",description:"Estude React, hooks, consumo de APIs e React Router.",items:[4,5]},
+  {title:"Integração e dados",subtitle:"Autenticação e formulários",description:"Veja autenticação com Supabase e validação de formulários.",items:[6,7]},
+  {title:"Avaliação",subtitle:"Prepare-se para a prova",description:"Revise as questões e teste o que aprendeu no quiz.",items:[8,9]}
 ];
-const tabs=$("#tabs");
-function go(i){
-  document.querySelectorAll("section").forEach((s,k)=>s.classList.toggle("on",k===i));
-  tabs.querySelectorAll("button").forEach((b)=>b.setAttribute("aria-selected",Number(b.dataset.tab)===i));
-  window.scrollTo(0,0);
-  try{location.hash="t"+i}catch(e){}
-}
-TAB_GROUPS.forEach((group,index)=>{
-  const card=document.createElement("div");
-  card.className="nav-group";
-  const header=document.createElement("div");
-  header.className="nav-group-heading";
-  const heading=document.createElement("h2");
-  heading.textContent=group.title;
-  const subtitle=document.createElement("p");
-  subtitle.textContent=group.subtitle;
-  header.append(heading,subtitle);
-  card.appendChild(header);
-  group.items.forEach(i=>{
-    const b=document.createElement("button");
-    b.className="nav-card-button";
-    b.dataset.tab=String(i);
-    b.setAttribute("role","tab");
-    b.setAttribute("aria-selected","false");
-    const number=document.createElement("span");
-    number.className="nav-card-number";
-    number.textContent=String(i+1).padStart(2,"0");
-    const copy=document.createElement("span");
-    copy.className="nav-card-copy";
-    const title=document.createElement("strong");
-    title.textContent=TABS[i];
-    const description=document.createElement("small");
-    description.textContent=TAB_DESCRIPTIONS[i];
-    copy.append(title,description);
-    const arrow=document.createElement("span");
-    arrow.className="nav-card-arrow";
-    arrow.textContent="›";
-    b.append(number,copy,arrow);
-    b.onclick=()=>go(i);
-    card.appendChild(b);
+const home=$("#home-screen");
+const studyNav=$("#study-nav");
+function showHome(){
+  document.querySelectorAll("main > section").forEach(s=>s.classList.remove("on"));
+  studyNav.hidden=true;
+  home.hidden=false;
+  home.innerHTML="<div class='home-intro'><span class='home-kicker'>SEU GUIA DE ESTUDOS</span><h2>Escolha uma seção</h2><p>O conteúdo está dividido em quatro etapas para facilitar sua revisão.</p></div>";
+  const grid=document.createElement("div");grid.className="category-grid";
+  TAB_GROUPS.forEach((group,index)=>{
+    const card=document.createElement("button");card.type="button";card.className="category-card";
+    card.setAttribute("aria-label",group.title+". "+group.description);
+    const top=document.createElement("span");top.className="category-card-top";
+    const number=document.createElement("span");number.className="category-number";number.textContent=String(index+1).padStart(2,"0");
+    const arrow=document.createElement("span");arrow.className="category-arrow";arrow.textContent="↗";
+    top.append(number,arrow);
+    const title=document.createElement("strong");title.textContent=group.title;
+    const desc=document.createElement("span");desc.className="category-description";desc.textContent=group.description;
+    const count=document.createElement("span");count.className="category-count";count.textContent=group.items.length+" assuntos";
+    card.append(top,title,desc,count);
+    card.onclick=()=>showGroup(index);
+    grid.appendChild(card);
   });
-  tabs.appendChild(card);
-});
-
+  home.appendChild(grid);
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  window.scrollTo(0,0);
+}
+function showGroup(index){
+  const group=TAB_GROUPS[index];
+  home.hidden=false;
+  home.innerHTML="<div class='home-intro'><button class='ghost' id='back-home' type='button'>← Todas as seções</button><span class='home-kicker'>ETAPA "+String(index+1).padStart(2,"0")+"</span><h2>"+group.title+"</h2><p>"+group.subtitle+". Escolha um assunto para estudar.</p></div>";
+  $("#back-home").onclick=showHome;
+  const grid=document.createElement("div");grid.className="topic-grid";
+  group.items.forEach(i=>{
+    const card=document.createElement("button");card.type="button";card.className="topic-card";
+    const num=document.createElement("span");num.className="topic-number";num.textContent=String(i+1).padStart(2,"0");
+    const copy=document.createElement("span");copy.className="topic-copy";
+    const title=document.createElement("strong");title.textContent=TABS[i];
+    const desc=document.createElement("small");desc.textContent=TAB_DESCRIPTIONS[i];
+    copy.append(title,desc);
+    const arrow=document.createElement("span");arrow.className="category-arrow";arrow.textContent="›";
+    card.append(num,copy,arrow);card.onclick=()=>go(i);
+    grid.appendChild(card);
+  });
+  home.appendChild(grid);
+  try{history.replaceState(null,"",location.pathname+location.search+"#grupo"+index)}catch(e){}
+  window.scrollTo(0,0);
+}
+function go(i){
+  home.hidden=true;
+  studyNav.hidden=false;
+  document.querySelectorAll("main > section").forEach((s,k)=>s.classList.toggle("on",k===i));
+  try{location.hash="t"+i}catch(e){}
+  window.scrollTo(0,0);
+}
+$("#back-categories").onclick=showHome;
 /* restaurante */
 const R=[["1. Você faz o pedido","O front-end envia uma requisição: “quero a lista de alunos”."],
 ["2. O garçom leva à cozinha","A API recebe o pedido, confere se ele é válido e repassa ao servidor."],
@@ -259,4 +270,8 @@ const PROVA=[
   });
 })();
 
-const h=parseInt((location.hash||"").replace("#t",""));go(h>=0&&h<TABS.length?h:0);
+const initialHash=location.hash||"";
+const initialTab=initialHash.match(/^#t(\\d+)$/);
+if(initialTab&&Number(initialTab[1])<TABS.length)go(Number(initialTab[1]));
+else if(initialHash.startsWith("#grupo"))showGroup(Math.min(3,Math.max(0,Number(initialHash.replace("#grupo",""))||0)));
+else showHome();
