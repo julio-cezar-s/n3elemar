@@ -76,7 +76,15 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator(".skip-link").evaluate(el => el === document.activeElement), true);
     assert.equal(await page.locator(".skip-link").evaluate(el => { const rect = el.getBoundingClientRect(); return rect.top >= 0 && rect.bottom <= innerHeight; }), true, "atalho precisa ficar visível ao receber foco");
     log("atalho de teclado permite pular diretamente ao conteúdo principal");
+    assert.equal(await page.locator("header.site-header h1").innerText(), "Frameworks Front-end");
+    assert.equal(await page.locator(".brand-name").innerText().includes("N3ELEMAR"), true);
+    assert.equal(await page.locator("footer.site-footer").count(), 1);
+    assert.equal(await page.locator(".footer-nav a[href='#page-top']").count(), 1);
+    assert.equal(await page.locator(".footer-nav a[href='#main-content']").count(), 1);
+    assert.equal(await page.locator("footer").innerText().includes("Acesso livre e gratuito."), true);
     assert.equal(await page.locator(".category-card").count(), 4);
+    await page.keyboard.press("Tab");
+    assert.equal(await page.locator("details.access-info summary").evaluate(el => el === document.activeElement), true);
     await page.keyboard.press("Tab");
     assert.equal(await page.locator(".category-card").first().evaluate(el => el === document.activeElement), true);
     await page.keyboard.press("Enter");
@@ -87,7 +95,7 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator("main > section.on h2").evaluate(el => el === document.activeElement), true);
     await page.locator("#back-categories").click();
     assert.equal(await page.locator("#home-screen h2").evaluate(el => el === document.activeElement), true);
-    log("categorias e assuntos podem ser percorridos por teclado com foco anunciado nos títulos");
+    log("cabeçalho, rodapé, links de navegação e percurso por teclado estão estruturados corretamente");
     const tableSemantics = await page.locator("table").evaluateAll(tables => tables.map(table => ({ rows: [...table.rows].slice(table.tHead ? 1 : 0).map(row => row.cells[0]?.tagName), headers: [...table.querySelectorAll("tr:first-child th[scope=col]")].map(header => header.getAttribute("scope")) })));
     assert.ok(tableSemantics.length >= 20, "tabelas de estudo ausentes");
     for (const table of tableSemantics) {
