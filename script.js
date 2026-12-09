@@ -1,13 +1,35 @@
 const $=s=>document.querySelector(s);
 const TABS=["O que é","Requisição","JSON","Laboratório","React","Rotas","Auth","Formulários","Prova","Quiz"];
+const TAB_GROUPS=[
+  {title:"Fundamentos",items:[0,1,2,3]},
+  {title:"React",items:[4,5]},
+  {title:"Integração e dados",items:[6,7]},
+  {title:"Avaliação",items:[8,9]}
+];
 const tabs=$("#tabs");
 function go(i){
   document.querySelectorAll("section").forEach((s,k)=>s.classList.toggle("on",k===i));
-  tabs.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  tabs.querySelectorAll("button").forEach((b)=>b.setAttribute("aria-selected",Number(b.dataset.tab)===i));
   window.scrollTo(0,0);
   try{location.hash="t"+i}catch(e){}
 }
-TABS.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("role","tab");b.onclick=()=>go(i);tabs.appendChild(b)});
+TAB_GROUPS.forEach(group=>{
+  const card=document.createElement("div");
+  card.className="nav-group";
+  const heading=document.createElement("h2");
+  heading.textContent=group.title;
+  card.appendChild(heading);
+  group.items.forEach(i=>{
+    const b=document.createElement("button");
+    b.textContent=TABS[i];
+    b.dataset.tab=String(i);
+    b.setAttribute("role","tab");
+    b.setAttribute("aria-selected","false");
+    b.onclick=()=>go(i);
+    card.appendChild(b);
+  });
+  tabs.appendChild(card);
+});
 
 /* restaurante */
 const R=[["1. Você faz o pedido","O front-end envia uma requisição: “quero a lista de alunos”."],
