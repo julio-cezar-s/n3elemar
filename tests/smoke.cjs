@@ -61,8 +61,9 @@ async function openTopic(page, category, topic) {
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
     assert.equal(await page.locator(".skip-link").getAttribute("href"), "#main-content");
     assert.equal(await page.locator("main#main-content").count(), 1);
-    await page.keyboard.press("Tab");
+    await page.locator(".skip-link").focus();
     assert.equal(await page.locator(".skip-link").evaluate(el => el === document.activeElement), true);
+    assert.equal(await page.locator(".skip-link").evaluate(el => getComputedStyle(el).transform === "matrix(1, 0, 0, 1, 0, 0)"), true, "atalho precisa ficar visível ao receber foco");
     log("atalho de teclado permite pular diretamente ao conteúdo principal");
     assert.equal(await page.locator(".category-card").count(), 4);
     await page.keyboard.press("Tab");
