@@ -114,7 +114,8 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator("#footer-projects-title").innerText(), "Outros projetos");
     assert.equal(await page.locator(".projects-section").evaluate(el => el.tagName), "DIV");
     assert.equal(await page.locator(".projects-section").isVisible(), true);
-    assert.equal(await page.locator(".projects-section").evaluate(el => el.previousElementSibling.tagName), "MAIN");
+    assert.equal(await page.locator(".projects-section").evaluate(el => el.previousElementSibling.matches(".performance-section")), true, "painel de desempenho deve ficar imediatamente antes de Outros projetos");
+    assert.equal(await page.locator(".performance-section").evaluate(el => el.previousElementSibling.tagName), "MAIN", "painel deve ficar logo após o conteúdo principal");
     assert.equal(await page.locator(".projects-section").evaluate(el => el.nextElementSibling.matches("footer.site-footer")), true);
     assert.equal(await page.locator("footer.site-footer .project-link").count(), 0);
     const miniBlocosLink = page.locator(".project-link").filter({ hasText: "Mini-Blocos" });
