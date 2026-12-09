@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="site-version" content="__SITE_VERSION__">
 <script src="js/tema.js?v=20261209-1"></script>
 <link rel="stylesheet" href="css/base.css?v=20261209-css1">
 <link rel="stylesheet" href="css/components/navigation.css?v=20261209-css1">
@@ -21,7 +22,10 @@
 <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
 <header class="site-header" id="page-top">
   <div class="site-header-inner">
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false" title="Ativar modo escuro"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Modo escuro</span></button>
+    <div class="header-actions" aria-label="Controles do portal">
+      <button class="site-update-button" id="site-update-button" type="button" disabled aria-live="polite"><span class="site-update-icon" aria-hidden="true">↻</span><span id="site-update-label">Site atualizado</span></button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false" title="Ativar modo escuro"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Modo escuro</span></button>
+    </div>
     <div class="brand-lockup" aria-label="N3ELEMAR — portal de estudos">
       <span class="brand-mark" aria-hidden="true">N</span>
       <span class="brand-name">N3ELEMAR <span>PORTAL DE ESTUDOS</span></span>
