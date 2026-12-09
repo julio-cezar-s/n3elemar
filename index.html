@@ -345,6 +345,68 @@ const { id } = useParams();   // id = "402" (sempre texto)</pre>
     <tr><td class="m">useNavigate</td><td>Redireciona depois de uma ação: <code class="i">navigate("/painel")</code>. Voltar uma página: <code class="i">navigate(-1)</code>.</td></tr>
     <tr><td class="m">useLocation</td><td>Devolve dados da URL atual: <code class="i">pathname</code>, <code class="i">search</code>, <code class="i">hash</code>.</td></tr>
   </table>
+  <h3>Link, NavLink e useNavigate: quando usar?</h3>
+  <table>
+    <tr><th>Recurso</th><th>Uso correto</th></tr>
+    <tr><td class="m">Link</td><td>Navegação declarativa por clique. Não recarrega a página inteira.</td></tr>
+    <tr><td class="m">NavLink</td><td>Como Link, mas também informa se o link corresponde à rota atual; útil para destacar o item ativo do menu.</td></tr>
+    <tr><td class="m">useNavigate</td><td>Navegação programática após uma ação, como concluir login, salvar ou cancelar.</td></tr>
+    <tr><td class="m">Navigate</td><td>Componente que redireciona declarativamente quando é renderizado.</td></tr>
+  </table>
+<pre>import { Link, NavLink, useNavigate } from "react-router-dom";
+
+&lt;Link to="/ajuda"&gt;Ajuda&lt;/Link&gt;
+
+&lt;NavLink
+  to="/painel"
+  className={({ isActive }) =&gt; isActive ? "ativo" : ""}
+&gt;
+  Painel
+&lt;/NavLink&gt;
+
+function Salvar() {
+  const navigate = useNavigate();
+  async function salvarDados() {
+    // await persistirDados();
+    navigate("/painel", { replace: true });
+  }
+  return &lt;button onClick={salvarDados}&gt;Salvar&lt;/button&gt;;
+}</pre>
+  <p><code class="i">replace: true</code> substitui a entrada atual do histórico; sem essa opção, a navegação normalmente adiciona uma nova entrada. Use <code class="i">navigate(-1)</code> para voltar uma entrada no histórico, quando existir.</p>
+  <h3>useLocation e Navigate</h3>
+<pre>import { useLocation, Navigate } from "react-router-dom";
+
+function PaginaAtual() {
+  const location = useLocation();
+  return &lt;p&gt;Caminho atual: {location.pathname}&lt;/p&gt;;
+}
+
+// Redirecionamento declarativo:
+return usuario ? &lt;Painel /&gt; : &lt;Navigate to="/login" replace /&gt;;</pre>
+  <p><code class="i">useLocation()</code> lê a localização atual, incluindo <code class="i">pathname</code>, <code class="i">search</code>, <code class="i">hash</code> e <code class="i">state</code>. Ele não altera a URL. Para mudar de rota, use <code class="i">Link</code>, <code class="i">NavLink</code>, <code class="i">useNavigate</code> ou <code class="i">Navigate</code>.</p>
+  <h3>Rotas aninhadas: exemplo de estrutura</h3>
+<pre>&lt;Routes&gt;
+  &lt;Route path="/painel" element={&lt;PainelLayout /&gt;}&gt;
+    &lt;Route index element={&lt;Resumo /&gt;} /&gt;
+    &lt;Route path="usuarios" element={&lt;Usuarios /&gt;} /&gt;
+    &lt;Route path="relatorios" element={&lt;Relatorios /&gt;} /&gt;
+  &lt;/Route&gt;
+&lt;/Routes&gt;
+
+function PainelLayout() {
+  return (
+    &lt;&gt;
+      &lt;MenuPainel /&gt;
+      &lt;Outlet /&gt;
+    &lt;/&gt;
+  );
+}</pre>
+  <ul>
+    <li><code class="i">/painel</code> mostra a rota filha <code class="i">index</code> (Resumo).</li>
+    <li><code class="i">/painel/usuarios</code> mostra Usuarios dentro do Outlet do layout.</li>
+    <li><code class="i">path="usuarios"</code> é relativo ao pai; não precisa começar com <code class="i">/</code>.</li>
+    <li>O layout pai permanece renderizado enquanto a rota filha muda.</li>
+  </ul>
   <h3>Exemplo completo: parâmetros, links e navegação</h3>
 <pre>import {
   Routes, Route, Link, useParams, useNavigate
@@ -396,8 +458,12 @@ function App() {
   <h3>Rotas protegidas</h3>
   <p>Um componente “porteiro” verifica se há sessão. Se sim, mostra o <code class="i">Outlet</code>. Se não, manda para o login.</p>
 <pre>function ProtectedRoute() {
-  const { session } = useAuth();
+  const { session, loading } = useAuth();
+
+  // Aguarda a restauração da sessão antes de redirecionar.
+  if (loading) return &lt;p&gt;Verificando sessão...&lt;/p&gt;;
   if (!session) return &lt;Navigate to="/login" replace /&gt;;
+
   return &lt;Outlet /&gt;;
 }
 
