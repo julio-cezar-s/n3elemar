@@ -197,3 +197,63 @@
   .footer-nav{justify-content:flex-start}
   .footer-bottom{grid-column:auto;flex-direction:column;gap:5px}
 }
+
+
+/* Chamada para avaliação pública do repositório no GitHub */
+.github-rating-menu{
+  width:min(100%,900px);
+  margin:18px auto 0;
+}
+.github-rating-menu-link{
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) 20px;
+  align-items:center;
+  gap:12px;
+  min-height:72px;
+  padding:13px 16px;
+  border:1px solid color-mix(in srgb,var(--pri) 38%,var(--line));
+  border-radius:15px;
+  background:color-mix(in srgb,var(--pri) 6%,var(--card));
+  color:var(--ink);
+  text-decoration:none;
+  transition:border-color .18s ease,background .18s ease,transform .18s ease;
+}
+.github-rating-menu-link:hover{
+  border-color:var(--pri);
+  background:color-mix(in srgb,var(--pri) 10%,var(--card));
+  transform:translateY(-1px);
+}
+.github-rating-menu-link:focus-visible{
+  outline:3px solid var(--pri);
+  outline-offset:3px;
+}
+.github-rating-menu-icon{
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:var(--pri);
+  color:var(--pri-t);
+  font-size:1.25rem;
+}
+.github-rating-menu-copy{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.github-rating-menu-copy strong{font-size:.92rem;line-height:1.3}
+.github-rating-menu-copy small{color:var(--mut);font-size:.78rem;line-height:1.45}
+.github-rating-menu-arrow{color:var(--pri);font-size:1.25rem;text-align:center}
+.footer-nav .footer-github-rating{font-weight:800}
+@media(max-width:420px){
+  .github-rating-menu{margin-top:14px}
+  .github-rating-menu-link{grid-template-columns:36px minmax(0,1fr) 16px;gap:9px;padding:12px}
+  .github-rating-menu-icon{width:36px;height:36px}
+  .github-rating-menu-copy strong{font-size:.86rem}
+  .github-rating-menu-copy small{font-size:.74rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .github-rating-menu-link{transition:none}
+}
