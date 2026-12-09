@@ -514,11 +514,46 @@ export const supabase = createClient(url, key);</pre>
     <tr><td>Se vazar</td><td>Atacante forja tokens de qualquer usuário</td><td>Só a chave pública é exposta</td></tr>
     <tr><td>Verificação</td><td>Precisa do segredo em cada serviço</td><td>Endpoint público JWKS</td></tr>
   </table>
+  <h4>JWT não é a mesma coisa que sessão</h4>
+  <table>
+    <tr><th>Termo</th><th>O que significa</th></tr>
+    <tr><td class="m">JWT / access token</td><td>Credencial assinada enviada nas requisições para identificar o usuário e suas permissões. Tem prazo de validade.</td></tr>
+    <tr><td class="m">Refresh token</td><td>Credencial usada pelo cliente Supabase para obter novos tokens de acesso, conforme o fluxo de sessão.</td></tr>
+    <tr><td class="m">Session</td><td>Objeto gerenciado pelo cliente que reúne os dados da sessão, incluindo tokens e informações de expiração.</td></tr>
+  </table>
+  <p><b>Cuidado de prova:</b> JWT é assinado, mas seu payload normalmente é apenas codificado em Base64URL, não criptografado. Portanto, não coloque senhas, segredos ou dados privados nas claims. A assinatura permite verificar integridade e autenticidade; não torna o conteúdo secreto.</p>
+  <h4>Claims que aparecem com frequência</h4>
+  <ul>
+    <li><code class="i">sub</code>: identificador do sujeito; no Supabase, normalmente o ID do usuário.</li>
+    <li><code class="i">exp</code>: instante de expiração do token.</li>
+    <li><code class="i">role</code>: papel usado para a autorização no PostgreSQL, como <code class="i">anon</code> ou <code class="i">authenticated</code>.</li>
+    <li><code class="i">aal</code>: nível de garantia da autenticação, relevante para MFA.</li>
+  </ul>
+  <p><b>Não confunda:</b> estar autenticado significa que a identidade foi reconhecida; isso não significa ter permissão para ler ou alterar qualquer registro. A autorização depende das permissões SQL e das políticas RLS.</p>
   <h3>RLS: o banco decide quem vê cada linha</h3>
   <p>Cada requisição leva o cabeçalho <code class="i">Authorization: Bearer TOKEN</code>. Sem token válido o papel é <b>anon</b>. Com token válido é <b>authenticated</b>. O próprio PostgreSQL avalia as políticas antes de devolver as linhas.</p>
 <pre>create policy "Leitura própria" on public.notas
 for select to authenticated
 using ( (select auth.uid()) = user_id );</pre>
+  <h4>Como as operações usam as políticas</h4>
+  <table>
+    <tr><th>Operação</th><th>O que a política precisa garantir</th></tr>
+    <tr><td class="m">SELECT</td><td><code class="i">USING</code> limita as linhas que podem ser lidas.</td></tr>
+    <tr><td class="m">INSERT</td><td><code class="i">WITH CHECK</code> impede inserir uma linha em nome de outro usuário.</td></tr>
+    <tr><td class="m">UPDATE</td><td><code class="i">USING</code> limita a linha original; <code class="i">WITH CHECK</code> valida a linha depois da alteração.</td></tr>
+    <tr><td class="m">DELETE</td><td><code class="i">USING</code> limita quais linhas podem ser excluídas.</td></tr>
+  </table>
+  <pre>-- INSERT: só cria registro com o próprio user_id
+create policy "cria nota propria" on public.notas
+for insert to authenticated
+with check ((select auth.uid()) = user_id);
+
+-- UPDATE: só altera registro próprio e não transfere a propriedade
+create policy "atualiza nota propria" on public.notas
+for update to authenticated
+using ((select auth.uid()) = user_id)
+with check ((select auth.uid()) = user_id);</pre>
+  <p><b>Regra para memorizar:</b> <code class="i">USING</code> pergunta “qual linha existente posso atingir?”; <code class="i">WITH CHECK</code> pergunta “o resultado que estou tentando gravar é permitido?”. RLS complementa, mas não substitui, privilégios SQL como <code class="i">GRANT</code>.</p>
   <div class="card">
     <b>Simulador de RLS.</b> Tabela <code class="i">notas</code> com a política acima. Escolha quem faz o SELECT:
     <div class="row"><select id="rlsWho" aria-label="Quem consulta"><option value="">Sem login (anon)</option><option>Ana</option><option>Bruno</option></select></div>
