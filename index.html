@@ -129,11 +129,19 @@ const alunos = await resp.json();</pre>
   const [erro, setErro] = useState(null);
 
   useEffect(() =&gt; {
-    fetch("/api/alunos")
+    const controller = new AbortController();
+
+    fetch("/api/alunos", { signal: controller.signal })
       .then(r =&gt; { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(setAlunos)
-      .catch(() =&gt; setErro("Não deu para carregar"))
-      .finally(() =&gt; setCarregando(false));
+      .catch(e =&gt; {
+        if (e.name !== "AbortError") setErro("Não deu para carregar");
+      })
+      .finally(() =&gt; {
+        if (!controller.signal.aborted) setCarregando(false);
+      });
+
+    return () =&gt; controller.abort();
   }, []);
 
   if (carregando) return &lt;p&gt;Carregando…&lt;/p&gt;;
