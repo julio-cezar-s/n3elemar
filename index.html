@@ -1,314 +1,635 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#080810" />
-    <title>Retro Turbo Racer</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+<title>Aprenda API do zero</title>
+<meta name="claude:search" content="Guia interativo em português para aprender o que é uma API: analogia do restaurante, métodos HTTP, status, JSON, laboratório simulado para enviar requisições, exemplos com fetch, React e Express, e um quiz. Feito para estudantes de desenvolvimento de sistemas, com foco em React, React Router, Supabase Auth e React Hook Form com Zod, e as questões da prova comentadas.">
 
-    <link rel="stylesheet" href="css/estilos/base.css?v=3.3.0" />
-    <link rel="stylesheet" href="css/estilos/menus.css?v=3.3.0" />
-    <link rel="stylesheet" href="css/estilos/paisagem.css?v=3.3.0" />
-    <link rel="stylesheet" href="css/estilos/hud.css?v=3.3.0" />
-    <link rel="stylesheet" href="css/estilos/carregamento.css?v=3.3.0" />
-    <link rel="stylesheet" href="css/estilos/layout.css?v=3.3.0" />
-  </head>
+</head>
+<body>
+<header>
+  <h1>Aprenda API do zero</h1>
+  <p>Do conceito até usar uma API em React ou Express. Clique, teste e erre à vontade: tudo aqui é simulado e não quebra nada.</p>
+</header>
+<nav><div id="tabs" role="tablist"></div></nav>
+<main>
 
-  <body class="carregando">
-    <noscript>Este jogo precisa de JavaScript ativado. / This game requires JavaScript.</noscript>
+<section id="s0">
+  <h2>O que é uma API?</h2>
+  <p>API significa <b>Interface de Programação de Aplicações</b>. Na prática: é um jeito combinado para um programa pedir coisas a outro programa, sem precisar saber como ele funciona por dentro.</p>
+  <p>Pense num restaurante. Você não entra na cozinha: fala com o garçom. Clique nas etapas:</p>
+  <div class="steps" id="resto"></div>
+  <div class="map">
+    <div><b>Cliente</b><small>seu front-end (React, Angular…)</small></div>
+    <div><b>Garçom</b><small>a API</small></div>
+    <div><b>Cozinha</b><small>servidor e banco de dados</small></div>
+  </div>
+  <div class="card"><b>Por que importa em Frameworks?</b><br>Quase todo framework moderno (React, Angular, Vue, Next, Express, Spring) existe para consumir ou criar APIs. Entender isto destrava a matéria inteira.</div>
+</section>
 
-    <main id="game-container">
-      <!-- HUD -->
-      <header id="hud">
-        <div class="hud-box">
-          <span class="hud-label" data-i18n="hud.pontos"></span>
-          <span id="score">00000</span>
-        </div>
+<section id="s1">
+  <h2>Requisição e resposta</h2>
+  <p>Toda conversa com uma API tem duas partes: você faz uma <b>requisição</b> e ela devolve uma <b>resposta</b>.</p>
+  <pre>GET https://api.exemplo.com/alunos/2      ← requisição
+Accept: application/json
 
-        <div class="hud-box">
-          <span class="hud-label" data-i18n="hud.velocidade"></span>
-          <span class="hud-valor"><span id="speedometer"></span></span>
-        </div>
+HTTP 200 OK                               ← resposta
+{ "id": 2, "nome": "Marina", "curso": "ADS" }</pre>
+  <h3>Os 4 métodos principais (CRUD)</h3>
+  <table>
+    <tr><td class="m g">GET</td><td>Buscar dados<br><span class="exp">Listar alunos, ver um aluno</span></td></tr>
+    <tr><td class="m p">POST</td><td>Criar<br><span class="exp">Cadastrar um aluno novo</span></td></tr>
+    <tr><td class="m w">PUT</td><td>Atualizar<br><span class="exp">Trocar os dados de um aluno</span></td></tr>
+    <tr><td class="m r">DELETE</td><td>Apagar<br><span class="exp">Remover um aluno</span></td></tr>
+  </table>
+  <h3>Códigos de status</h3>
+  <table>
+    <tr><td class="m g">200</td><td>Deu certo</td></tr>
+    <tr><td class="m g">201</td><td>Criado com sucesso (resposta do POST)</td></tr>
+    <tr><td class="m w">400</td><td>Você mandou algo errado</td></tr>
+    <tr><td class="m w">401 / 403</td><td>Sem login ou sem permissão</td></tr>
+    <tr><td class="m w">404</td><td>Não encontrado</td></tr>
+    <tr><td class="m r">500</td><td>Erro dentro do servidor (a culpa não é sua)</td></tr>
+  </table>
+  <h3>Partes de uma URL de API</h3>
+  <pre>https://api.exemplo.com/alunos/2?curso=ADS
+└── base ──────────┘└ rota ┘└id┘└ filtro (query) ┘</pre>
+</section>
 
-        <div class="hud-box">
-          <span class="hud-label" data-i18n="hud.distancia"></span>
-          <span class="hud-valor">
-            <span id="distanceometer"></span>
-            <small data-unidade="distancia"></small>
-          </span>
-        </div>
+<section id="s2">
+  <h2>JSON: a língua das APIs</h2>
+  <p>As APIs conversam em <b>JSON</b>: texto organizado em pares <code class="i">chave: valor</code>. Se você já viu objetos em JavaScript, é quase igual (mas as chaves levam aspas).</p>
+<pre>{
+  "id": 2,
+  "nome": "Marina",
+  "ativo": true,
+  "notas": [8.5, 9, 7.5],
+  "endereco": { "cidade": "Recife" }
+}</pre>
+  <div class="card">
+    <b>Tente você:</b> edite o JSON abaixo. Se escrever algo inválido, o erro aparece na hora.
+    <textarea id="jsonIn" spellcheck="false">{"nome": "Julio", "periodo": 2}</textarea>
+    <p class="status" id="jsonOut"></p>
+  </div>
+  <p>Em JavaScript: <code class="i">JSON.parse(texto)</code> vira objeto e <code class="i">JSON.stringify(objeto)</code> vira texto.</p>
+</section>
 
-        <!-- TURBO (barra no HUD) -->
-        <div id="turbo-container">
-          <div class="turbo-info">
-            <span data-i18n="termos.turbo"></span>
-            <span id="turboPercentage">100%</span>
-          </div>
+<section id="s3">
+  <h2>Laboratório: mande requisições</h2>
+  <p>Esta é uma API de mentira que mora na página. Ela guarda uma lista de alunos na memória. Use os atalhos ou monte sua requisição.</p>
+  <div class="row" id="presets"></div>
+  <div class="card">
+    <div class="row">
+      <select id="met" aria-label="Método"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select>
+      <input id="url" value="/alunos" aria-label="Rota" autocapitalize="none" spellcheck="false">
+    </div>
+    <label for="body" class="exp">Corpo (JSON), usado em POST e PUT</label>
+    <textarea id="body" spellcheck="false">{"nome": "Ana", "curso": "ADS"}</textarea>
+    <div class="row"><button class="btn" id="send">Enviar requisição</button><button class="ghost" id="reset">Reiniciar dados</button></div>
+    <p class="status" id="st" aria-live="polite">Aguardando…</p>
+    <pre id="res">Clique em “Enviar requisição”.</pre>
+  </div>
+  <div class="card"><b>Desafio:</b> 1) liste os alunos. 2) crie um aluno com POST. 3) busque o aluno criado pelo id. 4) mude o nome com PUT. 5) apague com DELETE. 6) tente buscar o id apagado e veja o 404.</div>
+</section>
 
-          <div class="turbo-track">
-            <div id="turboBar"></div>
-          </div>
-        </div>
+<section id="s4">
+  <h2>API com React</h2>
+  <p>React é o foco da sua matéria, então vamos nele. A ideia é sempre a mesma: pedir, esperar, mostrar.</p>
+  <div class="card"><b>O ciclo em 4 passos</b><br>1. <code class="i">useState</code> guarda os dados.<br>2. <code class="i">useEffect</code> dispara a busca quando o componente aparece.<br>3. O JSX mostra o que está no estado, com <code class="i">.map()</code>.<br>4. Um evento (como <code class="i">onSubmit</code>) envia um POST e atualiza o estado.</div>
+  <h3>JavaScript puro com fetch</h3>
+<pre>const resp = await fetch("https://api.exemplo.com/alunos");
+if (!resp.ok) throw new Error("Falhou: " + resp.status);
+const alunos = await resp.json();</pre>
+  <p><code class="i">await</code> espera a resposta chegar sem travar a página. <code class="i">resp.ok</code> é verdadeiro para status 200 a 299.</p>
+  <h3>React: buscar e mostrar</h3>
+<pre>function Alunos() {
+  const [alunos, setAlunos] = useState([]);
+  const [erro, setErro] = useState(null);
 
-        <button
-          id="fullscreenBtn"
-          class="hud-pause-btn hud-fullscreen-btn hidden"
-          type="button"
-          data-tela-cheia="icone"
-          data-i18n-aria="acessibilidade.telaCheia"
-          aria-pressed="false"
-        >
-          ⛶
-        </button>
+  useEffect(() =&gt; {
+    fetch("/api/alunos")
+      .then(r =&gt; r.json())
+      .then(setAlunos)
+      .catch(() =&gt; setErro("Não deu para carregar"));
+  }, []);
 
-        <button
-          id="pauseBtn"
-          class="hud-pause-btn"
-          type="button"
-          data-i18n-aria="acessibilidade.pausar"
-        >
-          ⏸
-        </button>
-      </header>
+  if (erro) return &lt;p&gt;{erro}&lt;/p&gt;;
+  return &lt;ul&gt;{alunos.map(a =&gt; &lt;li key={a.id}&gt;{a.nome}&lt;/li&gt;)}&lt;/ul&gt;;
+}</pre>
+  <p>O <code class="i">useEffect</code> com <code class="i">[]</code> roda uma vez, quando o componente aparece. Guarde a resposta em estado para a tela atualizar.</p>
+  <h3>As três telas: carregando, erro e sucesso</h3>
+  <p>Uma API demora e pode falhar. Por isso o componente de verdade tem um estado para cada situação:</p>
+<pre>function Alunos() {
+  const [alunos, setAlunos] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState(null);
 
-      <!-- MUNDO DO JOGO -->
-      <section id="game-world">
-        <div id="environment"></div>
+  useEffect(() =&gt; {
+    fetch("/api/alunos")
+      .then(r =&gt; { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(setAlunos)
+      .catch(() =&gt; setErro("Não deu para carregar"))
+      .finally(() =&gt; setCarregando(false));
+  }, []);
 
-        <canvas id="gameCanvas" width="640" height="360">
-          Seu navegador não suporta Canvas. / Your browser does not support Canvas.
-        </canvas>
-      </section>
+  if (carregando) return &lt;p&gt;Carregando…&lt;/p&gt;;
+  if (erro) return &lt;p&gt;{erro}&lt;/p&gt;;
+  return &lt;ul&gt;{alunos.map(a =&gt; &lt;li key={a.id}&gt;{a.nome}&lt;/li&gt;)}&lt;/ul&gt;;
+}</pre>
+  <p>O <code class="i">key</code> ajuda o React a saber qual item é qual na lista. Use o id que vem da API.</p>
+  <h3>Enviar dados com POST</h3>
+<pre>function NovoAluno({ alunos, setAlunos }) {
+  const [nome, setNome] = useState("");
 
-      <!-- CONTROLES PARA CELULAR -->
-      <div id="mobile-controls">
-        <button id="leftBtn" type="button" data-i18n-aria="acessibilidade.esquerda">
-          ◀
-        </button>
+  async function cadastrar(e) {
+    e.preventDefault();
+    const resp = await fetch("/api/alunos", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nome })
+    });
+    const novo = await resp.json();
+    setAlunos([...alunos, novo]);
+    setNome("");
+  }
 
-        <button id="turboBtn" type="button" data-i18n="termos.turbo" data-i18n-aria="acessibilidade.turbo"></button>
+  return (
+    &lt;form onSubmit={cadastrar}&gt;
+      &lt;input value={nome} onChange={e =&gt; setNome(e.target.value)} /&gt;
+      &lt;button&gt;Salvar&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</pre>
+  <p>O <code class="i">e.preventDefault()</code> impede a página de recarregar. O <code class="i">headers</code> avisa à API que o corpo é JSON, e o <code class="i">JSON.stringify</code> transforma o objeto em texto.</p>
+  <div class="card"><b>Erro de CORS?</b> Se o navegador bloquear a chamada, é uma regra de segurança: a API precisa autorizar o seu site. No Vite, dá para usar um <code class="i">proxy</code> no desenvolvimento. Esse erro cai muito em prova e em trabalho.</div>
+  <h3>Express (Node): criar a sua própria API</h3>
+<pre>const express = require("express");
+const app = express();
+app.use(express.json());
 
-        <button id="rightBtn" type="button" data-i18n-aria="acessibilidade.direita">
-          ▶
-        </button>
-      </div>
+const alunos = [{ id: 1, nome: "Marina" }];
 
-      <!-- TELA INICIAL -->
-      <section id="startScreen" class="screen">
-        <div class="menu-content">
-          <h1>RETRO TURBO RACER</h1>
-          <p data-i18n="menu.subtitulo"></p>
-          <p id="carregamentoAviso" class="carregamento-aviso" data-i18n="carregamento.aviso"></p>
+app.get("/alunos", (req, res) =&gt; res.json(alunos));
 
-          <div class="menu-buttons">
-            <button id="playBtn" class="menu-btn" type="button" data-i18n="menu.jogar"></button>
+app.post("/alunos", (req, res) =&gt; {
+  const novo = { id: Date.now(), ...req.body };
+  alunos.push(novo);
+  res.status(201).json(novo);
+});
 
-            <button id="recordsBtn" class="menu-btn" type="button" data-i18n="menu.recordes"></button>
+app.listen(3000);</pre>
+  <p>Cada <code class="i">app.get</code> ou <code class="i">app.post</code> é uma rota: o método e o caminho que o front-end vai chamar.</p>
+  <div class="card"><b>Dica de estudo:</b> pratique com uma API pública gratuita, como a ViaCEP (consulta de CEP) ou a PokéAPI, no seu computador. Aqui na página a rede externa é bloqueada, por isso o laboratório é simulado.</div>
+</section>
 
-            <button id="optionsBtn" class="menu-btn" type="button" data-i18n="menu.opcoes"></button>
-          </div>
+<section id="r1">
+  <h2>React Router: navegação sem recarregar</h2>
+  <p>Numa <b>SPA</b> (Single-Page Application) o navegador carrega a página uma vez e o JavaScript troca as telas. O roteador sincroniza a URL com os componentes. Depois do primeiro carregamento só trafegam dados (JSON), não páginas HTML inteiras.</p>
+  <table>
+    <tr><th></th><th>Tradicional (MPA)</th><th>SPA (React)</th></tr>
+    <tr><td>Roteamento</td><td>No servidor</td><td>No cliente (navegador)</td></tr>
+    <tr><td>A cada clique</td><td>Novo HTML e tela em branco</td><td>Só dados JSON e transição fluida</td></tr>
+  </table>
+  <h3>Instalação</h3>
+<pre>npm install react-router-dom
 
-          <div class="seletor-idioma" data-seletor-idioma></div>
+// main.jsx
+import { BrowserRouter } from "react-router-dom";
+ReactDOM.createRoot(document.getElementById("root")).render(
+  &lt;BrowserRouter&gt;
+    &lt;App /&gt;
+  &lt;/BrowserRouter&gt;
+);</pre>
+  <p>O <code class="i">BrowserRouter</code> envolve o app e dá a todos os componentes acesso à navegação e ao histórico.</p>
+  <h3>As três peças</h3>
+  <table>
+    <tr><td class="m"><code>&lt;Routes&gt;</code></td><td>Contêiner: examina as rotas filhas e decide qual renderizar.</td></tr>
+    <tr><td class="m"><code>&lt;Route&gt;</code></td><td>Liga um <code class="i">path</code> a um componente (<code class="i">element</code>).</td></tr>
+    <tr><td class="m"><code>&lt;Link&gt;</code></td><td>Troca a URL sem recarregar a página (no lugar do <code class="i">&lt;a&gt;</code>).</td></tr>
+  </table>
+  <div class="card">
+    <b>Simulador de rotas.</b> Digite uma URL e veja qual rota o React Router escolheria com este mapa:
+<pre>&lt;Routes&gt;
+  &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+  &lt;Route path="/sobre" element={&lt;Sobre /&gt;} /&gt;
+  &lt;Route path="/produto/:id" element={&lt;Produto /&gt;} /&gt;
+  &lt;Route path="/dashboard" element={&lt;DashboardLayout /&gt;}&gt;
+    &lt;Route index element={&lt;VisaoGeral /&gt;} /&gt;
+    &lt;Route path="relatorios" element={&lt;Relatorios /&gt;} /&gt;
+  &lt;/Route&gt;
+  &lt;Route path="*" element={&lt;NotFoundPage /&gt;} /&gt;
+&lt;/Routes&gt;</pre>
+    <div class="row"><input id="rpath" value="/produto/402" aria-label="URL" autocapitalize="none" spellcheck="false"></div>
+    <div class="row" id="rbtns"></div>
+    <p class="status" id="rres" aria-live="polite"></p>
+  </div>
+  <h3>Rotas dinâmicas: useParams</h3>
+<pre>// rota: path="/produto/:id"   URL: /produto/402
+const { id } = useParams();   // id = "402" (sempre texto)</pre>
+  <h3>Rotas aninhadas e Outlet</h3>
+  <p>A rota pai desenha o layout fixo (menu lateral, topo) e o <code class="i">&lt;Outlet /&gt;</code> é o espaço onde a rota filha aparece. A rota <code class="i">index</code> é a filha padrão de <code class="i">/dashboard</code>.</p>
+<pre>function DashboardLayout() {
+  return (
+    &lt;div&gt;
+      &lt;Menu /&gt;
+      &lt;Outlet /&gt;   {/* VisaoGeral ou Relatorios */}
+    &lt;/div&gt;
+  );
+}</pre>
+  <h3>Navegação por código</h3>
+  <table>
+    <tr><td class="m">useNavigate</td><td>Redireciona depois de uma ação: <code class="i">navigate("/painel")</code>. Voltar uma página: <code class="i">navigate(-1)</code>.</td></tr>
+    <tr><td class="m">useLocation</td><td>Devolve dados da URL atual: <code class="i">pathname</code>, <code class="i">search</code>, <code class="i">hash</code>.</td></tr>
+  </table>
+  <h3>Rotas protegidas</h3>
+  <p>Um componente “porteiro” verifica se há sessão. Se sim, mostra o <code class="i">Outlet</code>. Se não, manda para o login.</p>
+<pre>function ProtectedRoute() {
+  const { session } = useAuth();
+  if (!session) return &lt;Navigate to="/login" replace /&gt;;
+  return &lt;Outlet /&gt;;
+}
 
-          <p id="versaoDoJogo" class="versao-do-jogo"></p>
-        </div>
-      </section>
+&lt;Route element={&lt;ProtectedRoute /&gt;}&gt;
+  &lt;Route path="/admin" element={&lt;Admin /&gt;} /&gt;
+&lt;/Route&gt;</pre>
+  <p>O <code class="i">replace</code> troca a entrada do histórico, então o botão voltar não leva de volta à página bloqueada.</p>
+  <div class="card"><b>Boas práticas:</b> deixe a rota <code class="i">path="*"</code> (404) no final. Não ponha estado de uma única página no layout global. Em rotas aninhadas, prefira links relativos (sem a barra <code class="i">/</code> no início) para facilitar mudanças na estrutura.</div>
+</section>
 
-      <!-- TELA DE PAUSA -->
-      <section id="pauseScreen" class="screen hidden">
-        <div class="menu-content">
-          <h2 data-i18n="pausa.titulo"></h2>
+<section id="r2">
+  <h2>Autenticação com Vite e Supabase</h2>
+  <p>O Supabase Auth usa o motor <b>GoTrue</b>, isolado no schema privado <code class="i">auth</code> do PostgreSQL. As credenciais e os hashes ficam lá e a API pública (PostgREST) não tem permissão de mexer neles.</p>
+  <h3>Formas de entrar</h3>
+  <table>
+    <tr><td class="m">E-mail e senha</td><td>Hash com Bcrypt/Argon2. Portais tradicionais.</td></tr>
+    <tr><td class="m">Link mágico</td><td>Token de uso único por e-mail, trocado por sessão. Sem senha.</td></tr>
+    <tr><td class="m">Passkeys</td><td>Chave pública (WebAuthn) com biometria. Resistente a phishing.</td></tr>
+    <tr><td class="m">OAuth 2.0</td><td>Google, GitHub etc., com fluxo PKCE.</td></tr>
+    <tr><td class="m">Anônima</td><td>Usuário temporário sem credencial, para testar produto.</td></tr>
+  </table>
+  <h3>Conectando o Vite ao Supabase</h3>
+<pre># .env.local
+VITE_SUPABASE_URL="https://SEU-PROJETO.supabase.co"
+VITE_SUPABASE_ANON_KEY="chave-anonima-aqui"
 
-          <div class="pause-options">
-            <button id="resumeBtn" class="menu-btn" type="button" data-i18n="pausa.continuar"></button>
+// supabaseClient.ts
+import { createClient } from "@supabase/supabase-js";
+const url = import.meta.env.VITE_SUPABASE_URL;
+const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
+if (!url || !key) throw new Error("Variáveis do Supabase ausentes");
+export const supabase = createClient(url, key);</pre>
+  <p>A chave anônima pode ficar no navegador porque ela <b>não ignora as regras RLS</b>. A proteção de verdade está no banco. O cliente também cuida do ciclo de vida dos tokens e guarda a sessão.</p>
+  <h3>Login</h3>
+<pre>const onSubmit = async (data) =&gt; {
+  const { error } = await supabase.auth.signInWithPassword({
+    email: data.email,
+    password: data.password,
+  });
+  if (error) { setErrorMessage("Falha ao autenticar."); return; }
+  navigate("/dashboard");
+};</pre>
+  <h3>O JWT: a credencial portátil</h3>
+  <p>Depois do login o GoTrue entrega um <b>JWT</b>, texto em três partes separadas por ponto:</p>
+  <table>
+    <tr><td class="m r">Header</td><td>Algoritmo de assinatura, por exemplo <code class="i">{"alg":"ES256","typ":"JWT"}</code>.</td></tr>
+    <tr><td class="m p">Payload</td><td>Identidade e validade: <code class="i">sub</code> (id do usuário), <code class="i">role</code>, <code class="i">aal</code> (nível de MFA) e <code class="i">exp</code> (expiração).</td></tr>
+    <tr><td class="m g">Signature</td><td>Assinatura criada com a chave privada do servidor. Garante que ninguém alterou o token.</td></tr>
+  </table>
+  <table>
+    <tr><th>Propriedade</th><th>HS256 (legado)</th><th>ES256 (recomendado)</th></tr>
+    <tr><td>Chaves</td><td>Uma chave secreta compartilhada</td><td>Par público e privado</td></tr>
+    <tr><td>Se vazar</td><td>Atacante forja tokens de qualquer usuário</td><td>Só a chave pública é exposta</td></tr>
+    <tr><td>Verificação</td><td>Precisa do segredo em cada serviço</td><td>Endpoint público JWKS</td></tr>
+  </table>
+  <h3>RLS: o banco decide quem vê cada linha</h3>
+  <p>Cada requisição leva o cabeçalho <code class="i">Authorization: Bearer TOKEN</code>. Sem token válido o papel é <b>anon</b>. Com token válido é <b>authenticated</b>. O próprio PostgreSQL avalia as políticas antes de devolver as linhas.</p>
+<pre>create policy "Leitura própria" on public.notas
+for select to authenticated
+using ( (select auth.uid()) = user_id );</pre>
+  <div class="card">
+    <b>Simulador de RLS.</b> Tabela <code class="i">notas</code> com a política acima. Escolha quem faz o SELECT:
+    <div class="row"><select id="rlsWho" aria-label="Quem consulta"><option value="">Sem login (anon)</option><option>Ana</option><option>Bruno</option></select></div>
+    <p class="status" id="rlsHead"></p>
+    <pre id="rlsOut"></pre>
+  </div>
+  <p>O <code class="i">(select auth.uid())</code> entre parênteses faz o Postgres calcular a função <b>uma vez por consulta</b> e usar índices. Sem o <code class="i">select</code>, ela roda para cada linha da tabela e a performance despenca.</p>
+  <h3>MFA e papéis no token</h3>
+  <p><b>MFA:</b> o login com senha dá nível <code class="i">aal1</code>. Depois do desafio TOTP (código do celular) vira <code class="i">aal2</code>. Uma política pode exigir <code class="i">((select auth.jwt()) ->> 'aal') = 'aal2'</code> para operações de risco, como transações financeiras.</p>
+  <p><b>Papéis (roles):</b> <code class="i">raw_user_meta_data</code> o usuário edita pelo front-end, então é inseguro para autorização. <code class="i">raw_app_meta_data</code> só o servidor altera, então é o lugar certo para papéis e IDs de organização. Um <i>Custom Access Token Hook</i> (função SQL) injeta essas informações no JWT antes de ele ser emitido.</p>
+  <div class="card"><b>Fluxo completo:</b> formulário (useForm) → validação (Zod) → GoTrue valida e gera o JWT → o app envia <code class="i">Authorization: Bearer</code> → PostgREST e RLS liberam só as linhas permitidas.</div>
+</section>
 
-            <button id="soundBtn" class="menu-btn" type="button"></button>
+<section id="r3">
+  <h2>Formulários: React Hook Form, Zod e Supabase</h2>
+  <p>Validar serve a três coisas: <b>experiência</b> (feedback claro), <b>integridade</b> (dados no formato certo) e <b>segurança</b>. Mas lembre: a validação do front-end é <b>conveniência</b>. A <b>garantia</b> vem do banco (constraints e RLS), porque alguém pode ignorar o seu front e chamar a API direto.</p>
+  <h3>Controlado vs não-controlado</h3>
+  <p>Com <code class="i">useState</code> (controlado), cada tecla re-renderiza o componente. O <code class="i">useForm</code> (não-controlado) usa referências e só lê o valor quando precisa, então é mais rápido.</p>
+<pre>const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm();
 
-            <button class="menu-btn hidden" type="button" data-tela-cheia="texto"></button>
+&lt;form onSubmit={handleSubmit(onSubmit)}&gt;
+  &lt;input {...register("email")} /&gt;
+  &lt;input type="password" {...register("password")} /&gt;
+  &lt;button disabled={isSubmitting}&gt;
+    {isSubmitting ? "Entrando…" : "Entrar"}
+  &lt;/button&gt;
+&lt;/form&gt;</pre>
+  <h3>Zod: o schema como contrato</h3>
+<pre>const loginSchema = z.object({
+  email: z.string().email("E-mail inválido"),
+  password: z.string().min(8, "Mínimo de 8 caracteres"),
+});
+type LoginForm = z.infer&lt;typeof loginSchema&gt;;   // tipos grátis
 
-            <button id="particlesBtn" class="menu-btn" type="button"></button>
+useForm&lt;LoginForm&gt;({ resolver: zodResolver(loginSchema), mode: "onTouched" });</pre>
+  <p>Uma única fonte de verdade para regras e tipos TypeScript. O <code class="i">zodResolver</code> liga o schema ao React Hook Form.</p>
+  <h3>Cadastro com confirmação de senha</h3>
+<pre>const signUpSchema = z.object({
+  nome: z.string().min(2, "Informe seu nome"),
+  email: z.string().email("E-mail inválido"),
+  password: z.string().min(8, "Mínimo de 8 caracteres")
+    .regex(/[0-9]/, "Inclua um número"),
+  confirmPassword: z.string(),
+}).refine((d) =&gt; d.password === d.confirmPassword, {
+  message: "As senhas não conferem",
+  path: ["confirmPassword"],
+});</pre>
+  <p>O <code class="i">path</code> diz em qual campo o erro aparece. Para reutilizar: faça um schema base e use <code class="i">.pick()</code> (só alguns campos, como no login) e <code class="i">.extend()</code> (campos extras, como no cadastro).</p>
+  <div class="card">
+    <b>Teste o formulário de cadastro.</b> Troque o modo (<code class="i">mode</code>) e veja <i>quando</i> os erros aparecem.
+    <div class="row"><select id="fmode" aria-label="Modo de validação"><option value="onSubmit">onSubmit (padrão)</option><option value="onBlur">onBlur</option><option value="onChange">onChange</option><option value="onTouched" selected>onTouched (recomendado)</option></select></div>
+    <div class="row"><input id="fnome" placeholder="Nome" aria-label="Nome"></div><p class="exp" id="enome"></p>
+    <div class="row"><input id="femail" placeholder="E-mail" aria-label="E-mail" autocapitalize="none"></div><p class="exp" id="eemail"></p>
+    <div class="row"><input id="fsenha" type="password" placeholder="Senha" aria-label="Senha"></div><p class="exp" id="esenha"></p>
+    <div class="row"><input id="fconf" type="password" placeholder="Confirmar senha" aria-label="Confirmar senha"></div><p class="exp" id="econf"></p>
+    <div class="row"><button class="btn" id="fsend">Cadastrar</button></div>
+    <p class="status" id="fres" aria-live="polite"></p>
+  </div>
+  <table>
+    <tr><th>Modo</th><th>Quando valida</th></tr>
+    <tr><td class="m">onSubmit</td><td>Ao enviar (padrão). Bom para formulários curtos.</td></tr>
+    <tr><td class="m">onBlur</td><td>Ao sair do campo.</td></tr>
+    <tr><td class="m">onChange</td><td>A cada tecla.</td></tr>
+    <tr><td class="m">onTouched</td><td>Ao sair do campo e, depois, a cada tecla. Recomendado no cadastro.</td></tr>
+  </table>
+  <p>Outros itens do <code class="i">formState</code>: <code class="i">isValid</code> (todos os campos passam), <code class="i">isDirty</code> (usuário mudou algo) e <code class="i">touchedFields</code> (campos que já perderam o foco).</p>
+  <h3>Enviando ao Supabase</h3>
+<pre>const onSubmit = async (v) =&gt; {
+  const { error } = await supabase.auth.signUp({
+    email: v.email,
+    password: v.password,
+    options: { data: { nome: v.nome } },
+  });
+  if (error) return handleAuthError(error);
+  navigate("/confirme-seu-email");
+};</pre>
+  <p>Os metadados em <code class="i">options.data</code> o usuário pode editar: use só para dados de perfil, nunca para papéis.</p>
+  <h3>Do error.code ao campo</h3>
+  <table>
+    <tr><td class="m">invalid_credentials</td><td>“E-mail ou senha incorretos” (genérica, sem revelar se o e-mail existe)</td></tr>
+    <tr><td class="m">email_not_confirmed</td><td>“Confirme seu e-mail para entrar”</td></tr>
+    <tr><td class="m">user_already_exists</td><td>“Já existe uma conta com este e-mail”</td></tr>
+    <tr><td class="m">weak_password</td><td>“Escolha uma senha mais forte”</td></tr>
+    <tr><td class="m">over_request_rate_limit</td><td>“Aguarde um instante e tente de novo”</td></tr>
+  </table>
+<pre>if (error?.code === "invalid_credentials")
+  setError("root", { message: "E-mail ou senha incorretos" });</pre>
+  <h3>Validação assíncrona e segunda linha de defesa</h3>
+  <p>O Zod pode consultar o banco com <code class="i">.refine(async ...)</code> para ver se um username já existe (use <i>debounce</i> para não consultar a cada tecla). Mas isso é só UX. A garantia vem do banco:</p>
+<pre>alter table profiles add constraint username_unique unique (username);
 
-            <div class="seletor-idioma" data-seletor-idioma></div>
+create policy "insere o proprio perfil" on profiles
+for insert to authenticated
+with check ( (select auth.uid()) = id );
 
-            <button id="quitBtn" class="menu-btn-danger" type="button" data-i18n="pausa.sair"></button>
-          </div>
-        </div>
-      </section>
+// no front, trate o erro 23505 (violação de unique)
+if (error?.code === "23505") setError("username", { message: "Já em uso" });</pre>
+  <div class="card"><b>Checklist:</b> um schema Zod único · mensagens claras em português · acessibilidade (<code class="i">aria-invalid</code>, <code class="i">aria-describedby</code>, foco no primeiro erro) · nunca confiar só no front (RLS e constraints) · política de senha também no painel do Supabase · nada de senha ou dado sensível nos logs.</div>
+</section>
 
-      <!-- FIM DE JOGO -->
-      <section id="gameOverScreen" class="screen hidden">
-        <div class="menu-content">
-          <h2 data-i18n="fimDeJogo.titulo"></h2>
+<section id="r4">
+  <h2>Prova: as questões e o que cada uma cobra</h2>
+  <p>Estas são as 12 questões da folha de prova (Frameworks Front-end, 2ª chamada), copiadas como estão escritas. Tente responder antes de abrir a resposta. Nas objetivas, clique na alternativa. Nas discursivas, abra “O que a questão quer” e depois “Resposta modelo”.</p>
+  <h3>Objetivas (questões 1 a 6)</h3>
+  <div id="pobj"></div>
 
-          <p><span data-i18n="fimDeJogo.pontuacao"></span> <span id="finalScore">00000</span></p>
-          <p id="finalExtras" class="final-extras"></p>
+  <h3>Discursivas (questões 7 a 12)</h3>
 
-          <button id="restartBtn" class="menu-btn" type="button" data-i18n="fimDeJogo.jogarNovamente"></button>
+  <div class="card">
+    <b>Questão 07</b> <span class="exp">Valor: 1,0</span>
+    <p>Uma página apresenta uma lista de livros e um formulário de inclusão. O componente filho recebe a lista por props e tenta executar livros.push(novoLivro), enquanto o componente pai mantém essa lista em useState.</p>
+    <p>Explique os problemas dessa abordagem, proponha uma atualização imutável e descreva como o filho deve comunicar a inclusão ao pai. Indique ainda por que uma key estável é importante ao renderizar a lista.</p>
+    <details><summary>O que a questão quer</summary>
+      <p>Que você entenda que <b>props são somente leitura</b>, que o estado do React <b>não pode ser alterado por mutação</b> e que dados sobem do filho para o pai chamando uma <b>função recebida por props</b>. Também testa o papel da <code class="i">key</code> na lista.</p></details>
+    <details><summary>Resposta modelo</summary>
+      <p><b>Problemas:</b> (1) props são somente leitura, o filho não deve alterar o que o pai passou. (2) <code class="i">push</code> muda o array original (mutação). O React decide re-renderizar comparando referências, e como o array continua sendo o mesmo objeto, a tela pode não atualizar. (3) A mutação deixa o fluxo de dados imprevisível e difícil de depurar.</p>
+      <p><b>Atualização imutável:</b> criar um novo array com o item novo, usando o setter do estado.</p>
+<pre>// Pai: dono do estado
+function Pai() {
+  const [livros, setLivros] = useState([]);
+  function adicionar(novoLivro) {
+    setLivros(prev =&gt; [...prev, novoLivro]);   // novo array
+  }
+  return (
+    &lt;&gt;
+      &lt;Lista livros={livros} /&gt;
+      &lt;Form onAdicionar={adicionar} /&gt;
+    &lt;/&gt;
+  );
+}
 
-          <button id="backToMenuBtn" class="menu-btn" type="button" data-i18n="fimDeJogo.menuPrincipal"></button>
-        </div>
-      </section>
+// Filho: só avisa o pai
+function Form({ onAdicionar }) {
+  const [titulo, setTitulo] = useState("");
+  function enviar(e) {
+    e.preventDefault();
+    onAdicionar({ id: crypto.randomUUID(), titulo });
+    setTitulo("");
+  }
+  /* ... */
+}</pre>
+      <p><b>Comunicação:</b> o pai passa a função <code class="i">adicionar</code> por props (por exemplo, <code class="i">onAdicionar</code>) e o filho a chama com o novo livro. É o padrão “levantar o estado” (lifting state up): o estado fica no pai e os dados sobem por callback.</p>
+      <p><b>Key estável:</b> <code class="i">livros.map(l =&gt; &lt;li key={l.id}&gt;...&lt;/li&gt;)</code>. A key identifica cada item entre renderizações. Com um id único e estável, o React reaproveita o elemento certo, mantém o estado interno dos filhos e evita bugs e trabalho à toa. Usar o índice do array é arriscado quando a lista muda de ordem ou perde itens.</p></details>
+  </div>
 
-      <!-- RECORDES -->
-      <section id="recordsScreen" class="screen hidden">
-        <div class="menu-content">
-          <h2 data-i18n="menu.recordes"></h2>
+  <div class="card">
+    <b>Questão 08</b> <span class="exp">Valor: 1,0</span>
+    <p>Um painel de atendimento possui um temporizador que continua ativo após o usuário sair da página. Além disso, o cálculo de indicadores pesados é repetido quando um estado independente muda.</p>
+    <p>Explique como configurar o useEffect e sua limpeza para o temporizador e como utilizar useMemo para os indicadores. Diferencie a finalidade do useCallback e indique quando useReducer pode ajudar a organizar as ações do painel.</p>
+    <details><summary>O que a questão quer</summary>
+      <p>Quatro hooks de uma vez: <code class="i">useEffect</code> com <b>função de limpeza</b>, <code class="i">useMemo</code> (memoriza um valor calculado), <code class="i">useCallback</code> (memoriza uma função) e <code class="i">useReducer</code> (estado com várias ações). O ponto central é saber a diferença entre useMemo e useCallback.</p></details>
+    <details><summary>Resposta modelo</summary>
+      <p><b>useEffect com limpeza:</b> o efeito cria o temporizador e devolve uma função que o desliga. O React chama essa função quando o componente sai da tela (e antes de refazer o efeito, se as dependências mudarem). Sem ela, o timer continua rodando depois que o usuário sai da página.</p>
+<pre>useEffect(() =&gt; {
+  const id = setInterval(atualizarFila, 5000);
+  return () =&gt; clearInterval(id);   // limpeza ao desmontar
+}, []);</pre>
+      <p><b>useMemo:</b> guarda o resultado do cálculo pesado e só refaz quando as dependências mudam. Se outro estado independente mudar (como um filtro de texto), o cálculo não repete.</p>
+<pre>const indicadores = useMemo(
+  () =&gt; calcularIndicadores(atendimentos),
+  [atendimentos]
+);</pre>
+      <p><b>useCallback:</b> memoriza a <b>função</b> (a referência), não o resultado. Serve para passar callbacks estáveis a filhos memorizados com <code class="i">React.memo</code> ou para usar a função como dependência de um <code class="i">useEffect</code>. Resumo: <b>useMemo guarda um valor, useCallback guarda uma função.</b></p>
+      <p><b>useReducer:</b> ajuda quando o painel tem várias ações relacionadas sobre o mesmo estado (iniciar, pausar e finalizar atendimento, filtrar, atualizar fila). A lógica fica concentrada em <code class="i">reducer(state, action)</code> e o componente só chama <code class="i">dispatch({ type: "finalizar", id })</code>.</p></details>
+  </div>
 
-          <div id="recordsList"></div>
+  <div class="card">
+    <b>Questão 09</b> <span class="exp">Valor: 1,0</span>
+    <p>Uma tela de gerenciamento de produtos consulta a tabela produtos do Supabase, precisa listar apenas itens ativos e alterar o preço de um item identificado pelo seu id.</p>
+    <p>Escreva ou descreva as consultas utilizando from, select, update e eq. Explique como tratar data e error, e como atualizar a interface após uma operação bem-sucedida sem modificar diretamente o estado existente.</p>
+    <details><summary>O que a questão quer</summary>
+      <p>A sintaxe do <code class="i">supabase-js</code> (<code class="i">from</code> + <code class="i">select</code>/<code class="i">update</code> + filtro <code class="i">eq</code>), o hábito de checar <code class="i">error</code> antes de usar <code class="i">data</code>, e a atualização imutável do estado depois da operação.</p></details>
+    <details><summary>Resposta modelo</summary>
+<pre>// listar só os ativos
+const { data, error } = await supabase
+  .from("produtos")
+  .select("*")
+  .eq("ativo", true);
 
-          <button id="closeRecordsBtn" class="menu-btn" type="button" data-i18n="comum.voltar"></button>
-        </div>
-      </section>
+// alterar o preço de um item
+const { data, error } = await supabase
+  .from("produtos")
+  .update({ preco: novoPreco })
+  .eq("id", id)
+  .select();</pre>
+      <p><b>Tratando data e error:</b> o Supabase não lança exceção, ele devolve o par <code class="i">{ data, error }</code>. Verifique o <code class="i">error</code> primeiro. Se existir, mostre a mensagem e pare. Só então use o <code class="i">data</code> (que vem <code class="i">null</code> quando há erro).</p>
+<pre>if (error) { setErro(error.message); return; }</pre>
+      <p><b>Atualizando a tela sem mutar:</b> crie um novo array com o item alterado, usando <code class="i">map</code> e spread, e passe ao setter.</p>
+<pre>setProdutos(prev =&gt;
+  prev.map(p =&gt; p.id === id ? { ...p, preco: novoPreco } : p)
+);
+// errado: produtos[i].preco = novoPreco</pre>
+      <p>O <code class="i">eq("id", id)</code> garante que só o produto certo seja alterado, e o <code class="i">eq("ativo", true)</code> filtra a listagem.</p></details>
+  </div>
 
-      <!-- OPÇÕES -->
-      <section id="optionsScreen" class="screen hidden">
-        <div class="menu-content">
-          <h2 data-i18n="menu.opcoes"></h2>
+  <div class="card">
+    <b>Questão 10</b> <span class="exp">Valor: 1,0</span>
+    <p>Um sistema tem um menu lateral fixo na área /painel, uma página inicial e uma página de detalhes /painel/clientes/:id. Atualmente o menu é repetido em todas as telas.</p>
+    <p>Proponha uma estrutura de rotas aninhadas com layout, rota index e rota dinâmica. Explique o papel de Outlet e como Link e useNavigate podem ser utilizados em situações diferentes.</p>
+    <details><summary>O que a questão quer</summary>
+      <p>Rotas aninhadas: o menu vira um <b>layout</b> escrito uma vez, o <code class="i">Outlet</code> mostra a página filha, a rota <code class="i">index</code> é a página inicial e <code class="i">:id</code> é a rota dinâmica. Também quer a diferença entre <code class="i">Link</code> (clique do usuário) e <code class="i">useNavigate</code> (navegação por código).</p></details>
+    <details><summary>Resposta modelo</summary>
+<pre>&lt;Route path="/painel" element={&lt;PainelLayout /&gt;}&gt;
+  &lt;Route index element={&lt;PainelInicio /&gt;} /&gt;
+  &lt;Route path="clientes/:id" element={&lt;ClienteDetalhes /&gt;} /&gt;
+&lt;/Route&gt;
 
-          <button id="optionsSoundBtn" class="menu-btn" type="button"></button>
+function PainelLayout() {
+  return (
+    &lt;div&gt;
+      &lt;MenuLateral /&gt;
+      &lt;Outlet /&gt;   {/* PainelInicio ou ClienteDetalhes */}
+    &lt;/div&gt;
+  );
+}</pre>
+      <p><b>Outlet:</b> é o espaço do layout onde a rota filha aparece. Assim o menu é escrito uma vez só e continua na tela enquanto o conteúdo troca.</p>
+      <p><b>Rota dinâmica:</b> em <code class="i">ClienteDetalhes</code>, <code class="i">const { id } = useParams()</code> pega o id da URL.</p>
+      <p><b>Link:</b> navegação declarativa, quando o usuário clica (item do menu, “ver detalhes” de um cliente): <code class="i">&lt;Link to="clientes/12"&gt;</code>.</p>
+      <p><b>useNavigate:</b> navegação por código, depois de uma ação lógica: salvar um cliente e voltar à lista (<code class="i">navigate("/painel")</code>), fazer login, ou voltar uma página (<code class="i">navigate(-1)</code>).</p></details>
+  </div>
 
-          <button id="optionsParticlesBtn" class="menu-btn" type="button"></button>
+  <div class="card">
+    <b>Questão 11</b> <span class="exp">Valor: 1,5</span>
+    <p>Uma aplicação Vite com Supabase Auth possui telas de login e cadastro. Ao atualizar o navegador, o usuário autenticado é enviado para a tela de login antes de a sessão ser recuperada. O menu também não reflete o encerramento da sessão.</p>
+    <p>Descreva uma arquitetura com createClient, AuthContext, Provider e useContext, indicando a restauração da sessão, a observação de mudanças de autenticação e a limpeza da inscrição. Explique como uma rota protegida distingue carregamento, sessão válida e ausência de sessão.</p>
+    <details><summary>O que a questão quer</summary>
+      <p>O erro clássico: tratar “ainda carregando a sessão” como “sem sessão”. A solução é um estado <code class="i">loading</code> no contexto. Também quer que você saiba <b>restaurar</b> a sessão (<code class="i">getSession</code>), <b>observar</b> mudanças (<code class="i">onAuthStateChange</code>) e <b>cancelar</b> a inscrição ao desmontar.</p></details>
+    <details><summary>Resposta modelo</summary>
+<pre>// supabaseClient.js
+export const supabase = createClient(url, anonKey);
 
-          <button class="menu-btn hidden" type="button" data-tela-cheia="texto"></button>
+// AuthContext.jsx
+const AuthContext = createContext(null);
 
-          <div class="seletor-idioma" data-seletor-idioma></div>
+export function AuthProvider({ children }) {
+  const [session, setSession] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-          <button id="closeOptionsBtn" class="menu-btn" type="button" data-i18n="comum.voltar"></button>
-        </div>
-      </section>
+  useEffect(() =&gt; {
+    // 1) restaura a sessão guardada
+    supabase.auth.getSession().then(({ data }) =&gt; {
+      setSession(data.session);
+      setLoading(false);
+    });
+    // 2) observa login, logout e renovação de token
+    const { data: { subscription } } =
+      supabase.auth.onAuthStateChange((_evento, novaSessao) =&gt; {
+        setSession(novaSessao);
+      });
+    // 3) limpeza da inscrição
+    return () =&gt; subscription.unsubscribe();
+  }, []);
 
-      <!-- AVISO: CELULAR NA VERTICAL -->
-      <section id="girar-aparelho" class="screen hidden" role="alert" aria-live="assertive">
-        <div class="girar-conteudo">
-          <div class="girar-icone" aria-hidden="true"><span></span></div>
-          <h2 data-i18n="girar.titulo"></h2>
-          <p data-i18n="girar.texto"></p>
-        </div>
-      </section>
-    </main>
+  return (
+    &lt;AuthContext.Provider value={{ session, loading }}&gt;
+      {children}
+    &lt;/AuthContext.Provider&gt;
+  );
+}
+export const useAuth = () =&gt; useContext(AuthContext);</pre>
+      <p>O <code class="i">AuthProvider</code> envolve o app, e qualquer componente (menu, rotas) lê a sessão com <code class="i">useAuth()</code>. Como o menu usa o mesmo contexto, ele atualiza sozinho quando a sessão acaba.</p>
+      <p><b>Rota protegida com três estados:</b></p>
+<pre>function ProtectedRoute() {
+  const { session, loading } = useAuth();
+  if (loading) return &lt;p&gt;Carregando…&lt;/p&gt;;                  // 1) ainda recuperando
+  if (!session) return &lt;Navigate to="/login" replace /&gt;;     // 2) sem sessão
+  return &lt;Outlet /&gt;;                                         // 3) sessão válida
+}</pre></details>
+  </div>
 
-    <!-- INÍCIO: versão, diagnóstico de erros e compatibilidade (carregam primeiro) -->
-    <script src="js/inicio/versao.js?v=3.3.0"></script>
-    <script src="js/inicio/diagnostico.js?v=3.3.0"></script>
-    <script src="js/inicio/compatibilidade.js?v=3.3.0"></script>
+  <div class="card">
+    <b>Questão 12</b> <span class="exp">Valor: 1,5</span>
+    <p>Em um cadastro de perfis, o usuário informa nome, e-mail, senha, confirmação de senha e username. A interface aceita valores inválidos e duas requisições simultâneas conseguem tentar cadastrar o mesmo username. Um usuário também pode alterar o identificador do proprietário na requisição.</p>
+    <p>Proponha uma solução com React Hook Form, Zod, zodResolver, register e handleSubmit. Explique refine e path para confirmação de senha, a exibição de erros do servidor e a necessidade de constraints UNIQUE e políticas RLS com WITH CHECK e auth.uid() para proteger a integridade e a autorização.</p>
+    <details><summary>O que a questão quer</summary>
+      <p>Três problemas, três camadas: valores inválidos na tela (<b>Zod + React Hook Form</b>), username repetido por requisições simultâneas (<b>constraint UNIQUE</b>, a única coisa que resolve a corrida) e usuário trocando o dono do registro (<b>RLS com WITH CHECK e auth.uid()</b>). A ideia central: o front-end é conveniência, o banco é garantia.</p></details>
+    <details><summary>Resposta modelo</summary>
+<pre>const cadastroSchema = z.object({
+  nome: z.string().min(2, "Informe seu nome"),
+  email: z.string().email("E-mail inválido"),
+  username: z.string().min(3, "Mínimo de 3 caracteres"),
+  password: z.string().min(8, "Mínimo de 8 caracteres"),
+  confirmPassword: z.string(),
+}).refine((d) =&gt; d.password === d.confirmPassword, {
+  message: "As senhas não conferem",
+  path: ["confirmPassword"],
+});
 
-    <!-- IDIOMAS (núcleo, formatação, textos de cada idioma e ligação com o HTML) -->
-    <script src="js/idiomas/nucleo.js?v=3.3.0"></script>
-    <script src="js/idiomas/formatacao.js?v=3.3.0"></script>
-    <script src="js/idiomas/textos/pt.js?v=3.3.0"></script>
-    <script src="js/idiomas/textos/en.js?v=3.3.0"></script>
-    <script src="js/idiomas/interface.js?v=3.3.0"></script>
+const { register, handleSubmit, setError,
+        formState: { errors, isSubmitting } } = useForm({
+  resolver: zodResolver(cadastroSchema),
+  mode: "onTouched",
+});
 
-    <!-- CONFIGURAÇÕES (canvas, estado e constantes) -->
-    <script src="js/config.js?v=3.3.0"></script>
+&lt;form onSubmit={handleSubmit(onSubmit)}&gt;
+  &lt;input {...register("username")} /&gt;
+  {errors.username &amp;&amp; &lt;p&gt;{errors.username.message}&lt;/p&gt;}
+  {/* demais campos com register(...) */}
+&lt;/form&gt;</pre>
+      <p><b>refine e path:</b> a regra “senha igual à confirmação” envolve dois campos, então não cabe num campo só. O <code class="i">refine</code> valida o objeto inteiro, e o <code class="i">path: ["confirmPassword"]</code> diz em qual campo o erro vai aparecer.</p>
+      <p><b>Erros do servidor:</b> mesmo com o Zod aprovando, o servidor pode recusar. Capture o <code class="i">error</code> e mostre no campo certo com <code class="i">setError</code>.</p>
+<pre>if (error?.code === "23505")
+  setError("username", { message: "Nome de usuário já em uso" });</pre>
+      <p><b>UNIQUE:</b> checar no front “esse username existe?” não impede duas requisições simultâneas, porque as duas podem passar na checagem antes de qualquer uma gravar. Só o banco resolve:</p>
+<pre>alter table profiles
+  add constraint username_unique unique (username);</pre>
+      <p>A segunda requisição falha com o código <code class="i">23505</code>, e o front mostra a mensagem acima.</p>
+      <p><b>RLS com WITH CHECK e auth.uid():</b> se o cliente puder escolher o id do dono na requisição, ele cadastra perfis em nome de outra pessoa. A política compara o dono da linha com o usuário do token:</p>
+<pre>create policy "insere o proprio perfil" on profiles
+for insert to authenticated
+with check ( (select auth.uid()) = id );</pre>
+      <p>Assim o banco recusa qualquer linha cujo dono não seja o usuário autenticado, não importa o que o front-end envie. O <code class="i">(select auth.uid())</code> entre parênteses é a forma otimizada.</p></details>
+  </div>
+</section>
 
-    <!-- PERSPECTIVA E PISTA (perspectiva.js é a única fonte de projeção) -->
-    <script src="js/pista/perspectiva.js?v=3.3.0"></script>
-    <script src="js/pista/trajeto/tracado.js?v=3.3.0"></script>
-    <script src="js/pista/trajeto/perfil.js?v=3.3.0"></script>
-    <script src="js/pista/ceu.js?v=3.3.0"></script>
-    <script src="js/pista/terreno.js?v=3.3.0"></script>
-    <script src="js/pista/acostamento.js?v=3.3.0"></script>
-    <script src="js/pista/marcadores.js?v=3.3.0"></script>
-    <script src="js/pista/asfalto.js?v=3.3.0"></script>
+<section id="s5">
+  <h2>Quiz</h2>
+  <div id="quiz"></div>
+</section>
 
-    <!-- CENÁRIOS -->
-    <script src="js/cenarios/ambiente.js?v=3.3.0"></script>
-    <script src="js/cenarios/vegetacao.js?v=3.3.0"></script>
-    <script src="js/cenarios/elementos.js?v=3.3.0"></script>
-    <script src="js/cenarios/sinalizacao.js?v=3.3.0"></script>
-    <script src="js/cenarios/construcoes.js?v=3.3.0"></script>
-    <script src="js/cenarios/atmosfera.js?v=3.3.0"></script>
-    <script src="js/cenarios/gerenciador-paisagem.js?v=3.3.0"></script>
+</main>
 
-    <!-- SISTEMAS -->
-    <script src="js/sistemas/odometro.js?v=3.3.0"></script>
-    <script src="js/sistemas/forca-lateral.js?v=3.3.0"></script>
-    <script src="js/sistemas/derrapagem.js?v=3.3.0"></script>
-    <script src="js/sistemas/pontos.js?v=3.3.0"></script>
-    <script src="js/entities.js?v=3.3.0"></script>
-    <script src="js/input.js?v=3.3.0"></script>
-
-    <!-- CARROS -->
-    <script src="js/carros/player-detalhes.js?v=3.3.0"></script>
-    <script src="js/carros/player-carroceria.js?v=3.3.0"></script>
-    <script src="js/carros/player.js?v=3.3.0"></script>
-
-    <!-- OBSTÁCULOS (tudo que aparece na pista além do jogador) -->
-    <script src="js/obstaculos/tipos.js?v=3.3.0"></script>
-    <script src="js/obstaculos/criacao.js?v=3.3.0"></script>
-    <script src="js/obstaculos/faixas.js?v=3.3.0"></script>
-    <script src="js/obstaculos/comportamentos.js?v=3.3.0"></script>
-    <script src="js/obstaculos/colisao.js?v=3.3.0"></script>
-    <script src="js/obstaculos/efeitos.js?v=3.3.0"></script>
-    <script src="js/obstaculos/movimento.js?v=3.3.0"></script>
-    <script src="js/obstaculos/desenho/carro.js?v=3.3.0"></script>
-    <script src="js/obstaculos/desenho/caminhao.js?v=3.3.0"></script>
-    <script src="js/obstaculos/desenho/moto.js?v=3.3.0"></script>
-    <script src="js/obstaculos/desenho/cone.js?v=3.3.0"></script>
-    <script src="js/obstaculos/desenho/barreira.js?v=3.3.0"></script>
-    <script src="js/obstaculos/desenho/oleo.js?v=3.3.0"></script>
-    <script src="js/obstaculos/desenho.js?v=3.3.0"></script>
-
-    <!-- COMBO DE PONTUAÇÃO (multiplicador por desvios seguidos) -->
-    <script src="js/combo/parametros.js?v=3.3.0"></script>
-    <script src="js/combo/deteccao.js?v=3.3.0"></script>
-    <script src="js/combo/pontuacao.js?v=3.3.0"></script>
-    <script src="js/combo/hud.js?v=3.3.0"></script>
-    <script src="js/combo/som.js?v=3.3.0"></script>
-
-    <!-- QUASE-COLISÃO (risco e recompensa) -->
-    <script src="js/quase-colisao/parametros.js?v=3.3.0"></script>
-    <script src="js/quase-colisao/deteccao.js?v=3.3.0"></script>
-    <script src="js/quase-colisao/pontuacao.js?v=3.3.0"></script>
-    <script src="js/quase-colisao/feedback.js?v=3.3.0"></script>
-    <script src="js/quase-colisao/hud-sequencia.js?v=3.3.0"></script>
-    <script src="js/quase-colisao/som.js?v=3.3.0"></script>
-
-    <!-- POWER-UPS (itens coletáveis e seus efeitos) -->
-    <script src="js/powerups/parametros.js?v=3.3.0"></script>
-    <script src="js/powerups/tipos.js?v=3.3.0"></script>
-    <script src="js/powerups/estado.js?v=3.3.0"></script>
-    <script src="js/powerups/itens.js?v=3.3.0"></script>
-    <script src="js/powerups/geracao.js?v=3.3.0"></script>
-    <script src="js/powerups/efeitos.js?v=3.3.0"></script>
-    <script src="js/powerups/feedback.js?v=3.3.0"></script>
-    <script src="js/powerups/som.js?v=3.3.0"></script>
-    <script src="js/powerups/desenho/icones.js?v=3.3.0"></script>
-    <script src="js/powerups/desenho/item.js?v=3.3.0"></script>
-    <script src="js/powerups/desenho/escudo.js?v=3.3.0"></script>
-    <script src="js/powerups/hud.js?v=3.3.0"></script>
-
-    <!-- DIFICULDADE (quando e o que aparece) -->
-    <script src="js/dificuldade/niveis.js?v=3.3.0"></script>
-    <script src="js/dificuldade/padroes.js?v=3.3.0"></script>
-    <script src="js/dificuldade/diretor.js?v=3.3.0"></script>
-
-    <!-- INTERFACE -->
-    <script src="js/ecras/ui.js?v=3.3.0"></script>
-    <script src="js/ecras/hud.js?v=3.3.0"></script>
-    <script src="js/ecras/eventos.js?v=3.3.0"></script>
-    <script src="js/ecras/resumo.js?v=3.3.0"></script>
-
-    <!-- LAYOUT RESPONSIVO (tamanho do canvas, barra, controles, rotação e tela cheia) -->
-    <script src="js/layout/calculo.js?v=3.3.0"></script>
-    <script src="js/layout/desempenho.js?v=3.3.0"></script>
-    <script src="js/layout/tela-cheia.js?v=3.3.0"></script>
-    <script src="js/layout/responsivo.js?v=3.3.0"></script>
-
-    <!-- JOGO -->
-    <script src="js/game/state.js?v=3.3.0"></script>
-    <script src="js/game/reset.js?v=3.3.0"></script>
-    <script src="js/game/loop.js?v=3.3.0"></script>
-
-    <!-- MENU, OPÇÕES, RECORDES E ÁUDIO -->
-    <script src="js/tela-inicial/menu.js?v=3.3.0"></script>
-    <script src="js/tela-inicial/opcoes.js?v=3.3.0"></script>
-    <script src="js/tela-inicial/recordes.js?v=3.3.0"></script>
-    <script src="js/audio/gerenciador.js?v=3.3.0"></script>
-    <script src="js/audio/sintetizador.js?v=3.3.0"></script>
-
-    <!-- PRONTO: último script — libera o botão JOGAR -->
-    <script src="js/inicio/pronto.js?v=3.3.0"></script>
-  </body>
+  <script src="script.js" defer></script>
+</body>
 </html>
