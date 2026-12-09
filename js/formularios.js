@@ -12,4 +12,3 @@ Object.keys(FV).forEach(k=>{
 $("#fmode").onchange=()=>{touched={};submitted=false;Object.keys(FV).forEach(k=>{$("#e"+k).textContent=""});$("#fres").textContent=""};
 $("#fsend").onclick=()=>{submitted=true;let ok=true;Object.keys(FV).forEach(k=>{fval(k);if(FV[k]($("#f"+k).value))ok=false});
   const r=$("#fres");r.className="status "+(ok?"g":"w");r.textContent=ok?"Válido! Agora o app chamaria supabase.auth.signUp(...)":"Corrija os campos marcados antes de enviar."};
-};
