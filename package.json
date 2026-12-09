@@ -1,0 +1,12 @@
+{
+  "name": "n3elemar-estudos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Guia de estudos de Frameworks Front-end",
+  "scripts": {
+    "test": "node tests/smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2"
+  }
+}
