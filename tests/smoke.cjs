@@ -83,7 +83,9 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator(".footer-nav a[href='#main-content']").count(), 1);
     assert.equal((await page.locator("footer").innerText()).includes("Acesso livre e gratuito."), true);
     assert.equal(await page.locator("#footer-projects-title").innerText(), "Outros projetos");
+    assert.equal(await page.locator(".footer-projects").isVisible(), true);
     const miniBlocosLink = page.locator(".project-link");
+    assert.equal(await miniBlocosLink.isVisible(), true);
     assert.equal(await miniBlocosLink.getAttribute("href"), "https://julio-cezar-s.github.io/Mini-Blocos/");
     assert.equal(await miniBlocosLink.getAttribute("target"), "_blank");
     assert.equal(await miniBlocosLink.getAttribute("rel"), "noopener noreferrer");
