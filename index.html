@@ -499,13 +499,13 @@ function Form({ onAdicionar }) {
       <p>A sintaxe do <code class="i">supabase-js</code> (<code class="i">from</code> + <code class="i">select</code>/<code class="i">update</code> + filtro <code class="i">eq</code>), o hábito de checar <code class="i">error</code> antes de usar <code class="i">data</code>, e a atualização imutável do estado depois da operação.</p></details>
     <details><summary>Resposta modelo</summary>
 <pre>// listar só os ativos
-const { data, error } = await supabase
+const { data: produtosAtivos, error: erroLista } = await supabase
   .from("produtos")
   .select("*")
   .eq("ativo", true);
 
 // alterar o preço de um item
-const { data, error } = await supabase
+const { data: produtoAtualizado, error: erroAtualizacao } = await supabase
   .from("produtos")
   .update({ preco: novoPreco })
   .eq("id", id)
