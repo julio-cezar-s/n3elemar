@@ -54,21 +54,21 @@ HTTP 200 OK                               ← resposta
 { "id": 2, "nome": "Marina", "curso": "ADS" }</pre>
   <h3>Métodos HTTP principais</h3>
   <table>
-    <tr><td class="m g">GET</td><td>Buscar dados<br><span class="exp">Listar alunos, ver um aluno</span></td></tr>
-    <tr><td class="m p">POST</td><td>Criar<br><span class="exp">Cadastrar um aluno novo</span></td></tr>
-    <tr><td class="m w">PUT</td><td>Substituir a representação do recurso<br><span class="exp">Enviar os dados completos do aluno</span></td></tr>
-    <tr><td class="m w">PATCH</td><td>Atualizar parcialmente<br><span class="exp">Alterar apenas os campos enviados</span></td></tr>
-    <tr><td class="m r">DELETE</td><td>Apagar<br><span class="exp">Remover um aluno</span></td></tr>
+    <tr><th class="m g" scope="row">GET</td><td>Buscar dados<br><span class="exp">Listar alunos, ver um aluno</span></td></tr>
+    <tr><th class="m p" scope="row">POST</td><td>Criar<br><span class="exp">Cadastrar um aluno novo</span></td></tr>
+    <tr><th class="m w" scope="row">PUT</td><td>Substituir a representação do recurso<br><span class="exp">Enviar os dados completos do aluno</span></td></tr>
+    <tr><th class="m w" scope="row">PATCH</td><td>Atualizar parcialmente<br><span class="exp">Alterar apenas os campos enviados</span></td></tr>
+    <tr><th class="m r" scope="row">DELETE</td><td>Apagar<br><span class="exp">Remover um aluno</span></td></tr>
   </table>
   <h3>Códigos de status</h3>
   <table>
-    <tr><td class="m g">200</td><td>Deu certo</td></tr>
-    <tr><td class="m g">201</td><td>Recurso criado com sucesso (comum em POST de criação)</td></tr>
-    <tr><td class="m w">400</td><td>Você mandou algo errado</td></tr>
-    <tr><td class="m w">401</td><td>Não autenticado ou credenciais inválidas/ausentes.</td></tr>
-    <tr><td class="m w">403</td><td>Autenticado, mas sem permissão para a operação.</td></tr>
-    <tr><td class="m w">404</td><td>Não encontrado</td></tr>
-    <tr><td class="m r">500</td><td>Erro dentro do servidor (a culpa não é sua)</td></tr>
+    <tr><th class="m g" scope="row">200</td><td>Deu certo</td></tr>
+    <tr><th class="m g" scope="row">201</td><td>Recurso criado com sucesso (comum em POST de criação)</td></tr>
+    <tr><th class="m w" scope="row">400</td><td>Você mandou algo errado</td></tr>
+    <tr><th class="m w" scope="row">401</td><td>Não autenticado ou credenciais inválidas/ausentes.</td></tr>
+    <tr><th class="m w" scope="row">403</td><td>Autenticado, mas sem permissão para a operação.</td></tr>
+    <tr><th class="m w" scope="row">404</td><td>Não encontrado</td></tr>
+    <tr><th class="m r" scope="row">500</td><td>Erro dentro do servidor (a culpa não é sua)</td></tr>
   </table>
   <h3>Partes de uma URL de API</h3>
   <pre>https://api.exemplo.com/alunos/2?curso=ADS
@@ -267,12 +267,12 @@ function Lista() {
   <div class="card">
     <b>Resumo rápido para a prova</b>
     <table>
-      <tr><td class="m">useState</td><td>Estado que atualiza a interface.</td></tr>
-      <tr><td class="m">useRef</td><td>Referência mutável que não provoca renderização.</td></tr>
-      <tr><td class="m">useEffect</td><td>Efeito colateral e sincronização com sistemas externos; pode ter cleanup.</td></tr>
-      <tr><td class="m">useMemo</td><td>Memoriza o resultado de um cálculo.</td></tr>
-      <tr><td class="m">useCallback</td><td>Memoriza a referência de uma função.</td></tr>
-      <tr><td class="m">useReducer</td><td>Centraliza transições de estado por ações.</td></tr>
+      <tr><th class="m" scope="row">useState</td><td>Estado que atualiza a interface.</td></tr>
+      <tr><th class="m" scope="row">useRef</td><td>Referência mutável que não provoca renderização.</td></tr>
+      <tr><th class="m" scope="row">useEffect</td><td>Efeito colateral e sincronização com sistemas externos; pode ter cleanup.</td></tr>
+      <tr><th class="m" scope="row">useMemo</td><td>Memoriza o resultado de um cálculo.</td></tr>
+      <tr><th class="m" scope="row">useCallback</td><td>Memoriza a referência de uma função.</td></tr>
+      <tr><th class="m" scope="row">useReducer</td><td>Centraliza transições de estado por ações.</td></tr>
     </table>
   </div>
   <h3>Express (Node): criar a sua própria API</h3>
@@ -299,9 +299,9 @@ app.listen(3000);</pre>
   <h2>React Router: navegação sem recarregar</h2>
   <p>Numa <b>SPA</b> (Single-Page Application), o navegador carrega a estrutura inicial e o JavaScript atualiza os componentes conforme a URL muda, sem solicitar uma nova página HTML a cada navegação interna. A aplicação ainda pode buscar dados de APIs (por exemplo, em JSON), mas isso não é uma exigência de toda navegação.</p>
   <table>
-    <tr><th></th><th>Tradicional (MPA)</th><th>SPA (React)</th></tr>
-    <tr><td>Roteamento</td><td>No servidor</td><td>No cliente (navegador)</td></tr>
-    <tr><td>Ao navegar</td><td>Em geral, o navegador solicita uma nova página HTML ao servidor.</td><td>O roteador altera a URL e renderiza os componentes no cliente, sem recarregar a página inteira. Dados podem ser buscados de APIs quando necessário.</td></tr>
+    <tr><th scope="col"></th><th scope="col">Tradicional (MPA)</th><th scope="col">SPA (React)</th></tr>
+    <tr><th scope="row">Roteamento</td><td>No servidor</td><td>No cliente (navegador)</td></tr>
+    <tr><th scope="row">Ao navegar</td><td>Em geral, o navegador solicita uma nova página HTML ao servidor.</td><td>O roteador altera a URL e renderiza os componentes no cliente, sem recarregar a página inteira. Dados podem ser buscados de APIs quando necessário.</td></tr>
   </table>
   <h3>Instalação</h3>
 <pre>npm install react-router-dom
@@ -316,9 +316,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   <p>O <code class="i">BrowserRouter</code> envolve o app e dá a todos os componentes acesso à navegação e ao histórico.</p>
   <h3>As três peças</h3>
   <table>
-    <tr><td class="m"><code>&lt;Routes&gt;</code></td><td>Contêiner: examina as rotas filhas e decide qual renderizar.</td></tr>
-    <tr><td class="m"><code>&lt;Route&gt;</code></td><td>Liga um <code class="i">path</code> a um componente (<code class="i">element</code>).</td></tr>
-    <tr><td class="m"><code>&lt;Link&gt;</code></td><td>Troca a URL sem recarregar a página (no lugar do <code class="i">&lt;a&gt;</code>).</td></tr>
+    <tr><th class="m" scope="row"><code>&lt;Routes&gt;</code></td><td>Contêiner: examina as rotas filhas e decide qual renderizar.</td></tr>
+    <tr><th class="m" scope="row"><code>&lt;Route&gt;</code></td><td>Liga um <code class="i">path</code> a um componente (<code class="i">element</code>).</td></tr>
+    <tr><th class="m" scope="row"><code>&lt;Link&gt;</code></td><td>Troca a URL sem recarregar a página (no lugar do <code class="i">&lt;a&gt;</code>).</td></tr>
   </table>
   <div class="card">
     <b>Simulador de rotas.</b> Digite uma URL e veja qual rota o React Router escolheria com este mapa:
@@ -351,16 +351,16 @@ const { id } = useParams();   // id = "402" (sempre texto)</pre>
 }</pre>
   <h3>Navegação por código</h3>
   <table>
-    <tr><td class="m">useNavigate</td><td>Redireciona depois de uma ação: <code class="i">navigate("/painel")</code>. Voltar uma página: <code class="i">navigate(-1)</code>.</td></tr>
-    <tr><td class="m">useLocation</td><td>Devolve dados da URL atual: <code class="i">pathname</code>, <code class="i">search</code>, <code class="i">hash</code>.</td></tr>
+    <tr><th class="m" scope="row">useNavigate</td><td>Redireciona depois de uma ação: <code class="i">navigate("/painel")</code>. Voltar uma página: <code class="i">navigate(-1)</code>.</td></tr>
+    <tr><th class="m" scope="row">useLocation</td><td>Devolve dados da URL atual: <code class="i">pathname</code>, <code class="i">search</code>, <code class="i">hash</code>.</td></tr>
   </table>
   <h3>Link, NavLink e useNavigate: quando usar?</h3>
   <table>
-    <tr><th>Recurso</th><th>Uso correto</th></tr>
-    <tr><td class="m">Link</td><td>Navegação declarativa por clique. Não recarrega a página inteira.</td></tr>
-    <tr><td class="m">NavLink</td><td>Como Link, mas também informa se o link corresponde à rota atual; útil para destacar o item ativo do menu.</td></tr>
-    <tr><td class="m">useNavigate</td><td>Navegação programática após uma ação, como concluir login, salvar ou cancelar.</td></tr>
-    <tr><td class="m">Navigate</td><td>Componente que redireciona declarativamente quando é renderizado.</td></tr>
+    <tr><th scope="col">Recurso</th><th scope="col">Uso correto</th></tr>
+    <tr><th class="m" scope="row">Link</td><td>Navegação declarativa por clique. Não recarrega a página inteira.</td></tr>
+    <tr><th class="m" scope="row">NavLink</td><td>Como Link, mas também informa se o link corresponde à rota atual; útil para destacar o item ativo do menu.</td></tr>
+    <tr><th class="m" scope="row">useNavigate</td><td>Navegação programática após uma ação, como concluir login, salvar ou cancelar.</td></tr>
+    <tr><th class="m" scope="row">Navigate</td><td>Componente que redireciona declarativamente quando é renderizado.</td></tr>
   </table>
 <pre>import { Link, NavLink, useNavigate } from "react-router-dom";
 
@@ -453,15 +453,15 @@ function App() {
   <p><b>Leia a URL:</b> em <code class="i">/produtos/25</code>, o valor de <code class="i">id</code> é a string <code class="i">"25"</code>. Se precisar de número, converta e valide com <code class="i">Number(id)</code>. <code class="i">Link</code> é navegação declarativa; <code class="i">useNavigate</code> é navegação programática, por exemplo depois de salvar um formulário.</p>
   <h3>Como não confundir os componentes e hooks</h3>
   <table>
-    <tr><td class="m">BrowserRouter</td><td>Fornece o contexto de roteamento usando a URL do navegador.</td></tr>
-    <tr><td class="m">Routes / Route</td><td>Escolhem qual elemento renderizar para a rota correspondente.</td></tr>
-    <tr><td class="m">Link</td><td>Navegação por clique sem recarregar a página inteira.</td></tr>
-    <tr><td class="m">Outlet</td><td>Local em que a rota filha é renderizada dentro do layout pai.</td></tr>
-    <tr><td class="m">index</td><td>Rota filha padrão quando o caminho corresponde ao pai.</td></tr>
-    <tr><td class="m">useParams</td><td>Lê parâmetros dinâmicos da URL, como <code class="i">:id</code>.</td></tr>
-    <tr><td class="m">useNavigate</td><td>Faz navegação por código.</td></tr>
-    <tr><td class="m">useLocation</td><td>Lê a localização atual: caminho, busca e hash.</td></tr>
-    <tr><td class="m">Navigate</td><td>Componente que redireciona durante a renderização.</td></tr>
+    <tr><th class="m" scope="row">BrowserRouter</td><td>Fornece o contexto de roteamento usando a URL do navegador.</td></tr>
+    <tr><th class="m" scope="row">Routes / Route</td><td>Escolhem qual elemento renderizar para a rota correspondente.</td></tr>
+    <tr><th class="m" scope="row">Link</td><td>Navegação por clique sem recarregar a página inteira.</td></tr>
+    <tr><th class="m" scope="row">Outlet</td><td>Local em que a rota filha é renderizada dentro do layout pai.</td></tr>
+    <tr><th class="m" scope="row">index</td><td>Rota filha padrão quando o caminho corresponde ao pai.</td></tr>
+    <tr><th class="m" scope="row">useParams</td><td>Lê parâmetros dinâmicos da URL, como <code class="i">:id</code>.</td></tr>
+    <tr><th class="m" scope="row">useNavigate</td><td>Faz navegação por código.</td></tr>
+    <tr><th class="m" scope="row">useLocation</td><td>Lê a localização atual: caminho, busca e hash.</td></tr>
+    <tr><th class="m" scope="row">Navigate</td><td>Componente que redireciona durante a renderização.</td></tr>
   </table>
   <p><b>Pegadinha:</b> <code class="i">useParams</code> não navega; ele lê os parâmetros. <code class="i">useNavigate</code> não lê o ID da rota; ele muda a navegação.</p>
   <h3>Rotas protegidas</h3>
@@ -488,11 +488,11 @@ function App() {
   <p>O Supabase Auth usa o motor <b>GoTrue</b>, isolado no schema privado <code class="i">auth</code> do PostgreSQL. As credenciais e os hashes ficam lá e a API pública (PostgREST) não tem permissão de mexer neles.</p>
   <h3>Formas de entrar</h3>
   <table>
-    <tr><td class="m">E-mail e senha</td><td>Novas senhas são armazenadas com bcrypt. Hashes bcrypt e Argon2 também podem ser aceitos na importação de usuários.</td></tr>
-    <tr><td class="m">Link mágico</td><td>Token de uso único por e-mail, trocado por sessão. Sem senha.</td></tr>
-    <tr><td class="m">Passkeys</td><td>Credencial WebAuthn vinculada ao dispositivo ou gerenciador; pode ser liberada por biometria, PIN ou chave física. É resistente a phishing. No Supabase Auth, o recurso é experimental e precisa ser habilitado.</td></tr>
-    <tr><td class="m">OAuth 2.0</td><td>Google, GitHub etc., com fluxo PKCE.</td></tr>
-    <tr><td class="m">Anônima</td><td>Usuário temporário sem credencial, para testar produto.</td></tr>
+    <tr><th class="m" scope="row">E-mail e senha</td><td>Novas senhas são armazenadas com bcrypt. Hashes bcrypt e Argon2 também podem ser aceitos na importação de usuários.</td></tr>
+    <tr><th class="m" scope="row">Link mágico</td><td>Token de uso único por e-mail, trocado por sessão. Sem senha.</td></tr>
+    <tr><th class="m" scope="row">Passkeys</td><td>Credencial WebAuthn vinculada ao dispositivo ou gerenciador; pode ser liberada por biometria, PIN ou chave física. É resistente a phishing. No Supabase Auth, o recurso é experimental e precisa ser habilitado.</td></tr>
+    <tr><th class="m" scope="row">OAuth 2.0</td><td>Google, GitHub etc., com fluxo PKCE.</td></tr>
+    <tr><th class="m" scope="row">Anônima</td><td>Usuário temporário sem credencial, para testar produto.</td></tr>
   </table>
   <h3>Conectando o Vite ao Supabase</h3>
 <pre># .env.local
@@ -570,31 +570,31 @@ export const supabase = createClient(url, key);</pre>
   <p><b>Atenção:</b> proteger uma rota no React melhora a experiência, mas não protege os dados sozinho. A segurança real precisa ser aplicada no banco com RLS e permissões corretas.</p>
   <h3>Eventos de autenticação que você deve reconhecer</h3>
   <table>
-    <tr><td class="m">INITIAL_SESSION</td><td>Estado inicial da sessão carregado.</td></tr>
-    <tr><td class="m">SIGNED_IN</td><td>Usuário entrou.</td></tr>
-    <tr><td class="m">SIGNED_OUT</td><td>Usuário saiu.</td></tr>
-    <tr><td class="m">TOKEN_REFRESHED</td><td>Token foi renovado.</td></tr>
-    <tr><td class="m">USER_UPDATED</td><td>Dados do usuário foram atualizados.</td></tr>
+    <tr><th class="m" scope="row">INITIAL_SESSION</td><td>Estado inicial da sessão carregado.</td></tr>
+    <tr><th class="m" scope="row">SIGNED_IN</td><td>Usuário entrou.</td></tr>
+    <tr><th class="m" scope="row">SIGNED_OUT</td><td>Usuário saiu.</td></tr>
+    <tr><th class="m" scope="row">TOKEN_REFRESHED</td><td>Token foi renovado.</td></tr>
+    <tr><th class="m" scope="row">USER_UPDATED</td><td>Dados do usuário foram atualizados.</td></tr>
   </table>
   <h3>O JWT: a credencial portátil</h3>
   <p>Depois do login o GoTrue entrega um <b>JWT</b>, texto em três partes separadas por ponto:</p>
   <table>
-    <tr><td class="m r">Header</td><td>Algoritmo de assinatura, por exemplo <code class="i">{"alg":"ES256","typ":"JWT"}</code>.</td></tr>
-    <tr><td class="m p">Payload</td><td>Identidade e validade: <code class="i">sub</code> (id do usuário), <code class="i">role</code>, <code class="i">aal</code> (nível de MFA) e <code class="i">exp</code> (expiração).</td></tr>
-    <tr><td class="m g">Signature</td><td>Assinatura criada com a chave privada do servidor. Garante que ninguém alterou o token.</td></tr>
+    <tr><th class="m r" scope="row">Header</td><td>Algoritmo de assinatura, por exemplo <code class="i">{"alg":"ES256","typ":"JWT"}</code>.</td></tr>
+    <tr><th class="m p" scope="row">Payload</td><td>Identidade e validade: <code class="i">sub</code> (id do usuário), <code class="i">role</code>, <code class="i">aal</code> (nível de MFA) e <code class="i">exp</code> (expiração).</td></tr>
+    <tr><th class="m g" scope="row">Signature</td><td>Assinatura criada com a chave privada do servidor. Garante que ninguém alterou o token.</td></tr>
   </table>
   <table>
-    <tr><th>Propriedade</th><th>HS256 (legado)</th><th>ES256 (recomendado)</th></tr>
-    <tr><td>Chaves</td><td>Uma chave secreta compartilhada</td><td>Par público e privado</td></tr>
-    <tr><td>Se vazar</td><td>Atacante forja tokens de qualquer usuário</td><td>Só a chave pública é exposta</td></tr>
-    <tr><td>Verificação</td><td>Precisa do segredo em cada serviço</td><td>Endpoint público JWKS</td></tr>
+    <tr><th scope="col">Propriedade</th><th scope="col">HS256 (legado)</th><th scope="col">ES256 (recomendado)</th></tr>
+    <tr><th scope="row">Chaves</td><td>Uma chave secreta compartilhada</td><td>Par público e privado</td></tr>
+    <tr><th scope="row">Se vazar</td><td>Atacante forja tokens de qualquer usuário</td><td>Só a chave pública é exposta</td></tr>
+    <tr><th scope="row">Verificação</td><td>Precisa do segredo em cada serviço</td><td>Endpoint público JWKS</td></tr>
   </table>
   <h4>JWT não é a mesma coisa que sessão</h4>
   <table>
-    <tr><th>Termo</th><th>O que significa</th></tr>
-    <tr><td class="m">JWT / access token</td><td>Credencial assinada enviada nas requisições para identificar o usuário e suas permissões. Tem prazo de validade.</td></tr>
-    <tr><td class="m">Refresh token</td><td>Credencial usada pelo cliente Supabase para obter novos tokens de acesso, conforme o fluxo de sessão.</td></tr>
-    <tr><td class="m">Session</td><td>Objeto gerenciado pelo cliente que reúne os dados da sessão, incluindo tokens e informações de expiração.</td></tr>
+    <tr><th scope="col">Termo</th><th scope="col">O que significa</th></tr>
+    <tr><th class="m" scope="row">JWT / access token</td><td>Credencial assinada enviada nas requisições para identificar o usuário e suas permissões. Tem prazo de validade.</td></tr>
+    <tr><th class="m" scope="row">Refresh token</td><td>Credencial usada pelo cliente Supabase para obter novos tokens de acesso, conforme o fluxo de sessão.</td></tr>
+    <tr><th class="m" scope="row">Session</td><td>Objeto gerenciado pelo cliente que reúne os dados da sessão, incluindo tokens e informações de expiração.</td></tr>
   </table>
   <p><b>Cuidado de prova:</b> JWT é assinado, mas seu payload normalmente é apenas codificado em Base64URL, não criptografado. Portanto, não coloque senhas, segredos ou dados privados nas claims. A assinatura permite verificar integridade e autenticidade; não torna o conteúdo secreto.</p>
   <h4>Claims que aparecem com frequência</h4>
@@ -612,11 +612,11 @@ for select to authenticated
 using ( (select auth.uid()) = user_id );</pre>
   <h4>Como as operações usam as políticas</h4>
   <table>
-    <tr><th>Operação</th><th>O que a política precisa garantir</th></tr>
-    <tr><td class="m">SELECT</td><td><code class="i">USING</code> limita as linhas que podem ser lidas.</td></tr>
-    <tr><td class="m">INSERT</td><td><code class="i">WITH CHECK</code> impede inserir uma linha em nome de outro usuário.</td></tr>
-    <tr><td class="m">UPDATE</td><td><code class="i">USING</code> limita a linha original; <code class="i">WITH CHECK</code> valida a linha depois da alteração.</td></tr>
-    <tr><td class="m">DELETE</td><td><code class="i">USING</code> limita quais linhas podem ser excluídas.</td></tr>
+    <tr><th scope="col">Operação</th><th scope="col">O que a política precisa garantir</th></tr>
+    <tr><th class="m" scope="row">SELECT</td><td><code class="i">USING</code> limita as linhas que podem ser lidas.</td></tr>
+    <tr><th class="m" scope="row">INSERT</td><td><code class="i">WITH CHECK</code> impede inserir uma linha em nome de outro usuário.</td></tr>
+    <tr><th class="m" scope="row">UPDATE</td><td><code class="i">USING</code> limita a linha original; <code class="i">WITH CHECK</code> valida a linha depois da alteração.</td></tr>
+    <tr><th class="m" scope="row">DELETE</td><td><code class="i">USING</code> limita quais linhas podem ser excluídas.</td></tr>
   </table>
   <pre>-- INSERT: só cria registro com o próprio user_id
 create policy "cria nota propria" on public.notas
@@ -667,21 +667,21 @@ useForm&lt;LoginForm&gt;({ resolver: zodResolver(loginSchema), mode: "onTouched"
   <p>Uma única fonte de verdade para regras e tipos TypeScript. O <code class="i">zodResolver</code> liga o schema ao React Hook Form.</p>
   <h4>Quando cada modo valida?</h4>
   <table>
-    <tr><th>mode</th><th>Momento da validação</th><th>Uso comum</th></tr>
-    <tr><td class="m">onSubmit</td><td>Quando o formulário é enviado (padrão).</td><td>Formulários curtos e simples.</td></tr>
-    <tr><td class="m">onBlur</td><td>Quando o campo perde o foco.</td><td>Evita mostrar erros enquanto a pessoa digita.</td></tr>
-    <tr><td class="m">onChange</td><td>A cada alteração do campo.</td><td>Feedback imediato; pode validar muitas vezes.</td></tr>
-    <tr><td class="m">onTouched</td><td>Na primeira perda de foco e, depois, a cada alteração.</td><td>Equilíbrio entre feedback e excesso de mensagens.</td></tr>
-    <tr><td class="m">all</td><td>Na alteração e na perda de foco.</td><td>Casos específicos; pode gerar validações frequentes.</td></tr>
+    <tr><th scope="col">mode</th><th scope="col">Momento da validação</th><th scope="col">Uso comum</th></tr>
+    <tr><th class="m" scope="row">onSubmit</td><td>Quando o formulário é enviado (padrão).</td><td>Formulários curtos e simples.</td></tr>
+    <tr><th class="m" scope="row">onBlur</td><td>Quando o campo perde o foco.</td><td>Evita mostrar erros enquanto a pessoa digita.</td></tr>
+    <tr><th class="m" scope="row">onChange</td><td>A cada alteração do campo.</td><td>Feedback imediato; pode validar muitas vezes.</td></tr>
+    <tr><th class="m" scope="row">onTouched</td><td>Na primeira perda de foco e, depois, a cada alteração.</td><td>Equilíbrio entre feedback e excesso de mensagens.</td></tr>
+    <tr><th class="m" scope="row">all</td><td>Na alteração e na perda de foco.</td><td>Casos específicos; pode gerar validações frequentes.</td></tr>
   </table>
   <p><b>Memorize:</b> <code class="i">onTouched</code> costuma ser um bom equilíbrio. O modo define quando validar; não substitui as regras do schema Zod nem a validação do banco.</p>
   <h4>Estados importantes do formState</h4>
   <table>
-    <tr><th>Propriedade</th><th>Significado</th></tr>
-    <tr><td class="m">isSubmitting</td><td><code>true</code> enquanto a função de envio está em andamento; use para desabilitar o botão e evitar envios repetidos.</td></tr>
-    <tr><td class="m">isValid</td><td>Indica se os campos passam nas regras de validação.</td></tr>
-    <tr><td class="m">isDirty</td><td>Indica se algum valor foi alterado em relação ao valor inicial.</td></tr>
-    <tr><td class="m">touchedFields</td><td>Registra os campos que já receberam foco e depois perderam o foco.</td></tr>
+    <tr><th scope="col">Propriedade</th><th scope="col">Significado</th></tr>
+    <tr><th class="m" scope="row">isSubmitting</td><td><code>true</code> enquanto a função de envio está em andamento; use para desabilitar o botão e evitar envios repetidos.</td></tr>
+    <tr><th class="m" scope="row">isValid</td><td>Indica se os campos passam nas regras de validação.</td></tr>
+    <tr><th class="m" scope="row">isDirty</td><td>Indica se algum valor foi alterado em relação ao valor inicial.</td></tr>
+    <tr><th class="m" scope="row">touchedFields</td><td>Registra os campos que já receberam foco e depois perderam o foco.</td></tr>
   </table>
   <h3>Cadastro com confirmação de senha</h3>
 <pre>const signUpSchema = z.object({
@@ -706,11 +706,11 @@ useForm&lt;LoginForm&gt;({ resolver: zodResolver(loginSchema), mode: "onTouched"
     <p class="status" id="fres" aria-live="polite"></p>
   </div>
   <table>
-    <tr><th>Modo</th><th>Quando valida</th></tr>
-    <tr><td class="m">onSubmit</td><td>Ao enviar (padrão). Bom para formulários curtos.</td></tr>
-    <tr><td class="m">onBlur</td><td>Ao sair do campo.</td></tr>
-    <tr><td class="m">onChange</td><td>A cada tecla.</td></tr>
-    <tr><td class="m">onTouched</td><td>Ao sair do campo e, depois, a cada tecla. Recomendado no cadastro.</td></tr>
+    <tr><th scope="col">Modo</th><th scope="col">Quando valida</th></tr>
+    <tr><th class="m" scope="row">onSubmit</td><td>Ao enviar (padrão). Bom para formulários curtos.</td></tr>
+    <tr><th class="m" scope="row">onBlur</td><td>Ao sair do campo.</td></tr>
+    <tr><th class="m" scope="row">onChange</td><td>A cada tecla.</td></tr>
+    <tr><th class="m" scope="row">onTouched</td><td>Ao sair do campo e, depois, a cada tecla. Recomendado no cadastro.</td></tr>
   </table>
   <p>Outros itens do <code class="i">formState</code>: <code class="i">isValid</code> (todos os campos passam), <code class="i">isDirty</code> (usuário mudou algo) e <code class="i">touchedFields</code> (campos que já perderam o foco).</p>
   <h3>Ligando React Hook Form ao Zod</h3>
@@ -775,28 +775,28 @@ setError("root.server", {
   <p>Os metadados em <code class="i">options.data</code> o usuário pode editar: use só para dados de perfil, nunca para papéis.</p>
   <h3>Do error.code ao campo</h3>
   <table>
-    <tr><td class="m">invalid_credentials</td><td>“E-mail ou senha incorretos” (genérica, sem revelar se o e-mail existe)</td></tr>
-    <tr><td class="m">email_not_confirmed</td><td>“Confirme seu e-mail para entrar”</td></tr>
-    <tr><td class="m">user_already_exists</td><td>“Já existe uma conta com este e-mail”</td></tr>
-    <tr><td class="m">weak_password</td><td>“Escolha uma senha mais forte”</td></tr>
-    <tr><td class="m">over_request_rate_limit</td><td>“Aguarde um instante e tente de novo”</td></tr>
+    <tr><th class="m" scope="row">invalid_credentials</td><td>“E-mail ou senha incorretos” (genérica, sem revelar se o e-mail existe)</td></tr>
+    <tr><th class="m" scope="row">email_not_confirmed</td><td>“Confirme seu e-mail para entrar”</td></tr>
+    <tr><th class="m" scope="row">user_already_exists</td><td>“Já existe uma conta com este e-mail”</td></tr>
+    <tr><th class="m" scope="row">weak_password</td><td>“Escolha uma senha mais forte”</td></tr>
+    <tr><th class="m" scope="row">over_request_rate_limit</td><td>“Aguarde um instante e tente de novo”</td></tr>
   </table>
 <pre>if (error?.code === "invalid_credentials")
   setError("root", { message: "E-mail ou senha incorretos" });</pre>
   <h3>Como interpretar erros do PostgreSQL</h3>
   <table>
-    <tr><th>Código</th><th>Significado</th><th>Tratamento possível</th></tr>
-    <tr><td class="m">23505</td><td>Violação de UNIQUE</td><td>Informar que o valor já está em uso.</td></tr>
-    <tr><td class="m">23503</td><td>Violação de chave estrangeira</td><td>Verificar se o registro relacionado existe.</td></tr>
-    <tr><td class="m">23502</td><td>Coluna NOT NULL recebeu valor nulo</td><td>Verificar campo obrigatório e regra do banco.</td></tr>
-    <tr><td class="m">42501</td><td>Permissão insuficiente</td><td>Revisar privilégios SQL e políticas RLS.</td></tr>
+    <tr><th scope="col">Código</th><th scope="col">Significado</th><th scope="col">Tratamento possível</th></tr>
+    <tr><th class="m" scope="row">23505</td><td>Violação de UNIQUE</td><td>Informar que o valor já está em uso.</td></tr>
+    <tr><th class="m" scope="row">23503</td><td>Violação de chave estrangeira</td><td>Verificar se o registro relacionado existe.</td></tr>
+    <tr><th class="m" scope="row">23502</td><td>Coluna NOT NULL recebeu valor nulo</td><td>Verificar campo obrigatório e regra do banco.</td></tr>
+    <tr><th class="m" scope="row">42501</td><td>Permissão insuficiente</td><td>Revisar privilégios SQL e políticas RLS.</td></tr>
   </table>
   <p>Esses códigos são códigos SQLSTATE do PostgreSQL. A aplicação pode receber também códigos próprios do Supabase Auth; não presuma que todo erro de autenticação terá um código SQLSTATE.</p>
   <h3>RLS: USING e WITH CHECK não são a mesma coisa</h3>
   <table>
-    <tr><th>Cláusula</th><th>O que verifica</th></tr>
-    <tr><td class="m">USING</td><td>Quais linhas existentes o usuário pode selecionar, alterar ou excluir.</td></tr>
-    <tr><td class="m">WITH CHECK</td><td>Se os valores da nova linha (INSERT ou resultado de UPDATE) são permitidos.</td></tr>
+    <tr><th scope="col">Cláusula</th><th scope="col">O que verifica</th></tr>
+    <tr><th class="m" scope="row">USING</td><td>Quais linhas existentes o usuário pode selecionar, alterar ou excluir.</td></tr>
+    <tr><th class="m" scope="row">WITH CHECK</td><td>Se os valores da nova linha (INSERT ou resultado de UPDATE) são permitidos.</td></tr>
   </table>
   <p><b>Exemplo:</b> em UPDATE, <code class="i">USING</code> impede alterar uma linha de outra pessoa; <code class="i">WITH CHECK</code> impede que o usuário altere o <code class="i">user_id</code> para transferir a linha para outra conta.</p>
   <h3>Validação assíncrona e segunda linha de defesa</h3>
