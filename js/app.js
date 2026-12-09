@@ -22,6 +22,40 @@ const TAB_GROUPS=[
 ];
 const home=$("#home-screen");
 const studyNav=$("#study-nav");
+function createGitHubRatingCallout(){
+  const wrapper=document.createElement("div");
+  wrapper.className="github-rating-menu";
+
+  const link=document.createElement("a");
+  link.className="github-rating-menu-link";
+  link.href="https://github.com/julio-cezar-s/n3elemar";
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  link.setAttribute("aria-label","Avalie o N3ELEMAR no GitHub. Abra o repositório para deixar uma estrela.");
+
+  const icon=document.createElement("span");
+  icon.className="github-rating-menu-icon";
+  icon.setAttribute("aria-hidden","true");
+  icon.textContent="★";
+
+  const copy=document.createElement("span");
+  copy.className="github-rating-menu-copy";
+  const title=document.createElement("strong");
+  title.textContent="Avalie este projeto no GitHub";
+  const description=document.createElement("small");
+  description.textContent="Gostou do portal? Deixe sua estrela no repositório.";
+  copy.append(title,description);
+
+  const arrow=document.createElement("span");
+  arrow.className="github-rating-menu-arrow";
+  arrow.setAttribute("aria-hidden","true");
+  arrow.textContent="↗";
+
+  link.append(icon,copy,arrow);
+  wrapper.appendChild(link);
+  return wrapper;
+}
+
 function focusHeading(container){
   const heading=container.querySelector("h2");
   if(!heading)return;
@@ -49,6 +83,7 @@ function showHome(){
     grid.appendChild(card);
   });
   home.appendChild(grid);
+  home.appendChild(createGitHubRatingCallout());
   focusHeading(home);
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
   window.scrollTo(0,0);
@@ -71,6 +106,7 @@ function showGroup(index){
     grid.appendChild(card);
   });
   home.appendChild(grid);
+  home.appendChild(createGitHubRatingCallout());
   focusHeading(home);
   try{history.replaceState(null,"",location.pathname+location.search+"#grupo"+index)}catch(e){}
   window.scrollTo(0,0);
