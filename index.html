@@ -84,16 +84,16 @@ HTTP 200 OK                               ← resposta
   <div class="row" id="presets"></div>
   <div class="card">
     <div class="row">
-      <select id="met" aria-label="Método"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select>
+      <select id="met" aria-label="Método"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select>
       <input id="url" value="/alunos" aria-label="Rota" autocapitalize="none" spellcheck="false">
     </div>
-    <label for="body" class="exp">Corpo (JSON), usado em POST e PUT</label>
+    <label for="body" class="exp">Corpo (JSON), usado em POST, PUT e PATCH</label>
     <textarea id="body" spellcheck="false">{"nome": "Ana", "curso": "ADS"}</textarea>
     <div class="row"><button class="btn" id="send">Enviar requisição</button><button class="ghost" id="reset">Reiniciar dados</button></div>
     <p class="status" id="st" aria-live="polite">Aguardando…</p>
     <pre id="res">Clique em “Enviar requisição”.</pre>
   </div>
-  <div class="card"><b>Desafio:</b> 1) liste os alunos. 2) crie um aluno com POST. 3) busque o aluno criado pelo id. 4) mude o nome com PUT. 5) apague com DELETE. 6) tente buscar o id apagado e veja o 404.</div>
+  <div class="card"><b>Desafio:</b> 1) liste os alunos. 2) crie um aluno com POST. 3) busque o aluno criado pelo id. 4) substitua os dados com PUT. 5) altere só o nome com PATCH. 6) apague com DELETE. 6) tente buscar o id apagado e veja o 404.</div>
 </section>
 
 <section id="s4">
