@@ -179,7 +179,10 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator("#glossary-list .glossary-item").count(), 41, "glossário deve apresentar os 40 termos previstos");
     await page.locator("#glossary-search").fill("jwt");
     assert.equal(await page.locator("#glossary-list .glossary-item:visible").count(), 1, "pesquisa deve filtrar pelo nome do termo");
-    assert.match(await page.locator("#glossary-list").innerText(), /JSON Web Token/i);
+    const jwtTerm = page.locator("#glossary-list .glossary-item").filter({ has: page.locator("summary", { hasText: /^JWT$/ }) });
+    assert.equal(await jwtTerm.count(), 1, "termo JWT deve estar disponível no resultado");
+    await jwtTerm.locator("summary").click();
+    assert.match(await jwtTerm.innerText(), /JSON Web Token/i, "a definição deve aparecer ao expandir o termo");
     await page.locator("#glossary-search").fill("autenticacao");
     assert.ok(await page.locator("#glossary-list .glossary-item:visible").count() >= 2, "pesquisa deve ignorar acentos e localizar significados");
     await page.locator("#glossary-search").fill("termo inexistente");
