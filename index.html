@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/responsive.css?v=20261209-css2">
 <link rel="stylesheet" href="css/components/polish.css?v=20261209-polish2">
 <link rel="stylesheet" href="css/components/performance.css?v=20261209-performance1">
+<link rel="stylesheet" href="css/components/glossary.css?v=20261209-glossary1">
 <title>Frameworks Front-end | Guia de estudos e revisão</title>
 <meta name="description" content="Guia de estudos de Frameworks Front-end: Vite, React, JSX, hooks, HTTP, React Router, Supabase Auth, React Hook Form, Zod, RLS e revisão das 12 questões da prova.">
 
@@ -1061,6 +1062,93 @@ with check ( (select auth.uid()) = id );</pre>
   <div id="quiz"></div>
 </section>
 
+
+<section id="s10">
+  <h2>Glossário técnico</h2>
+  <p>Consulte os principais termos usados nos estudos de APIs, HTTP, React, React Router, Supabase, formulários e segurança. Pesquise por palavra ou filtre os conceitos enquanto estuda.</p>
+  <div class="glossary-tools">
+    <label for="glossary-search">Buscar termo ou significado</label>
+    <input id="glossary-search" type="search" placeholder="Ex.: JWT, useState, autenticação..." autocomplete="off">
+    <p class="glossary-count" id="glossary-count" aria-live="polite">41 termos disponíveis</p>
+  </div>
+  <div class="glossary-list" id="glossary-list">
+    <div class="glossary-letter-group" data-letter="A"><h3>A</h3>
+      <details class="glossary-item" data-search="api interface de programação de aplicações. define como um sistema solicita dados ou serviços de outro sistema. um front-end usa uma api para consultar a lista de alunos."><summary>API</summary><p>Interface de Programação de Aplicações. Define como um sistema solicita dados ou serviços de outro sistema.</p><p class="glossary-example"><strong>Exemplo:</strong> Um front-end usa uma API para consultar a lista de alunos.</p></details>
+      <details class="glossary-item" data-search="aal2 nível de garantia de autenticação 2 no padrão do supabase auth, associado a uma sessão com mfa concluído. uma política pode exigir aal2 para operações sensíveis."><summary>AAL2</summary><p>Nível de garantia de autenticação 2 no padrão do Supabase Auth, associado a uma sessão com MFA concluído.</p><p class="glossary-example"><strong>Exemplo:</strong> Uma política pode exigir AAL2 para operações sensíveis.</p></details>
+      <details class="glossary-item" data-search="autenticação processo de verificar quem é o usuário. entrar com senha ou passkey é autenticação."><summary>Autenticação</summary><p>Processo de verificar quem é o usuário.</p><p class="glossary-example"><strong>Exemplo:</strong> Entrar com senha ou passkey é autenticação.</p></details>
+      <details class="glossary-item" data-search="autorização verificação do que uma pessoa autenticada pode acessar ou fazer. a rls autoriza cada usuário a consultar apenas suas próprias linhas."><summary>Autorização</summary><p>Verificação do que uma pessoa autenticada pode acessar ou fazer.</p><p class="glossary-example"><strong>Exemplo:</strong> A RLS autoriza cada usuário a consultar apenas suas próprias linhas.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="B"><h3>B</h3>
+      <details class="glossary-item" data-search="backend parte da aplicação executada no servidor, responsável por regras, dados e operações protegidas. uma api express pode ser o backend de um site react."><summary>Backend</summary><p>Parte da aplicação executada no servidor, responsável por regras, dados e operações protegidas.</p><p class="glossary-example"><strong>Exemplo:</strong> Uma API Express pode ser o backend de um site React.</p></details>
+      <details class="glossary-item" data-search="browserrouter componente do react router que usa a url do navegador para controlar a navegação. browserrouter envolve a aplicação para habilitar as rotas."><summary>BrowserRouter</summary><p>Componente do React Router que usa a URL do navegador para controlar a navegação.</p><p class="glossary-example"><strong>Exemplo:</strong> BrowserRouter envolve a aplicação para habilitar as rotas.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="C"><h3>C</h3>
+      <details class="glossary-item" data-search="cors mecanismo do navegador que controla quais origens podem acessar recursos de outro domínio. a api precisa enviar cabeçalhos cors adequados para permitir a origem do site."><summary>CORS</summary><p>Mecanismo do navegador que controla quais origens podem acessar recursos de outro domínio.</p><p class="glossary-example"><strong>Exemplo:</strong> A API precisa enviar cabeçalhos CORS adequados para permitir a origem do site.</p></details>
+      <details class="glossary-item" data-search="crud sigla para create, read, update e delete: criar, ler, atualizar e excluir dados. post, get, put/patch e delete costumam representar operações crud."><summary>CRUD</summary><p>Sigla para Create, Read, Update e Delete: criar, ler, atualizar e excluir dados.</p><p class="glossary-example"><strong>Exemplo:</strong> POST, GET, PUT/PATCH e DELETE costumam representar operações CRUD.</p></details>
+      <details class="glossary-item" data-search="componente unidade reutilizável da interface em react, normalmente escrita como uma função que retorna jsx. um componente alunocard pode exibir os dados de um aluno."><summary>Componente</summary><p>Unidade reutilizável da interface em React, normalmente escrita como uma função que retorna JSX.</p><p class="glossary-example"><strong>Exemplo:</strong> Um componente AlunoCard pode exibir os dados de um aluno.</p></details>
+      <details class="glossary-item" data-search="custom hook função javascript cujo nome começa com use e que reutiliza lógica baseada em hooks. useauth pode centralizar o acesso ao contexto de autenticação."><summary>Custom Hook</summary><p>Função JavaScript cujo nome começa com use e que reutiliza lógica baseada em Hooks.</p><p class="glossary-example"><strong>Exemplo:</strong> useAuth pode centralizar o acesso ao contexto de autenticação.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="D"><h3>D</h3>
+      <details class="glossary-item" data-search="dom representação estruturada do documento html que o navegador disponibiliza para scripts. document.queryselector seleciona um elemento do dom."><summary>DOM</summary><p>Representação estruturada do documento HTML que o navegador disponibiliza para scripts.</p><p class="glossary-example"><strong>Exemplo:</strong> document.querySelector seleciona um elemento do DOM.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="E"><h3>E</h3>
+      <details class="glossary-item" data-search="endpoint endereço e método de uma operação disponibilizada por uma api. get /alunos é um endpoint para listar alunos."><summary>Endpoint</summary><p>Endereço e método de uma operação disponibilizada por uma API.</p><p class="glossary-example"><strong>Exemplo:</strong> GET /alunos é um endpoint para listar alunos.</p></details>
+      <details class="glossary-item" data-search="estado (state) informação que pertence ao componente e cuja atualização pode provocar nova renderização. usestate guarda o texto digitado em um campo."><summary>Estado (State)</summary><p>Informação que pertence ao componente e cuja atualização pode provocar nova renderização.</p><p class="glossary-example"><strong>Exemplo:</strong> useState guarda o texto digitado em um campo.</p></details>
+      <details class="glossary-item" data-search="express framework minimalista para criar servidores e apis com node.js. app.get('/alunos', ...) registra uma rota get."><summary>Express</summary><p>Framework minimalista para criar servidores e APIs com Node.js.</p><p class="glossary-example"><strong>Exemplo:</strong> app.get('/alunos', ...) registra uma rota GET.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="F"><h3>F</h3>
+      <details class="glossary-item" data-search="fetch api interface nativa do javascript para realizar requisições http. fetch('/api/alunos') inicia uma requisição."><summary>Fetch API</summary><p>Interface nativa do JavaScript para realizar requisições HTTP.</p><p class="glossary-example"><strong>Exemplo:</strong> fetch('/api/alunos') inicia uma requisição.</p></details>
+      <details class="glossary-item" data-search="front-end parte da aplicação com a qual a pessoa interage, executada principalmente no navegador. react é usado para construir interfaces front-end."><summary>Front-end</summary><p>Parte da aplicação com a qual a pessoa interage, executada principalmente no navegador.</p><p class="glossary-example"><strong>Exemplo:</strong> React é usado para construir interfaces front-end.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="H"><h3>H</h3>
+      <details class="glossary-item" data-search="hook função do react que permite usar estado, efeitos e outros recursos em componentes funcionais. usestate e useeffect são hooks."><summary>Hook</summary><p>Função do React que permite usar estado, efeitos e outros recursos em componentes funcionais.</p><p class="glossary-example"><strong>Exemplo:</strong> useState e useEffect são Hooks.</p></details>
+      <details class="glossary-item" data-search="http protocolo usado na comunicação entre clientes e servidores na web. uma requisição http pode usar get ou post."><summary>HTTP</summary><p>Protocolo usado na comunicação entre clientes e servidores na Web.</p><p class="glossary-example"><strong>Exemplo:</strong> Uma requisição HTTP pode usar GET ou POST.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="J"><h3>J</h3>
+      <details class="glossary-item" data-search="jwt json web token, formato compacto de token que pode transportar declarações assinadas. um access token pode ser um jwt; sua assinatura deve ser validada."><summary>JWT</summary><p>JSON Web Token, formato compacto de token que pode transportar declarações assinadas.</p><p class="glossary-example"><strong>Exemplo:</strong> Um access token pode ser um JWT; sua assinatura deve ser validada.</p></details>
+      <details class="glossary-item" data-search="jsx extensão de sintaxe que permite escrever estruturas semelhantes a html dentro do javascript. const titulo = &lt;h1&gt;olá&lt;/h1&gt; é jsx."><summary>JSX</summary><p>Extensão de sintaxe que permite escrever estruturas semelhantes a HTML dentro do JavaScript.</p><p class="glossary-example"><strong>Exemplo:</strong> const titulo = &lt;h1&gt;Olá&lt;/h1&gt; é JSX.</p></details>
+      <details class="glossary-item" data-search="json formato textual leve para representar dados estruturados em objetos, arrays e valores. json.stringify converte um objeto javascript em texto json."><summary>JSON</summary><p>Formato textual leve para representar dados estruturados em objetos, arrays e valores.</p><p class="glossary-example"><strong>Exemplo:</strong> JSON.stringify converte um objeto JavaScript em texto JSON.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="M"><h3>M</h3>
+      <details class="glossary-item" data-search="middleware função executada durante o processamento de uma requisição, antes de chegar à resposta final. express.json() interpreta corpos json no express."><summary>Middleware</summary><p>Função executada durante o processamento de uma requisição, antes de chegar à resposta final.</p><p class="glossary-example"><strong>Exemplo:</strong> express.json() interpreta corpos JSON no Express.</p></details>
+      <details class="glossary-item" data-search="mfa autenticação multifator: exige mais de uma evidência ou fator de autenticação. senha mais um código de autenticador é um exemplo de mfa."><summary>MFA</summary><p>Autenticação multifator: exige mais de uma evidência ou fator de autenticação.</p><p class="glossary-example"><strong>Exemplo:</strong> Senha mais um código de autenticador é um exemplo de MFA.</p></details>
+      <details class="glossary-item" data-search="mpa multi-page application: aplicação tradicional em que a navegação costuma solicitar páginas html distintas ao servidor. um site clássico com carregamento completo a cada página pode ser mpa."><summary>MPA</summary><p>Multi-Page Application: aplicação tradicional em que a navegação costuma solicitar páginas HTML distintas ao servidor.</p><p class="glossary-example"><strong>Exemplo:</strong> Um site clássico com carregamento completo a cada página pode ser MPA.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="O"><h3>O</h3>
+      <details class="glossary-item" data-search="oauth protocolo de autorização que permite conceder acesso limitado a recursos sem compartilhar a senha com o aplicativo cliente. entrar usando um provedor externo pode envolver oauth."><summary>OAuth</summary><p>Protocolo de autorização que permite conceder acesso limitado a recursos sem compartilhar a senha com o aplicativo cliente.</p><p class="glossary-example"><strong>Exemplo:</strong> Entrar usando um provedor externo pode envolver OAuth.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="P"><h3>P</h3>
+      <details class="glossary-item" data-search="pkce proof key for code exchange: extensão do fluxo authorization code que protege a troca do código, especialmente em clientes públicos. aplicações spa usam pkce para reduzir o risco de interceptação do authorization code."><summary>PKCE</summary><p>Proof Key for Code Exchange: extensão do fluxo Authorization Code que protege a troca do código, especialmente em clientes públicos.</p><p class="glossary-example"><strong>Exemplo:</strong> Aplicações SPA usam PKCE para reduzir o risco de interceptação do authorization code.</p></details>
+      <details class="glossary-item" data-search="props propriedades recebidas por um componente react a partir de seu componente pai. &lt;aluno nome='ana' /&gt; passa a prop nome."><summary>Props</summary><p>Propriedades recebidas por um componente React a partir de seu componente pai.</p><p class="glossary-example"><strong>Exemplo:</strong> &lt;Aluno nome='Ana' /&gt; passa a prop nome.</p></details>
+      <details class="glossary-item" data-search="put método http normalmente usado para substituir a representação de um recurso. put /alunos/2 envia a representação atualizada completa."><summary>PUT</summary><p>Método HTTP normalmente usado para substituir a representação de um recurso.</p><p class="glossary-example"><strong>Exemplo:</strong> PUT /alunos/2 envia a representação atualizada completa.</p></details>
+      <details class="glossary-item" data-search="patch método http usado para aplicar uma atualização parcial em um recurso. patch /alunos/2 pode alterar somente o nome."><summary>PATCH</summary><p>Método HTTP usado para aplicar uma atualização parcial em um recurso.</p><p class="glossary-example"><strong>Exemplo:</strong> PATCH /alunos/2 pode alterar somente o nome.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="R"><h3>R</h3>
+      <details class="glossary-item" data-search="react biblioteca javascript para construir interfaces de usuário a partir de componentes. react atualiza a interface conforme os dados e estados mudam."><summary>React</summary><p>Biblioteca JavaScript para construir interfaces de usuário a partir de componentes.</p><p class="glossary-example"><strong>Exemplo:</strong> React atualiza a interface conforme os dados e estados mudam.</p></details>
+      <details class="glossary-item" data-search="react hook form biblioteca que facilita o gerenciamento de formulários, campos e validação em react. useform fornece register e handlesubmit."><summary>React Hook Form</summary><p>Biblioteca que facilita o gerenciamento de formulários, campos e validação em React.</p><p class="glossary-example"><strong>Exemplo:</strong> useForm fornece register e handleSubmit.</p></details>
+      <details class="glossary-item" data-search="react router biblioteca de roteamento para controlar páginas e navegação em aplicações react. route associa um caminho a um componente."><summary>React Router</summary><p>Biblioteca de roteamento para controlar páginas e navegação em aplicações React.</p><p class="glossary-example"><strong>Exemplo:</strong> Route associa um caminho a um componente.</p></details>
+      <details class="glossary-item" data-search="rls row level security: controle de acesso no nível de cada linha do banco de dados. uma política rls pode limitar registros a auth.uid()."><summary>RLS</summary><p>Row Level Security: controle de acesso no nível de cada linha do banco de dados.</p><p class="glossary-example"><strong>Exemplo:</strong> Uma política RLS pode limitar registros a auth.uid().</p></details>
+      <details class="glossary-item" data-search="rota regra que associa um caminho e, em apis, um método http a um comportamento. a rota /alunos pode responder a get e post."><summary>Rota</summary><p>Regra que associa um caminho e, em APIs, um método HTTP a um comportamento.</p><p class="glossary-example"><strong>Exemplo:</strong> A rota /alunos pode responder a GET e POST.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="S"><h3>S</h3>
+      <details class="glossary-item" data-search="spa single-page application: aplicação que atualiza a interface no navegador sem recarregar um novo documento html em cada navegação interna. react router permite navegação interna em uma spa."><summary>SPA</summary><p>Single-Page Application: aplicação que atualiza a interface no navegador sem recarregar um novo documento HTML em cada navegação interna.</p><p class="glossary-example"><strong>Exemplo:</strong> React Router permite navegação interna em uma SPA.</p></details>
+      <details class="glossary-item" data-search="status http código numérico que informa o resultado do processamento da requisição. 200 indica sucesso; 404 indica recurso não encontrado."><summary>Status HTTP</summary><p>Código numérico que informa o resultado do processamento da requisição.</p><p class="glossary-example"><strong>Exemplo:</strong> 200 indica sucesso; 404 indica recurso não encontrado.</p></details>
+      <details class="glossary-item" data-search="supabase auth serviço do supabase para autenticação, sessões, provedores e fatores de autenticação. a aplicação pode consultar a sessão com supabase.auth.getsession()."><summary>Supabase Auth</summary><p>Serviço do Supabase para autenticação, sessões, provedores e fatores de autenticação.</p><p class="glossary-example"><strong>Exemplo:</strong> A aplicação pode consultar a sessão com supabase.auth.getSession().</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="T"><h3>T</h3>
+      <details class="glossary-item" data-search="token credencial digital que representa uma autorização ou sessão, conforme seu tipo e contexto. um access token é enviado para acessar um recurso protegido."><summary>Token</summary><p>Credencial digital que representa uma autorização ou sessão, conforme seu tipo e contexto.</p><p class="glossary-example"><strong>Exemplo:</strong> Um access token é enviado para acessar um recurso protegido.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="V"><h3>V</h3>
+      <details class="glossary-item" data-search="vite ferramenta de desenvolvimento e build para projetos front-end, com servidor rápido e empacotamento para produção. npm run dev inicia o servidor de desenvolvimento vite."><summary>Vite</summary><p>Ferramenta de desenvolvimento e build para projetos front-end, com servidor rápido e empacotamento para produção.</p><p class="glossary-example"><strong>Exemplo:</strong> npm run dev inicia o servidor de desenvolvimento Vite.</p></details>
+    </div>
+    <div class="glossary-letter-group" data-letter="Z"><h3>Z</h3>
+      <details class="glossary-item" data-search="zod biblioteca typescript/javascript para declarar e validar esquemas de dados. z.object({ email: z.string().email() }) valida um objeto."><summary>Zod</summary><p>Biblioteca TypeScript/JavaScript para declarar e validar esquemas de dados.</p><p class="glossary-example"><strong>Exemplo:</strong> z.object({ email: z.string().email() }) valida um objeto.</p></details>
+      <details class="glossary-item" data-search="zodresolver adaptador que integra um esquema zod à validação do react hook form. useform({ resolver: zodresolver(schema) }) conecta as duas bibliotecas."><summary>zodResolver</summary><p>Adaptador que integra um esquema Zod à validação do React Hook Form.</p><p class="glossary-example"><strong>Exemplo:</strong> useForm({ resolver: zodResolver(schema) }) conecta as duas bibliotecas.</p></details>
+    </div>
+  </div>
+  <p class="glossary-empty" id="glossary-empty" hidden>Nenhum termo encontrado. Tente outra palavra.</p>
+  <button class="ghost glossary-clear" id="glossary-clear" type="button">Limpar pesquisa</button>
+</section>
 </main>
 
 <div class="performance-section" id="performance-panel" aria-labelledby="performance-title">
@@ -1074,7 +1162,7 @@ with check ( (select auth.uid()) = id );</pre>
       <div class="performance-ring-content"><strong data-progress-percent>0%</strong><span>concluído</span></div>
     </div>
     <div class="performance-breakdown" aria-label="Resumo do progresso">
-      <div class="performance-metric"><span>Conteúdos lidos</span><strong data-reading-count>0 de 10</strong></div>
+      <div class="performance-metric"><span>Conteúdos lidos</span><strong data-reading-count>0 de 11</strong></div>
       <div class="performance-metric"><span>Atividades práticas</span><strong data-activities-count>0 de 5</strong></div>
       <div class="performance-metric"><span>Questões e revisões</span><strong data-assessments-count>0 de 51</strong></div>
     </div>
@@ -1129,5 +1217,6 @@ with check ( (select auth.uid()) = id );</pre>
   <script src="js/prova.js?v=20261209-1" defer></script>
   <script src="js/inicializacao.js?v=20261209-1" defer></script>
   <script src="js/progresso.js?v=20261209-1" defer></script>
+  <script src="js/glossario.js?v=20261209-glossary1" defer></script>
 </body>
 </html>
