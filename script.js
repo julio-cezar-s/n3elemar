@@ -44,7 +44,7 @@ function api(method,url,bodyTxt){
     if(!item)return[404,{erro:"Aluno "+id+" não encontrado"}];
     let b;try{b=JSON.parse(bodyTxt)}catch(e){return[400,{erro:"Corpo não é um JSON válido"}]}
     if(!b||typeof b!=="object"||Array.isArray(b))return[400,{erro:"O corpo deve ser um objeto JSON"}];
-    Object.assign(item,b,{id});return[200,item]}
+    const index=db.findIndex(a=>a.id===id);db[index]={...b,id};return[200,db[index]]}
   if(method==="DELETE"){
     if(id==null)return[405,{erro:"DELETE precisa de id: /alunos/1"}];
     if(!item)return[404,{erro:"Aluno "+id+" não encontrado"}];
@@ -61,7 +61,7 @@ function send(){
 $("#send").onclick=send;
 $("#reset").onclick=()=>{db=SEED();nextId=3;$("#st").textContent="Dados reiniciados";$("#st").className="status";$("#res").textContent="Lista voltou ao início."};
 [["Listar todos","GET","/alunos"],["Buscar o 1","GET","/alunos/1"],["Criar","POST","/alunos"],["Atualizar o 1","PUT","/alunos/1"],["Apagar o 2","DELETE","/alunos/2"],["Rota errada","GET","/professores"]]
-.forEach(p=>{const b=document.createElement("button");b.className="ghost";b.textContent=p[0];b.onclick=()=>{$("#met").value=p[1];$("#url").value=p[2];if(p[1]==="PUT")$("#body").value='{"nome": "Marina Souza"}';send()};$("#presets").appendChild(b)});
+.forEach(p=>{const b=document.createElement("button");b.className="ghost";b.textContent=p[0];b.onclick=()=>{$("#met").value=p[1];$("#url").value=p[2];if(p[1]==="PUT")$("#body").value='{"nome": "Marina Souza", "curso": "ADS"}';send()};$("#presets").appendChild(b)});
 
 /* quiz */
 const Q=[
