@@ -1,0 +1,74 @@
+name: Testar e publicar portal
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Executar testes funcionais
+        run: npm test
+
+      - name: Preparar versão publicada
+        env:
+          SITE_VERSION: ${{ github.sha }}
+        run: |
+          mkdir -p _site
+          rsync -a ./ _site/ --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='tests' --exclude='_site' --exclude='package.json' --exclude='package-lock.json'
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = '_site/index.html';
+          let html = fs.readFileSync(path, 'utf8');
+          if (!html.includes('content="__SITE_VERSION__"')) {
+            throw new Error('Marcador de versão não encontrado em index.html');
+          }
+          html = html.replace('content="__SITE_VERSION__"', 'content="' + process.env.SITE_VERSION + '"');
+          html = html.replace(/((?:src|href)="(?:js|css)\/[^"?]+)(?:\?v=[^"]*)?"/g, '$1?v=' + process.env.SITE_VERSION + '"');
+          fs.writeFileSync(path, html);
+          fs.writeFileSync('_site/version.json', JSON.stringify({
+            version: process.env.SITE_VERSION,
+            publishedAt: new Date().toISOString()
+          }) + '\n');
+          NODE
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar artefato do site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
