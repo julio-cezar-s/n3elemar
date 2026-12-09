@@ -45,6 +45,16 @@ function api(method,url,bodyTxt){
     let b;try{b=JSON.parse(bodyTxt)}catch(e){return[400,{erro:"Corpo não é um JSON válido"}]}
     if(!b||typeof b!=="object"||Array.isArray(b))return[400,{erro:"O corpo deve ser um objeto JSON"}];
     const index=db.findIndex(a=>a.id===id);db[index]={...b,id};return[200,db[index]]}
+  if(method==="PATCH"){
+    if(id==null)return[405,{erro:"PATCH precisa de id: /alunos/1"}];
+    if(!item)return[404,{erro:"Aluno "+id+" não encontrado"}];
+    let b;try{b=JSON.parse(bodyTxt)}catch(e){return[400,{erro:"Corpo não é um JSON válido"}]}
+    if(!b||typeof b!=="object"||Array.isArray(b))return[400,{erro:"O corpo deve ser um objeto JSON"}];
+    if(Object.hasOwn(b,"nome")&&(typeof b.nome!=="string"||!b.nome.trim()))return[400,{erro:"Se informado, nome deve ser um texto não vazio"}];
+    const index=db.findIndex(a=>a.id===id);
+    db[index]={...item,...b,id};
+    if(typeof db[index].nome==="string")db[index].nome=db[index].nome.trim();
+    return[200,db[index]]}
   if(method==="DELETE"){
     if(id==null)return[405,{erro:"DELETE precisa de id: /alunos/1"}];
     if(!item)return[404,{erro:"Aluno "+id+" não encontrado"}];
