@@ -555,6 +555,24 @@ type LoginForm = z.infer&lt;typeof loginSchema&gt;;   // tipos grátis
 
 useForm&lt;LoginForm&gt;({ resolver: zodResolver(loginSchema), mode: "onTouched" });</pre>
   <p>Uma única fonte de verdade para regras e tipos TypeScript. O <code class="i">zodResolver</code> liga o schema ao React Hook Form.</p>
+  <h4>Quando cada modo valida?</h4>
+  <table>
+    <tr><th>mode</th><th>Momento da validação</th><th>Uso comum</th></tr>
+    <tr><td class="m">onSubmit</td><td>Quando o formulário é enviado (padrão).</td><td>Formulários curtos e simples.</td></tr>
+    <tr><td class="m">onBlur</td><td>Quando o campo perde o foco.</td><td>Evita mostrar erros enquanto a pessoa digita.</td></tr>
+    <tr><td class="m">onChange</td><td>A cada alteração do campo.</td><td>Feedback imediato; pode validar muitas vezes.</td></tr>
+    <tr><td class="m">onTouched</td><td>Na primeira perda de foco e, depois, a cada alteração.</td><td>Equilíbrio entre feedback e excesso de mensagens.</td></tr>
+    <tr><td class="m">all</td><td>Na alteração e na perda de foco.</td><td>Casos específicos; pode gerar validações frequentes.</td></tr>
+  </table>
+  <p><b>Memorize:</b> <code class="i">onTouched</code> costuma ser um bom equilíbrio. O modo define quando validar; não substitui as regras do schema Zod nem a validação do banco.</p>
+  <h4>Estados importantes do formState</h4>
+  <table>
+    <tr><th>Propriedade</th><th>Significado</th></tr>
+    <tr><td class="m">isSubmitting</td><td><code>true</code> enquanto a função de envio está em andamento; use para desabilitar o botão e evitar envios repetidos.</td></tr>
+    <tr><td class="m">isValid</td><td>Indica se os campos passam nas regras de validação.</td></tr>
+    <tr><td class="m">isDirty</td><td>Indica se algum valor foi alterado em relação ao valor inicial.</td></tr>
+    <tr><td class="m">touchedFields</td><td>Registra os campos que já receberam foco e depois perderam o foco.</td></tr>
+  </table>
   <h3>Cadastro com confirmação de senha</h3>
 <pre>const signUpSchema = z.object({
   nome: z.string().min(2, "Informe seu nome"),
