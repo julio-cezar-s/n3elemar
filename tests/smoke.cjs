@@ -65,11 +65,11 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator(".skip-link").evaluate(el => el === document.activeElement), true);
     log("atalho de teclado permite pular diretamente ao conteúdo principal");
     assert.equal(await page.locator(".category-card").count(), 4);
-    const tableSemantics = await page.locator("table").evaluateAll(tables => tables.map(table => ({ rows: [...table.rows].slice(table.tHead ? 1 : 0), headers: [...table.querySelectorAll("tr:first-child th[scope=col]")] })));
+    const tableSemantics = await page.locator("table").evaluateAll(tables => tables.map(table => ({ rows: [...table.rows].slice(table.tHead ? 1 : 0).map(row => row.cells[0]?.tagName), headers: [...table.querySelectorAll("tr:first-child th[scope=col]")].map(header => header.getAttribute("scope")) })));
     assert.ok(tableSemantics.length >= 20, "tabelas de estudo ausentes");
     for (const table of tableSemantics) {
-      for (const row of table.rows) assert.equal(row.cells[0]?.tagName, "TH", "cada linha de dados precisa de cabeçalho de linha");
-      for (const header of table.headers) assert.equal(header.getAttribute("scope"), "col", "cabeçalho de coluna precisa de scope=col");
+      for (const firstCellTag of table.rows) assert.equal(firstCellTag, "TH", "cada linha de dados precisa de cabeçalho de linha");
+      for (const scope of table.headers) assert.equal(scope, "col", "cabeçalho de coluna precisa de scope=col");
     }
     assert.ok(await page.locator("table th[scope=\"row\"]").count() >= 30, "cabeçalhos de linha semânticos ausentes");
     log("tabelas usam cabeçalhos de linha e coluna acessíveis");
