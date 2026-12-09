@@ -156,7 +156,8 @@ async function openTopic(page, category, topic) {
     log("layout sem rolagem horizontal indevida em celular, tablet e desktop");
 
     await page.goto("http://127.0.0.1:4173/#t2", { waitUntil: "networkidle" });
-    assert.equal(await page.locator("#s2").evaluate(el => el.classList.contains("on")), true);
+    const hashState = await page.evaluate(() => ({ hash: location.hash, sectionClass: document.querySelector("#s2")?.className, homeHidden: document.querySelector("#home-screen")?.hidden, navHidden: document.querySelector("#study-nav")?.hidden }));
+    assert.equal(hashState.sectionClass.split(" ").includes("on"), true, "hash não abriu a seção: " + JSON.stringify(hashState));
     log("o acesso direto por hash abre a seção correta");
 
     assert.deepEqual(errors, [], "erros JavaScript no navegador: " + errors.join("; "));
