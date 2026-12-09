@@ -1,0 +1,173 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const http = require("node:http");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const root = path.resolve(__dirname, "..");
+const mime = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+};
+
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  const requested = pathname === "/" ? "/index.html" : pathname;
+  const file = path.resolve(root, "." + requested);
+
+  if (!file.startsWith(root + path.sep) && file !== path.join(root, "index.html")) {
+    res.writeHead(403).end("Forbidden");
+    return;
+  }
+
+  fs.readFile(file, (error, data) => {
+    if (error) {
+      res.writeHead(404).end("Not found");
+      return;
+    }
+    res.writeHead(200, { "Content-Type": mime[path.extname(file)] || "application/octet-stream" });
+    res.end(data);
+  });
+});
+
+function log(message) {
+  process.stdout.write("✓ " + message + "\n");
+}
+
+async function openTopic(page, category, topic) {
+  const back = page.locator("#back-categories");
+  if (await back.isVisible()) await back.click();
+  await page.getByRole("button", { name: new RegExp(category, "i") }).first().click();
+  await page.getByRole("button", { name: new RegExp(topic, "i") }).first().click();
+}
+
+(async () => {
+  let browser;
+  const errors = [];
+
+  try {
+    await new Promise((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(4173, "127.0.0.1", resolve);
+    });
+
+    browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    page.on("pageerror", error => errors.push(error.message));
+
+    await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+    assert.equal(await page.locator(".category-card").count(), 4);
+    log("a tela inicial apresenta as quatro categorias");
+
+    await openTopic(page, "Fundamentos", "JSON");
+    await page.locator("#jsonIn").fill("{invalido}");
+    assert.match(await page.locator("#jsonOut").innerText(), /JSON inválido/i);
+    await page.locator("#jsonIn").fill('{"nome":"Julio","periodo":2}');
+    assert.match(await page.locator("#jsonOut").innerText(), /JSON válido/i);
+    log("o validador de JSON identifica conteúdo válido e inválido");
+
+    await openTopic(page, "Fundamentos", "Laboratório");
+    await page.locator("#send").click();
+    assert.match(await page.locator("#st").innerText(), /200 OK/);
+    await page.locator("#met").selectOption("POST");
+    await page.locator("#url").fill("/alunos");
+    await page.locator("#body").fill('{"nome":"Beatriz","curso":"ADS"}');
+    await page.locator("#send").click();
+    assert.match(await page.locator("#st").innerText(), /201 Created/);
+    await page.locator("#met").selectOption("GET");
+    await page.locator("#url").fill("/alunos/3");
+    await page.locator("#send").click();
+    assert.match(await page.locator("#res").innerText(), /Beatriz/);
+    await page.locator("#met").selectOption("PATCH");
+    await page.locator("#body").fill('{"nome":"Beatriz Silva"}');
+    await page.locator("#send").click();
+    assert.match(await page.locator("#res").innerText(), /Beatriz Silva/);
+    await page.locator("#met").selectOption("DELETE");
+    await page.locator("#send").click();
+    assert.match(await page.locator("#st").innerText(), /200 OK/);
+    await page.locator("#met").selectOption("GET");
+    await page.locator("#send").click();
+    assert.match(await page.locator("#st").innerText(), /404 Not Found/);
+    await page.locator("#reset").click();
+    assert.match(await page.locator("#st").innerText(), /Dados reiniciados/);
+    log("o laboratório executa GET, POST, PATCH, DELETE, 404 e reinicialização");
+
+    await openTopic(page, "React", "Rotas");
+    await page.locator("#rpath").fill("/produto/402");
+    assert.match(await page.locator("#rres").innerText(), /id = "402"/);
+    await page.getByRole("button", { name: "/dashboard/relatorios" }).click();
+    assert.match(await page.locator("#rres").innerText(), /Relatorios/);
+    log("o simulador de React Router reconhece parâmetros e rotas aninhadas");
+
+    await openTopic(page, "Integração e dados", "Auth");
+    await page.locator("#rlsWho").selectOption("Ana");
+    assert.match(await page.locator("#rlsOut").innerText(), /Lista de compras/);
+    assert.doesNotMatch(await page.locator("#rlsOut").innerText(), /Senha do wi-fi/);
+    await page.locator("#rlsWho").selectOption("");
+    assert.match(await page.locator("#rlsOut").innerText(), /0 linhas/);
+    log("o simulador de RLS separa dados por usuário e estado anônimo");
+
+    await openTopic(page, "Integração e dados", "Formulários");
+    await page.locator("#fsend").click();
+    assert.match(await page.locator("#fres").innerText(), /Corrija os campos/);
+    await page.locator("#fnome").fill("Julio");
+    await page.locator("#femail").fill("julio@example.com");
+    await page.locator("#fsenha").fill("estudo123");
+    await page.locator("#fconf").fill("estudo123");
+    await page.locator("#fsend").click();
+    assert.match(await page.locator("#fres").innerText(), /Válido!/);
+    log("o formulário bloqueia dados inválidos e aceita dados válidos");
+
+    await openTopic(page, "Avaliação", "Prova");
+    assert.equal(await page.locator("#pobj .q").count(), 6);
+    assert.equal(await page.locator("#r4 details").count(), 12);
+    await page.locator("#pobj .q").first().getByRole("button", { name: /npm install; npm run dev/ }).click();
+    assert.match(await page.locator("#pobj .q").first().innerText(), /Correto/);
+    log("a revisão apresenta seis objetivas e seis discursivas com feedback");
+
+    await openTopic(page, "Avaliação", "Quiz");
+    assert.match(await page.locator("#quiz").innerText(), /Pergunta 1 de 26/);
+    await page.locator("#quiz").getByRole("button", { name: "POST" }).click();
+    assert.match(await page.locator("#quiz").innerText(), /Correto/);
+    await page.locator("#quiz").getByRole("button", { name: "Próxima" }).click();
+    assert.match(await page.locator("#quiz").innerText(), /Pergunta 2 de 26/);
+    log("o quiz corrige respostas e avança entre perguntas");
+
+    for (const viewport of [
+      { width: 360, height: 800, label: "celular pequeno" },
+      { width: 390, height: 844, label: "celular" },
+      { width: 768, height: 1024, label: "tablet" },
+      { width: 1365, height: 900, label: "desktop" },
+    ]) {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+      }));
+      assert.ok(
+        dimensions.document <= dimensions.viewport + 1,
+        "overflow horizontal em " + viewport.label + ": " + JSON.stringify(dimensions)
+      );
+    }
+    log("layout sem rolagem horizontal indevida em celular, tablet e desktop");
+
+    await page.goto("http://127.0.0.1:4173/#t2", { waitUntil: "networkidle" });
+    assert.equal(await page.locator("#s2").evaluate(el => el.classList.contains("on")), true);
+    log("o acesso direto por hash abre a seção correta");
+
+    assert.deepEqual(errors, [], "erros JavaScript no navegador: " + errors.join("; "));
+    log("nenhum erro JavaScript não tratado durante os testes");
+
+    process.stdout.write("\nTodos os testes funcionais passaram.\n");
+  } catch (error) {
+    process.stderr.write("\nFALHA NOS TESTES: " + (error.stack || error.message) + "\n");
+    process.exitCode = 1;
+  } finally {
+    if (browser) await browser.close();
+    server.close();
+  }
+})();
