@@ -52,3 +52,8 @@ textarea{width:100%;min-height:84px;padding:10px;border:1px solid var(--line);bo
 .nextrow{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
 @media (prefers-reduced-motion:no-preference){section.on{animation:in .25s ease}@keyframes in{from{opacity:0}to{opacity:1}}}
 details{border-top:1px solid var(--line);margin-top:8px}summary{cursor:pointer;font-weight:600;padding:10px 0}summary:focus-visible{outline:3px solid var(--pri);outline-offset:2px}details p{margin-top:4px}
+
+
+/* Atalho de teclado para pular a navegação e ir ao conteúdo principal */
+.skip-link{position:absolute;top:8px;left:8px;z-index:20;transform:translateY(-160%);padding:10px 14px;border-radius:8px;background:var(--pri);color:var(--pri-t);font-weight:700;text-decoration:none}
+.skip-link:focus{transform:translateY(0);outline:3px solid var(--ink);outline-offset:3px}
