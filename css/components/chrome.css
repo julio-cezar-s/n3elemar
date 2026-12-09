@@ -129,6 +129,7 @@
   border-radius:3px;
 }
 .footer-projects{
+  display:grid;
   grid-column:1/-1;
   display:grid;
   gap:10px;
@@ -146,7 +147,8 @@
   gap:12px;
   width:fit-content;
   max-width:100%;
-  padding:11px 14px;
+  min-height:52px;
+  padding:13px 17px;
   border:1px solid var(--line);
   border-radius:12px;
   color:var(--ink);
