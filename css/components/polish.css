@@ -303,3 +303,61 @@ main>section.on .q .o:focus-visible{
   .theme-toggle{padding:7px 8px}
   .brand-lockup{padding-right:108px}
 }
+
+
+/* Controles do cabeçalho: tema e atualização de versão */
+.header-actions{
+  position:absolute;
+  top:22px;
+  right:0;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.header-actions .theme-toggle{
+  position:static;
+}
+.site-update-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:42px;
+  padding:9px 13px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--bg);
+  color:var(--mut);
+  font:inherit;
+  font-size:.78rem;
+  font-weight:750;
+  line-height:1;
+  cursor:default;
+  box-shadow:0 4px 13px rgba(0,0,0,.055);
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.site-update-button:disabled{opacity:.78}
+.site-update-button .site-update-icon{font-size:1.05rem;line-height:1}
+.site-update-button.is-available{
+  border-color:var(--ok);
+  background:var(--ok);
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 5px 16px color-mix(in srgb,var(--ok) 25%,transparent);
+}
+.site-update-button.is-available:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.site-update-button:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+@media(max-width:560px){
+  .header-actions{top:18px;gap:7px}
+  .header-actions .theme-toggle{top:auto}
+  .site-update-button{min-height:39px;padding:8px 10px;font-size:.72rem}
+  .theme-toggle{min-height:39px;padding:8px 10px;gap:6px;font-size:.75rem}
+  .brand-lockup{padding-top:53px;padding-right:0}
+}
+@media(max-width:360px){
+  .site-update-button{padding:7px 8px;font-size:.68rem}
+  .theme-toggle{padding:7px 8px}
+  .theme-toggle-label{font-size:.7rem}
+  .brand-lockup{padding-right:0}
+}
