@@ -297,7 +297,7 @@ async function openTopic(page, category, topic) {
     }
     await openTopic(page, "Qualidade e boas práticas", "Estado compartilhado");
     assert.equal(await page.locator("#s13").isVisible(), true);
-    for (const term of ["Context API", "useReducer", "useContext", "custom hook"]) {
+    for (const term of ["Context API", "useReducer", "useContext", "hook personalizado"]) {
       assert.ok((await page.locator("#s13").innerText()).toLowerCase().includes(term.toLowerCase()), "módulo de estado sem o conceito: " + term);
     }
     await openTopic(page, "Qualidade e boas práticas", "Testes automatizados");
