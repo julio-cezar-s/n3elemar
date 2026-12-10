@@ -139,6 +139,7 @@
     $("#advanced-question-host").replaceChildren(buildQuestionCard(state.questions[state.index], state.index));
     $("#advanced-progress").textContent = "Questão " + (state.index + 1) + " de " + state.questions.length;
     $("#advanced-progress-bar").style.width = (((state.index + 1) / state.questions.length) * 100) + "%";
+    $("#advanced-progress-track").setAttribute("aria-valuenow", String(Math.round(((state.index + 1) / state.questions.length) * 100)));
   }
   function finish() {
     stage.hidden = true;

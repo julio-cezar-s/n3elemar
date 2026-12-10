@@ -335,6 +335,9 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator("#advanced-total").innerText(), "12");
     assert.equal(await page.locator("#advanced-category option").count(), 7);
     assert.match(await page.locator("#advanced-available").innerText(), /12 questões disponíveis/);
+    await page.locator("#advanced-category").selectOption("React e Hooks");
+    assert.match(await page.locator("#advanced-available").innerText(), /2 questões disponíveis/);
+    assert.equal(await page.locator("#advanced-amount option").count(), 1, "quantidade deve respeitar o total disponível na categoria");
     await page.locator("#advanced-start").click();
     assert.equal(await page.locator("#advanced-stage").isVisible(), true);
     assert.equal(await page.locator(".advanced-question-card").count(), 1);
@@ -345,14 +348,18 @@ async function openTopic(page, category, topic) {
     assert.equal(await page.locator(".advanced-option-feedback").count(), 4, "todas as alternativas devem receber justificativa");
     assert.equal(await page.locator("#advanced-next").isVisible(), true);
     await page.locator("#advanced-next").click();
-    assert.match(await page.locator("#advanced-progress").innerText(), /Questão 2 de/);
-    log("avaliação avançada carrega 12 questões, embaralha alternativas e apresenta justificativas completas");
+    assert.match(await page.locator("#advanced-progress").innerText(), /Questão 2 de 2/);
+    await page.locator(".advanced-option").first().click();
+    await page.locator("#advanced-next").click();
+    assert.equal(await page.locator("#advanced-result").isVisible(), true);
+    assert.match(await page.locator("#advanced-score").innerText(), /2 de 2|1 de 2|0 de 2/);
     const advancedLocalData = await page.evaluate(() => JSON.parse(localStorage.getItem("n3elemar-advanced-assessments-v1") || "null"));
-    assert.equal(advancedLocalData, null, "histórico não deve ser gravado antes de concluir uma tentativa");
-    await page.locator("#advanced-category").selectOption("React e Hooks");
-    assert.match(await page.locator("#advanced-available").innerText(), /2 questões disponíveis/);
-    assert.equal(await page.locator("#advanced-amount option").count(), 1, "quantidade deve respeitar o total disponível na categoria");
-    log("filtro por categoria limita a avaliação às questões disponíveis");
+    assert.equal(advancedLocalData.attempts, 1, "histórico deve ser salvo localmente ao concluir");
+    assert.equal(typeof advancedLocalData.best, "number");
+    await page.locator("#advanced-review-toggle").click();
+    assert.equal(await page.locator("#advanced-review").isVisible(), true);
+    log("avaliação avançada filtra por categoria, corrige respostas, calcula resultado e salva histórico local");
+    await page.locator("#advanced-restart").click();
     await page.locator("#back-categories").click();
     assert.equal(await page.locator("#quiz").count(), 1, "quiz original deve continuar presente");
 
