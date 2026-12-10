@@ -67,7 +67,7 @@ function showHome(){
   document.querySelectorAll("main > section").forEach(s=>s.classList.remove("on"));
   studyNav.hidden=true;
   home.hidden=false;
-  home.innerHTML="<div class='home-intro'><span class='home-kicker'>SEU GUIA DE ESTUDOS</span><h2>Escolha uma seção</h2><p>O conteúdo está dividido em quatro etapas para facilitar sua revisão.</p></div>";
+  home.innerHTML="<div class='home-intro'><span class='home-kicker'>SEU GUIA DE ESTUDOS</span><h2>Escolha uma seção</h2><p>O conteúdo está dividido em cinco etapas para facilitar sua revisão.</p></div>";
   const grid=document.createElement("div");grid.className="category-grid";
   TAB_GROUPS.forEach((group,index)=>{
     const card=document.createElement("button");card.type="button";card.className="category-card";

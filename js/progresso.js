@@ -3,7 +3,8 @@
   "use strict";
 
   const STORAGE_KEY = "n3elemar-study-progress-v1";
-  const sections = Array.from(document.querySelectorAll("main#main-content > section"));
+  const sections = Array.from(document.querySelectorAll("main#main-content > section"))
+    .filter(section => section.id !== "s11"); // Avaliações avançadas têm histórico próprio e não contam como leitura de conteúdo.
   const TOTALS = { reading: sections.length, activities: 5, quiz: 33, objective: 6, discursive: 12 };
   const emptyState = () => ({ version: 1, reading: [], activities: [], quiz: [], objective: [], discursive: [] });
 
