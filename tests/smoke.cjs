@@ -399,6 +399,10 @@ async function openTopic(page, category, topic) {
       ["Integração e dados", "Auth"], ["Integração e dados", "Formulários"],
       ["Avaliação", "Prova"], ["Avaliação", "Quiz"],
       ["Ferramentas de aprendizagem", "Glossário"],
+      ["Qualidade e boas práticas", "TypeScript no React"],
+      ["Qualidade e boas práticas", "Estado compartilhado"],
+      ["Qualidade e boas práticas", "Testes automatizados"],
+      ["Qualidade e boas práticas", "Acessibilidade"],
     ];
     for (let i = 0; i < studyTopics.length; i++) {
       await openTopic(progressPage, studyTopics[i][0], studyTopics[i][1]);
