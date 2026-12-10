@@ -1,0 +1,13 @@
+:root{--complementary-accent:var(--pri)}
+.complementary-intro{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 20px}
+.complementary-kicker{display:inline-block;color:var(--pri);font-size:.75rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.complementary-module{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.complementary-module h3{margin:0 0 10px;color:var(--ink)}
+.complementary-module h4{font-size:1rem;margin:18px 0 6px}
+.complementary-module p,.complementary-module li{max-width:72ch}
+.complementary-module ul,.complementary-module ol{padding-left:1.35rem}
+.complementary-module .complementary-note{border-left:4px solid var(--pri);padding:10px 12px;background:color-mix(in srgb,var(--pri) 8%,var(--card));border-radius:0 8px 8px 0;margin:12px 0}
+.complementary-module pre{white-space:pre;tab-size:2}
+.complementary-module table{margin:12px 0}
+.complementary-module .complementary-tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:.78rem;color:var(--mut);margin:2px 4px 2px 0}
+@media(max-width:520px){.complementary-module{padding:14px}.complementary-module pre{font-size:.78rem}}

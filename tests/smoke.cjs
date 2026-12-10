@@ -287,6 +287,27 @@ async function openTopic(page, category, topic) {
     assert.match(await page.locator("#rlsOut").innerText(), /0 linhas/);
     log("o simulador de RLS separa dados por usuário e estado anônimo");
 
+    await openTopic(page, "Qualidade e boas práticas", "TypeScript no React");
+    assert.equal(await page.locator("#s12").isVisible(), true);
+    for (const term of ["interface", "useState", "unknown", "ChangeEvent"]) {
+      assert.ok((await page.locator("#s12").innerText()).includes(term), "módulo TypeScript sem o conceito: " + term);
+    }
+    await openTopic(page, "Qualidade e boas práticas", "Estado compartilhado");
+    assert.equal(await page.locator("#s13").isVisible(), true);
+    for (const term of ["Context API", "useReducer", "useContext", "custom hook"]) {
+      assert.ok((await page.locator("#s13").innerText()).toLowerCase().includes(term.toLowerCase()), "módulo de estado sem o conceito: " + term);
+    }
+    await openTopic(page, "Qualidade e boas práticas", "Testes automatizados");
+    assert.equal(await page.locator("#s14").isVisible(), true);
+    for (const term of ["Vitest", "Testing Library", "getByRole", "findByRole"]) {
+      assert.ok((await page.locator("#s14").innerText()).includes(term), "módulo de testes sem o conceito: " + term);
+    }
+    await openTopic(page, "Qualidade e boas práticas", "Acessibilidade");
+    assert.equal(await page.locator("#s15").isVisible(), true);
+    for (const term of ["HTML semântico", "teclado", "aria-live", "contraste"]) {
+      assert.ok((await page.locator("#s15").innerText()).toLowerCase().includes(term.toLowerCase()), "módulo de acessibilidade sem o conceito: " + term);
+    }
+    log("quatro módulos complementares carregam TypeScript, estado compartilhado, testes e acessibilidade");
     await openTopic(page, "Integração e dados", "Auth");
     const authContent = await page.locator("#r2").innerText();
     const normalizedAuthContent = authContent.toLocaleLowerCase("pt-BR");
@@ -413,7 +434,7 @@ async function openTopic(page, category, topic) {
       await progressPage.locator("#quiz .o").first().click();
       if (i < 32) await progressPage.locator("#quiz .btn").click();
     }
-    assert.equal(await progressPage.locator("[data-reading-count]").innerText(), "11 de 11");
+    assert.equal(await progressPage.locator("[data-reading-count]").innerText(), "15 de 15");
     assert.equal(await progressPage.locator("[data-activities-count]").innerText(), "5 de 5");
     assert.equal(await progressPage.locator("[data-quiz-count]").innerText(), "33 de 33");
     assert.equal(await progressPage.locator("[data-objective-count]").innerText(), "6 de 6");
