@@ -330,6 +330,32 @@ async function openTopic(page, category, topic) {
     assert.match(await page.locator("#quiz").innerText(), /Você acertou .* de 33/);
     log("o quiz percorre e corrige as 33 perguntas, incluindo os tópicos avançados de autenticação");
 
+    await openTopic(page, "Avaliação", "Avaliação avançada");
+    assert.equal(await page.locator("#advanced-assessment").getAttribute("data-ready"), "true");
+    assert.equal(await page.locator("#advanced-total").innerText(), "12");
+    assert.equal(await page.locator("#advanced-category option").count(), 7);
+    assert.match(await page.locator("#advanced-available").innerText(), /12 questões disponíveis/);
+    await page.locator("#advanced-start").click();
+    assert.equal(await page.locator("#advanced-stage").isVisible(), true);
+    assert.equal(await page.locator(".advanced-question-card").count(), 1);
+    assert.equal(await page.locator(".advanced-option").count(), 4);
+    const advancedQuestion = await page.locator(".advanced-question-prompt").innerText();
+    assert.ok(advancedQuestion.length > 180, "enunciado avançado deve apresentar contexto extenso");
+    await page.locator(".advanced-option").first().click();
+    assert.equal(await page.locator(".advanced-option-feedback").count(), 4, "todas as alternativas devem receber justificativa");
+    assert.equal(await page.locator("#advanced-next").isVisible(), true);
+    await page.locator("#advanced-next").click();
+    assert.match(await page.locator("#advanced-progress").innerText(), /Questão 2 de/);
+    log("avaliação avançada carrega 12 questões, embaralha alternativas e apresenta justificativas completas");
+    const advancedLocalData = await page.evaluate(() => JSON.parse(localStorage.getItem("n3elemar-advanced-assessments-v1") || "null"));
+    assert.equal(advancedLocalData, null, "histórico não deve ser gravado antes de concluir uma tentativa");
+    await page.locator("#advanced-category").selectOption("React e Hooks");
+    assert.match(await page.locator("#advanced-available").innerText(), /2 questões disponíveis/);
+    assert.equal(await page.locator("#advanced-amount option").count(), 1, "quantidade deve respeitar o total disponível na categoria");
+    log("filtro por categoria limita a avaliação às questões disponíveis");
+    await page.locator("#back-categories").click();
+    assert.equal(await page.locator("#quiz").count(), 1, "quiz original deve continuar presente");
+
     const progressPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
     progressPage.on("pageerror", error => errors.push(error.message));
     await progressPage.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });

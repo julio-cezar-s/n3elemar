@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/components/performance.css?v=20261209-performance1">
 <link rel="stylesheet" href="css/components/glossary.css?v=20261209-glossary1">
 <link rel="stylesheet" href="css/components/search.css?v=20261209-search1">
+<link rel="stylesheet" href="css/components/questoes-avancadas.css?v=20261210-1">
 <title>Frameworks Front-end | Guia de estudos e revisão</title>
 <meta name="description" content="Guia de estudos de Frameworks Front-end: Vite, React, JSX, hooks, HTTP, React Router, Supabase Auth, React Hook Form, Zod, RLS e revisão das 12 questões da prova.">
 
@@ -1168,6 +1169,46 @@ with check ( (select auth.uid()) = id );</pre>
   <p class="glossary-empty" id="glossary-empty" hidden>Nenhum termo encontrado. Tente outra palavra.</p>
   <button class="ghost glossary-clear" id="glossary-clear" type="button">Limpar pesquisa</button>
 </section>
+
+<section id="s11">
+  <h2>Avaliação avançada</h2>
+  <p class="advanced-assessment-intro">Prepare-se para questões mais exigentes, com cenários técnicos, enunciados extensos e alternativas próximas entre si. Leia cada detalhe, compare as hipóteses e escolha a resposta mais precisa.</p>
+  <div class="advanced-notice">
+    <strong>Como funciona:</strong> as questões são processadas neste navegador. A ordem das perguntas e das alternativas é embaralhada. Depois de responder, você verá a justificativa de cada alternativa. O histórico de tentativas fica somente neste dispositivo; limpar os dados do navegador pode apagá-lo. Não é necessário cadastro, login ou envio de dados pessoais.
+  </div>
+  <div id="advanced-assessment">
+    <div id="advanced-setup" class="advanced-setup">
+      <label for="advanced-category">Assunto
+        <select id="advanced-category"><option value="all">Todas as categorias</option></select>
+      </label>
+      <label for="advanced-amount">Quantidade de questões
+        <select id="advanced-amount"></select>
+      </label>
+      <div class="advanced-setup-actions">
+        <p class="advanced-available" id="advanced-available"></p>
+        <button class="advanced-primary" id="advanced-start" type="button">Iniciar avaliação</button>
+      </div>
+      <p class="advanced-history" id="advanced-history" style="grid-column:1/-1"></p>
+      <p class="advanced-notice" id="advanced-availability-warning" hidden>As questões avançadas não foram carregadas. Atualize a página e tente novamente.</p>
+    </div>
+    <div id="advanced-stage" hidden>
+      <div class="advanced-progress-wrap"><span id="advanced-progress">Questão 1</span><span><span id="advanced-total">0</span> no banco</span></div>
+      <div class="advanced-progress-track" role="progressbar" aria-label="Progresso da avaliação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="advanced-progress-track"><div class="advanced-progress-bar" id="advanced-progress-bar"></div></div>
+      <div id="advanced-question-host"></div>
+      <p class="advanced-feedback" id="advanced-feedback" aria-live="polite" hidden></p>
+      <div class="advanced-stage-actions"><button class="advanced-primary" id="advanced-next" type="button" hidden>Próxima questão</button></div>
+    </div>
+    <div id="advanced-result" class="advanced-result-card" hidden>
+      <h3>Resultado da avaliação</h3>
+      <p class="advanced-score" id="advanced-score"></p>
+      <p id="advanced-result-message"></p>
+      <button class="advanced-secondary" id="advanced-review-toggle" type="button" aria-expanded="false">Revisar respostas incorretas</button>
+      <div class="advanced-review" id="advanced-review" hidden></div>
+      <p><button class="advanced-primary" id="advanced-restart" type="button">Nova avaliação</button></p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <div class="performance-section" id="performance-panel" aria-labelledby="performance-title">
@@ -1231,6 +1272,13 @@ with check ( (select auth.uid()) = id );</pre>
   <script src="js/fundamentos.js?v=20261209-1" defer></script>
   <script src="js/laboratorio.js?v=20261209-1" defer></script>
   <script src="js/quiz.js?v=20261209-1" defer></script>
+  <script src="data/questoes/avancadas/fundamentos.js?v=20261210-1" defer></script>
+  <script src="data/questoes/avancadas/react.js?v=20261210-1" defer></script>
+  <script src="data/questoes/avancadas/router.js?v=20261210-1" defer></script>
+  <script src="data/questoes/avancadas/supabase.js?v=20261210-1" defer></script>
+  <script src="data/questoes/avancadas/seguranca.js?v=20261210-1" defer></script>
+  <script src="data/questoes/avancadas/formularios.js?v=20261210-1" defer></script>
+  <script src="js/questoes/motor-avancado.js?v=20261210-1" defer></script>
   <script src="js/rotas.js?v=20261209-1" defer></script>
   <script src="js/rls.js?v=20261209-1" defer></script>
   <script src="js/formularios.js?v=20261209-1" defer></script>

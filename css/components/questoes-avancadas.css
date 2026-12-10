@@ -1,0 +1,38 @@
+/* Avaliações avançadas: leitura extensa, alternativas comparáveis e feedback acessível. */
+.advanced-assessment-intro{max-width:78ch;line-height:1.7}
+.advanced-setup,.advanced-question-card,.advanced-result-card{padding:clamp(17px,3vw,25px);border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--content-shadow)}
+.advanced-setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.advanced-setup label{display:grid;gap:7px;font-weight:700}
+.advanced-setup select{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.advanced-setup .advanced-setup-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.advanced-available,.advanced-history{margin:0;color:var(--mut);font-size:.9rem}
+.advanced-primary,.advanced-secondary,.advanced-option{font:inherit;cursor:pointer}
+.advanced-primary{min-height:44px;padding:11px 18px;border:1px solid var(--pri);border-radius:11px;background:var(--pri);color:#fff;font-weight:800}
+.advanced-primary:disabled{opacity:.55;cursor:not-allowed}
+.advanced-secondary{min-height:42px;padding:10px 15px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700}
+.advanced-progress-wrap{display:flex;justify-content:space-between;gap:12px;margin:0 0 9px;color:var(--mut);font-size:.9rem;font-weight:700}
+.advanced-progress-track{height:8px;margin-bottom:18px;overflow:hidden;border-radius:999px;background:var(--line)}
+.advanced-progress-bar{height:100%;width:0;border-radius:inherit;background:var(--pri);transition:width .2s ease}
+.advanced-question-meta{margin:0 0 13px;color:var(--mut);font-size:.82rem;font-weight:800;letter-spacing:.035em;text-transform:uppercase}
+.advanced-question-prompt{margin:0 0 22px;font-size:1.04rem;line-height:1.85;white-space:pre-line}
+.advanced-options{display:grid;gap:11px}
+.advanced-option{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;width:100%;padding:14px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);line-height:1.65;transition:border-color .15s ease,background .15s ease}
+.advanced-option:hover:not(:disabled){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 5%,var(--bg))}
+.advanced-option:focus-visible,.advanced-primary:focus-visible,.advanced-secondary:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+.advanced-option:disabled{cursor:default;opacity:1}
+.advanced-option-letter{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--pri) 12%,var(--bg));font-weight:850}
+.advanced-option-copy{min-width:0}
+.advanced-option.is-correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--bg))}
+.advanced-option.is-wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--bg))}
+.advanced-option-feedback{grid-column:2;color:var(--mut);font-size:.91rem;line-height:1.65}
+.advanced-feedback{margin:15px 0;padding:13px 15px;border-left:4px solid var(--pri);border-radius:8px;background:color-mix(in srgb,var(--pri) 7%,var(--card));line-height:1.6}
+.advanced-stage-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.advanced-result-card h3{margin-top:0}
+.advanced-score{font-size:clamp(1.8rem,5vw,2.5rem);font-weight:850;letter-spacing:-.03em}
+.advanced-review{display:grid;gap:12px;margin-top:15px}
+.advanced-review-item{padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.advanced-review-item h4{margin:0 0 8px}
+.advanced-review-item p{line-height:1.65}
+.advanced-notice{padding:13px 15px;border:1px solid var(--line);border-radius:12px;color:var(--mut);font-size:.9rem;line-height:1.65}
+@media(max-width:600px){.advanced-setup{grid-template-columns:1fr}.advanced-setup .advanced-setup-actions{align-items:stretch;flex-direction:column}.advanced-setup .advanced-primary{width:100%}.advanced-option{padding:12px;gap:9px}.advanced-question-prompt{font-size:1rem;line-height:1.75}}
+@media(prefers-reduced-motion:reduce){.advanced-progress-bar,.advanced-option{transition:none}}
