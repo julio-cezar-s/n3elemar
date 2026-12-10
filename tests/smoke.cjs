@@ -172,7 +172,7 @@ async function openTopic(page, category, topic) {
       assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
       assert.equal(await link.innerText().then(text => text.includes(label)), true);
     }
-    assert.equal(await page.locator(".category-card").count(), 5);
+    assert.equal(await page.locator(".category-card").count(), 6);
     await page.keyboard.press("Tab");
     assert.equal(await page.locator("#theme-toggle").evaluate(el => el === document.activeElement), true, "o controle de tema deve seguir o atalho de acessibilidade na ordem de foco");
     await page.keyboard.press("Tab");
@@ -198,7 +198,7 @@ async function openTopic(page, category, topic) {
     }
     assert.ok(await page.locator("table th[scope=\"row\"]").count() >= 30, "cabeçalhos de linha semânticos ausentes");
     log("tabelas usam cabeçalhos de linha e coluna acessíveis");
-    log("a tela inicial apresenta as cinco categorias");
+    log("a tela inicial apresenta as seis categorias");
     const polishStylesheet = await page.locator('link[rel="stylesheet"][href*="components/polish.css"]').count();
     assert.equal(polishStylesheet, 1, "folha de refinamento visual deve estar carregada");
     const visualTokens = await page.locator("html").evaluate(el => {
